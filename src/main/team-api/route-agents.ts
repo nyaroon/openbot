@@ -11,6 +11,7 @@ import {
   parseGenerateAgentProfile,
   parseHostAnalyticsInput,
   parseSaveAgentProfile,
+  type SidebarLayoutAction,
   WORKFLOWS_USAGE_ID,
 } from "@openbot/contracts/ipc";
 import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
@@ -40,7 +41,7 @@ import { parseSidebarLayoutAction } from "../ipc/agent-inputs";
 import type { ModelVisibility } from "../model-visibility";
 import type { TeamApiAgents, TeamApiLibraryFolders, TeamApiOptions, TeamApiSidebarLayout } from "./dependencies";
 import { HttpError } from "./http-error";
-import { hiddenProviderAgentIds, isPeerHiddenProvider } from "./provider-visibility";
+import { isPeerHiddenProvider } from "./provider-visibility";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
 import {
   agentCreate,
@@ -78,7 +79,6 @@ export async function routeAgents(
   { agents, skills, sidebarLayout, libraryFolders, duplicateAgent, visibleModels }: AgentRouteDependencies,
 ): Promise<RouteOutcome> {
   const { method, url, request, response, member, capabilities, json, empty } = context;
-  const hidden = hiddenProviderAgentIds(agents.listAgents(), context.protocol);
   function requireCompatibleDefault(): void {
     if (context.protocol < 4 && agents.preferredProvider() === "opencode") {
       throw new HttpError(400, sourceText("error.team.defaultProviderRequiresV4"));
@@ -95,7 +95,7 @@ export async function routeAgents(
     }
   }
   function requireVisible(id: string | undefined | null): void {
-    if (id && hidden.has(id)) throw new HttpError(404, sourceText("error.team.agentNotFound"));
+    if (id && hiddenAgentIds.has(id)) throw new HttpError(404, sourceText("error.team.agentNotFound"));
   }
   function requireRequestAgent(agentId: string | undefined): void {
     if (agentId === undefined) return;
@@ -138,17 +138,13 @@ export async function routeAgents(
       requireVisibleProvider();
     }
     if (url.pathname === TEAM_API_ROUTES.agents.generateProfile) {
-      return json(
-        200,
-        await runCauseEffect(
-          agents.generateProfile(parseGenerateAgentProfile(body), sidebarLayout.getSnapshot().sections),
-        ),
-      );
+      const input = parseGenerateAgentProfile(body);
+      if (input.agentId !== undefined) requireAgentLevel(context, input.agentId, "chat");
+      return json(200, await runCauseEffect(agents.generateProfile(input, sidebarLayout.getSnapshot().sections)));
     }
-    return json(
-      200,
-      await runCauseEffect(agents.saveProfile(parseSaveAgentProfile(body), sidebarLayout, memberSender(member))),
-    );
+    const input = parseSaveAgentProfile(body);
+    if (input.agentId !== undefined) requireAgentLevel(context, input.agentId, "manage");
+    return json(200, await runCauseEffect(agents.saveProfile(input, sidebarLayout, memberSender(member))));
   }
   if (method === "GET" && url.pathname === TEAM_API_ROUTES.messages.search) {
     const query = url.searchParams.get("q") ?? "";
@@ -160,7 +156,7 @@ export async function routeAgents(
     return json(
       200,
       searchPageWithinFrame(
-        (limit) => agents.searchConversationMessages(query, agentId, cursor, limit),
+        (limit) => agents.searchConversationMessages(query, agentId, cursor, limit, false, hiddenAgentIds),
         pageLimit(url),
       ),
     );
@@ -182,8 +178,8 @@ export async function routeAgents(
   }
   if (method === "POST" && url.pathname === TEAM_API_ROUTES.sidebarLayout.actions) {
     const action = parseSidebarLayoutAction(await readJson(request));
-    if ("agentId" in action) requireVisible(action.agentId);
-    if ("beforeAgentId" in action) requireVisible(action.beforeAgentId);
+    for (const agentId of sidebarActionAgentIds(action)) requireVisible(agentId);
+    if ("agentId" in action && action.agentId !== undefined) requireAgentLevel(context, action.agentId, "chat");
     const layout = await runCauseEffect(sidebarLayout.mutate(action, agents.sidebarChatIds()));
     return json(200, layout);
   }
@@ -370,6 +366,12 @@ export async function routeAgents(
   }
 
   return "unmatched";
+}
+
+function sidebarActionAgentIds(action: SidebarLayoutAction): string[] {
+  const agentIds = "agentId" in action && action.agentId !== undefined ? [action.agentId] : [];
+  if ("beforeAgentId" in action && action.beforeAgentId !== null) agentIds.push(action.beforeAgentId);
+  return agentIds;
 }
 
 const OWN_ACTIONS = new Set(["conversation/read", "conversation/unread"]);
