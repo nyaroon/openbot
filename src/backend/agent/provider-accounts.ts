@@ -83,6 +83,7 @@ export interface ProviderAccountsHost {
   ): Effect.Effect<void, ProviderAccountFailed>;
   defaultUsesApiKey(provider: AgentProviderId): boolean;
   signInTemp(provider: AgentProviderId): ProviderTempOptions | undefined;
+  signInVariables(provider: AgentProviderId): Readonly<Record<string, string>>;
   authenticate(
     provider: AgentProviderId,
     cli: AgentCliInfo,
@@ -263,7 +264,12 @@ export class ProviderAccounts {
       Effect.gen({ self: this }, function* () {
         if (code && codeSignIn) {
           const { argv, closeInput, pipedInput } = codeSignIn.command;
-          const env = { ...cliPathEnvironment(cli), ...codeSignIn.command.env(cli), ...this.environment(account) };
+          const env = {
+            ...cliPathEnvironment(cli),
+            ...codeSignIn.command.env(cli),
+            ...this.environment(account),
+            ...this.#host.signInVariables(provider),
+          };
           const login = yield* startCliCodeLogin({
             flow: codeSignIn.flow,
             executable: cli.executable,
@@ -287,7 +293,12 @@ export class ProviderAccounts {
           const login = yield* startAcpAuthentication({
             executable: cli.executable,
             argv: command.argv,
-            env: { ...cliPathEnvironment(cli), ...command.env, ...this.environment(account) },
+            env: {
+              ...cliPathEnvironment(cli),
+              ...command.env,
+              ...this.environment(account),
+              ...this.#host.signInVariables(provider),
+            },
             methodId: command.methodId,
             timeoutMs: command.timeoutMs,
             ...(added ? {} : { logout: true }),
@@ -934,9 +945,10 @@ export class ProviderAccounts {
     environment: Readonly<Record<string, string>>,
   ): Effect.Effect<void, ProviderProcessFailed | ProviderSignInError> {
     const privateTemp = this.#host.signInTemp(provider);
+    const variables = this.#host.signInVariables(provider);
     return Effect.scoped(
       Effect.gen(function* () {
-        const env = { ...cliPathEnvironment(cli), ...command.env(cli), ...environment };
+        const env = { ...cliPathEnvironment(cli), ...command.env(cli), ...environment, ...variables };
         if (command.acpLogout) {
           const logout = yield* startAcpAuthentication({
             executable: cli.executable,
