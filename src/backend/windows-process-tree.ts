@@ -5,6 +5,7 @@ import { createOpenBotLogger } from "@openbot/logging";
 import { Deferred, Effect, Fiber, Schema } from "effect";
 import type { ProcessLaunch } from "./process-launch";
 import { launchedProcessOutput } from "./process-launch-output";
+import { isProcessGroupLeader } from "./provider-process-group";
 
 class ProcessTreeFailed extends Schema.TaggedError<ProcessTreeFailed>()("ProcessTreeFailed", {
   cause: Schema.Defect(),
@@ -107,19 +108,30 @@ const stopTree = Effect.fn("WindowsProcessTree.stopTree")(function* (child: Chil
   yield* Fiber.join(exited);
 });
 
+function signalPosixProcess(child: ChildProcess, signal: NodeJS.Signals): void {
+  const pid = child.pid;
+  if (pid !== undefined && isProcessGroupLeader(child)) {
+    try {
+      process.kill(-pid, signal);
+      return;
+    } catch {}
+  }
+  child.kill(signal);
+}
+
 export const endProcessTree = Effect.fn("ProcessTree.end")(function* (child: ChildProcess) {
   if (child.pid === undefined || child.exitCode !== null || child.signalCode !== null) return;
   if (process.platform === "win32") return yield* stopWindowsProcessTree(child);
   yield* Effect.callback<void>((resume) => {
     const forceKill = setTimeout(() => {
-      if (child.exitCode === null) child.kill("SIGKILL");
+      if (child.exitCode === null) signalPosixProcess(child, "SIGKILL");
     }, 2_000);
     const exited = () => {
       clearTimeout(forceKill);
       resume(Effect.void);
     };
     child.once("exit", exited);
-    child.kill("SIGTERM");
+    signalPosixProcess(child, "SIGTERM");
     return Effect.sync(() => {
       clearTimeout(forceKill);
       child.off("exit", exited);
@@ -130,5 +142,9 @@ export const endProcessTree = Effect.fn("ProcessTree.end")(function* (child: Chi
 export const stopProcessTree = Effect.fn("ProcessTree.stop")(function* (child: ChildProcess) {
   if (child.exitCode !== null || child.signalCode !== null) return;
   if (process.platform === "win32") yield* stopWindowsProcessTree(child);
-  else yield* Effect.try({ try: () => child.kill("SIGTERM"), catch: (cause) => new ProcessTreeFailed({ cause }) });
+  else
+    yield* Effect.try({
+      try: () => signalPosixProcess(child, "SIGTERM"),
+      catch: (cause) => new ProcessTreeFailed({ cause }),
+    });
 });

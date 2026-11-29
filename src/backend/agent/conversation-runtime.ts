@@ -836,11 +836,6 @@ export class ConversationRuntime {
     this.#deletedMessageIds.delete(threadId);
   }
 
-  clearLoadedThreads(): void {
-    this.#loadedThreads.clear();
-    this.#unloadedThreads.clear();
-  }
-
   forgetAgent(agentId: string): void {
     for (const [id, snapshot] of this.#executionSnapshots) {
       if (snapshot.agentId !== agentId) continue;
