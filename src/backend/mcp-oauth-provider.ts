@@ -114,6 +114,7 @@ export const mcpOAuthRecordSchema = z.object({
     .optional(),
   lostAt: z.number().optional(),
   neededScope: z.string().optional(),
+  renewalFailedAt: z.number().optional(),
 });
 
 export type McpOAuthRecord = z.infer<typeof mcpOAuthRecordSchema>;
@@ -230,10 +231,13 @@ export class McpOAuth implements McpOAuthAuthority {
     const stored = yield* mcpSync(() => this.#options.storage.read(key));
     if (!stored?.tokens) return null;
     const fallback = stored.tokens.access_token;
-    if (!expiringSoon(stored)) return fallback;
-    if (!credentialIssuer(stored.tokens, stored)) return fallback;
+    const refused = stored.renewalFailedAt !== undefined;
+    if (!refused && !expiringSoon(stored)) return fallback;
+    if (!credentialIssuer(stored.tokens, stored)) return refused ? null : fallback;
     yield* this.#refresh(key);
-    return yield* mcpSync(() => this.#options.storage.read(key)?.tokens?.access_token ?? null);
+    const current = yield* mcpSync(() => this.#options.storage.read(key));
+    if (current?.renewalFailedAt !== undefined && current.tokens?.access_token === fallback) return null;
+    return current?.tokens?.access_token ?? null;
   }).bind(this);
 
   readonly refreshAccessToken = Effect.fn("McpOAuth.refreshAccessToken")(function* (
@@ -250,8 +254,20 @@ export class McpOAuth implements McpOAuthAuthority {
       return yield* this.#end(key, rejected);
     if ((yield* this.#refresh(key)) === "unusable") return yield* this.#end(key, rejected);
     const next = yield* mcpSync(() => this.#options.storage.read(key)?.tokens?.access_token ?? null);
-    return next === rejected ? null : next;
+    if (next !== rejected) return next;
+    yield* this.#recordRenewalFailure(key, rejected);
+    return null;
   }).bind(this);
+
+  readonly #recordRenewalFailure = Effect.fn("McpOAuth.recordRenewalFailure")(function* (
+    this: McpOAuth,
+    key: string,
+    rejected: string,
+  ) {
+    const stored = yield* mcpSync(() => this.#options.storage.read(key));
+    if (stored?.tokens?.access_token !== rejected || stored.renewalFailedAt !== undefined) return;
+    yield* this.#options.storage.write(key, { ...stored, renewalFailedAt: Date.now() });
+  });
 
   readonly endRefusedSignIn = Effect.fn("McpOAuth.endRefusedSignIn")(function* (
     this: McpOAuth,
@@ -280,7 +296,7 @@ export class McpOAuth implements McpOAuthAuthority {
     const stored = yield* mcpSync(() => this.#options.storage.read(key));
     if (!stored?.tokens) return null;
     if (stored.tokens.access_token !== rejected) return stored.tokens.access_token;
-    const { tokens: _tokens, obtainedAt: _obtainedAt, ...kept } = stored;
+    const { tokens: _tokens, obtainedAt: _obtainedAt, renewalFailedAt: _renewalFailedAt, ...kept } = stored;
     yield* this.#options.storage.write(key, { ...kept, lostAt: Date.now() });
     return null;
   });
@@ -408,7 +424,7 @@ export class McpOAuth implements McpOAuthAuthority {
       begin: (lookup) =>
         Effect.gen({ self: this }, function* () {
           const stored = this.#options.storage.read(key);
-          if (cancelled || abandoned || (stored?.tokens && stored.neededScope === undefined)) return false;
+          if (cancelled || abandoned || (stored?.tokens && !needsNewGrant(stored))) return false;
           const controller = new AbortController();
           const fetchFn = provider.watchRegistration(this.#fetch(key, controller.signal));
           const serverLookup = stored?.neededScope === undefined ? lookup : "this-server-or-origin";
@@ -550,7 +566,7 @@ export class McpOAuth implements McpOAuthAuthority {
   needsSignIn(url: string): boolean {
     const key = mcpOAuthAccountKey(url);
     const record = key === null ? undefined : this.#options.storage.read(key);
-    if (record?.tokens) return record.neededScope !== undefined;
+    if (record?.tokens) return needsNewGrant(record);
     return record?.lostAt !== undefined || record?.app !== undefined;
   }
 
@@ -1147,6 +1163,7 @@ class McpOAuthClientProvider implements OAuthClientProvider {
           tokens,
           obtainedAt: Date.now(),
           lostAt: undefined,
+          renewalFailedAt: undefined,
           ...(this.#exchangingCode ? { neededScope: undefined } : {}),
         });
         this.#registeredClient = undefined;
@@ -1203,7 +1220,13 @@ class McpOAuthClientProvider implements OAuthClientProvider {
     if (!clientRefused && !(cause instanceof InvalidGrantError)) return refreshCanPass(cause) ? "kept" : "unusable";
     const current = this.#record();
     if (current.tokens?.refresh_token !== refreshToken) return "kept";
-    const { tokens: _tokens, obtainedAt: _obtainedAt, client: registration, ...kept } = current;
+    const {
+      tokens: _tokens,
+      obtainedAt: _obtainedAt,
+      renewalFailedAt: _renewalFailedAt,
+      client: registration,
+      ...kept
+    } = current;
     yield* this.#options.storage.write(this.#options.key, {
       ...kept,
       ...(registration && !clientRefused ? { client: registration } : {}),
@@ -1332,10 +1355,10 @@ class McpOAuthClientProvider implements OAuthClientProvider {
           else yield* this.#options.storage.clear(this.#options.key);
           return;
         }
-        const { tokens, obtainedAt, client, ...kept } = record;
+        const { tokens, obtainedAt, renewalFailedAt, client, ...kept } = record;
         yield* this.#options.storage.write(
           this.#options.key,
-          scope === "client" ? { ...kept, tokens, obtainedAt } : { ...kept, client },
+          scope === "client" ? { ...kept, tokens, obtainedAt, renewalFailedAt } : { ...kept, client },
         );
       }),
     );
@@ -1903,6 +1926,10 @@ function withIssuedSecretMethod(
 function errorKind(error: unknown): string {
   const cause = error instanceof McpOperationError ? error.cause : error;
   return cause instanceof Error ? cause.name : "unknown";
+}
+
+function needsNewGrant(record: McpOAuthRecord): boolean {
+  return record.neededScope !== undefined || record.renewalFailedAt !== undefined;
 }
 
 function expiringSoon(record: McpOAuthRecord, marginMs = TOKEN_REFRESH_MARGIN_MS): boolean {
