@@ -62,6 +62,8 @@ export type {
   ProviderHistoryTurnCursor,
 } from "./database/provider-history-store";
 
+import { keepNewMessagesAfterStored } from "./database/thread-message-order";
+
 import { perfTimed } from "./perf-probe-hooks";
 
 export type { ProviderSession } from "./database/provider-sessions";
@@ -299,6 +301,10 @@ export class OpenBotDatabase {
     return perfTimed("db.persistConversation", () =>
       this.#conversationWrites.persistConversation(snapshot, eventType, payload, commandId),
     );
+  }
+
+  keepNewMessagesAfterStored(threadId: string, messages: readonly ConversationMessage[]): void {
+    keepNewMessagesAfterStored(this.connection, threadId, messages);
   }
 
   persistStreamingMessage(input: StreamingMessageWrite): number {
