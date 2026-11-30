@@ -6,6 +6,9 @@ export const messages = {
   "server.connection.loading": "{name} を読み込んでいます",
   "server.connection.connecting": "{name} に接続しています",
   "server.connection.reconnecting": "{name} に再接続しています",
+  "server.connection.unreachable": "{name} に接続できません",
+  "server.connection.unreachableHint":
+    "そのコンピューターの電源が入っていて OpenBot が開いていることを確認してください。問題がなければ、別のネットワークを試してください。",
   "server.connection.blocked": "{name} で対応が必要です",
   "server.connection.nextRetry": "{seconds} 秒後に再試行します。",
   "server.connection.loadingHint": "このサーバーの読み込み中に、別のサーバーを選択できます。",

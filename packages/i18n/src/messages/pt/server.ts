@@ -6,6 +6,9 @@ export const messages = {
   "server.connection.loading": "Carregando {name}",
   "server.connection.connecting": "Conectando a {name}",
   "server.connection.reconnecting": "Reconectando a {name}",
+  "server.connection.unreachable": "Não foi possível conectar a {name}",
+  "server.connection.unreachableHint":
+    "Verifique se o computador dele está ligado e se o OpenBot está aberto. Se estiverem, tente outra rede.",
   "server.connection.blocked": "{name} precisa da sua atenção",
   "server.connection.nextRetry": "Próxima tentativa em {seconds} segundos.",
   "server.connection.loadingHint": "Você pode selecionar outro servidor enquanto este carrega.",

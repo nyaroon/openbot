@@ -6,6 +6,8 @@ export const messages = {
   "server.connection.loading": "جارٍ تحميل {name}",
   "server.connection.connecting": "جارٍ الاتصال بـ {name}",
   "server.connection.reconnecting": "جارٍ إعادة الاتصال بـ {name}",
+  "server.connection.unreachable": "تعذّر الوصول إلى {name}",
+  "server.connection.unreachableHint": "تأكد من أن حاسوبه يعمل وأن OpenBot مفتوح. إذا كانا كذلك، فجرّب شبكة أخرى.",
   "server.connection.blocked": "يحتاج {name} إلى انتباهك",
   "server.connection.nextRetry": "المحاولة التالية خلال {seconds} ثانية.",
   "server.connection.loadingHint": "يمكنك اختيار خادم آخر أثناء تحميل هذا الخادم.",
