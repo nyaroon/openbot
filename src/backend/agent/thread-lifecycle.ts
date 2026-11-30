@@ -97,8 +97,8 @@ import {
   codexSandboxConfig,
   codexSandboxMode,
   existingAgentFolders,
+  providerWorkspace,
   workspaceExcludedFolders,
-  workspaceWritableRoots,
 } from "./workspace-sandbox";
 
 const logger = createOpenBotLogger("thread-lifecycle");
@@ -666,13 +666,26 @@ export class ThreadLifecycle {
     const section = this.#sectionTeammates(agent.id);
     const proxy = client.provider === "codex" ? yield* this.#proxyFingerprint(mcpServers) : null;
     const instructionsFile = yield* this.#instructionsFile(agent, client);
-    const config = yield* this.codexConfigEffect(agent, client, mcpServers, own, toolRuntimes, environment);
+    const { sharedRoot, ...workspace } = yield* providerWorkspace(
+      agent,
+      client.provider,
+      this.#store.sharedRoot,
+      this.writeAreas(),
+    ).pipe(toThreadOperationFailed);
+    const config = yield* this.codexConfigEffect(
+      agent,
+      client,
+      mcpServers,
+      own,
+      toolRuntimes,
+      environment,
+      workspace.runtimeWorkspaceRoots,
+    );
     const params: DynamicRecord = {
       ...config,
       model: agent.model,
       effort: agent.reasoningEffort,
-      cwd: agent.workspacePath,
-      runtimeWorkspaceRoots: workspaceWritableRoots(agent, this.#store.sharedRoot),
+      ...workspace,
       approvalPolicy: this.approvalPolicy(agent),
       approvalsReviewer: "user",
       sandbox: codexSandboxMode(agent),
@@ -682,7 +695,7 @@ export class ThreadLifecycle {
       ...this.#channelToolsParam(client, publicThreadId),
       ...this.#excludedInstructionFilesParam(instructionsFile),
       ...this.#instructions(
-        agent,
+        { ...agent, workspacePath: workspace.cwd },
         client,
         section,
         this.#computerUseInOwnChat(owner, publicThreadId),
@@ -691,6 +704,8 @@ export class ThreadLifecycle {
         mcpServers,
         instructionsFile,
         yield* this.#workspaceSkills(agent, client),
+        sharedRoot,
+        workspace.runtimeWorkspaceRoots.slice(2),
       ),
       serviceName: "openbot",
       dynamicTools: visibleDynamicTools(client.provider),
@@ -855,6 +870,7 @@ export class ThreadLifecycle {
     own: CodexOwnServers,
     toolRuntimes: McpToolRuntimes,
     environment: Readonly<Record<string, string>>,
+    workspaceRoots: readonly string[],
   ): Effect.fn.Return<
     {
       config?: {
@@ -895,7 +911,9 @@ export class ThreadLifecycle {
           ...CODEX_DIRECT_ONLY_NAMESPACES,
           ...codexDirectMcpNamespaces(servers),
         ],
-        ...(yield* codexSandboxConfig(agent, this.#store.sharedRoot, this.writeAreas())),
+        ...(yield* codexSandboxConfig(agent, this.#store.sharedRoot, this.writeAreas(), workspaceRoots).pipe(
+          toThreadOperationFailed,
+        )),
         ...Object.fromEntries(
           Object.entries(environment).map(([name, value]) => [`shell_environment_policy.set.${name}`, value]),
         ),
@@ -1206,10 +1224,13 @@ export class ThreadLifecycle {
     mcpServers: readonly McpServerConfig[],
     instructionsFile: InstructionsFileInPrompt,
     workspaceSkills: readonly string[] = [],
+    sharedRoot = this.#store.sharedRoot,
+    folders?: readonly string[],
   ): DynamicRecord {
     const memoryEnabled = agentMemoryEnabled(agent);
     const memories = memoryEnabled ? this.#memories.essentialFor(agent.id) : [];
     const options = {
+      ...(folders ? { folders } : {}),
       computerUseInOwnChat,
       computerUseNotReady:
         agentComputerUseEnabled(agent) && !mcpServers.some((config) => config.id === COMPUTER_USE_MCP_SERVER_ID),
@@ -1256,7 +1277,7 @@ export class ThreadLifecycle {
     };
     const instructions = developerInstructions(
       agent,
-      this.#store.sharedRoot,
+      sharedRoot,
       memories,
       this.#store.automationRoot,
       this.#store.agentDefaults(),
@@ -1337,12 +1358,17 @@ export class ThreadLifecycle {
     const configs = this.#agentMcpServers(agent);
     const toolRuntimes = this.#toolRuntimes();
     const instructionsFile = yield* this.#instructionsFile(agent, client);
+    const { sharedRoot, ...workspace } = yield* providerWorkspace(
+      agent,
+      client.provider,
+      this.#store.sharedRoot,
+      this.writeAreas(),
+    ).pipe(toThreadOperationFailed);
     return {
       threadId: externalThreadId,
       model: agent.model,
       effort: agent.reasoningEffort,
-      cwd: agent.workspacePath,
-      runtimeWorkspaceRoots: workspaceWritableRoots(agent, this.#store.sharedRoot),
+      ...workspace,
       approvalPolicy: this.approvalPolicy(agent),
       approvalsReviewer: "user",
       sandbox: codexSandboxMode(agent),
@@ -1352,7 +1378,7 @@ export class ThreadLifecycle {
       ...this.#channelToolsParam(client, publicThreadId),
       ...this.#excludedInstructionFilesParam(instructionsFile),
       ...this.#instructions(
-        agent,
+        { ...agent, workspacePath: workspace.cwd },
         client,
         this.#sectionTeammates(agent.id),
         computerUseInOwnChat,
@@ -1361,6 +1387,8 @@ export class ThreadLifecycle {
         configs,
         instructionsFile,
         yield* this.#workspaceSkills(agent, client),
+        sharedRoot,
+        workspace.runtimeWorkspaceRoots.slice(2),
       ),
       ...(client.provider === "codex" ? {} : { dynamicTools: visibleDynamicTools(client.provider) }),
       ...(yield* this.codexConfigEffect(
@@ -1370,6 +1398,7 @@ export class ThreadLifecycle {
         yield* this.codexOwnServersEffect(client, configs, toolRuntimes),
         toolRuntimes,
         this.#agentEnvironment(),
+        workspace.runtimeWorkspaceRoots,
       )),
     };
   }).bind(this);
