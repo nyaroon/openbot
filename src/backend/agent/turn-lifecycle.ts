@@ -342,6 +342,11 @@ function keepBounded<V>(map: Map<string, V>, key: string, value: V): void {
   }
 }
 
+interface HeldNoAnswerNotice {
+  provider: AgentProviderId;
+  model: string | null;
+}
+
 export interface TurnLifecycleOptions {
   store: AgentStore;
   mailbox: MailboxStore;
@@ -439,6 +444,7 @@ export class TurnLifecycle {
   readonly #followUpTurns = new Set<string>();
   readonly #quietChannelTurns = new Set<string>();
   readonly #quietEmptyAnswers = new Set<string>();
+  readonly #heldNoAnswerNotices = new Map<string, HeldNoAnswerNotice>();
   readonly #quietEndTimers = new Map<string, NodeJS.Timeout>();
   readonly #quietStops = new Set<string>();
   readonly #quietRepeats = new Set<string>();
@@ -604,6 +610,7 @@ export class TurnLifecycle {
     this.#taskStartTurns.clear();
     this.#quietChannelTurns.clear();
     this.#quietEmptyAnswers.clear();
+    this.#heldNoAnswerNotices.clear();
     for (const timer of this.#quietEndTimers.values()) clearTimeout(timer);
     this.#quietEndTimers.clear();
     this.#quietStops.clear();
@@ -1129,8 +1136,24 @@ export class TurnLifecycle {
     )
       return;
     logger.info("A turn ended with no answer after its steps.", { agentId, turnId, provider: source.provider });
+    keepBounded(this.#heldNoAnswerNotices, turnId, {
+      provider: source.provider,
+      model: this.#hooks.turnModel(agentId, turnId),
+    });
+  }
+
+  #heldNoAnswerNotice(turnIds: readonly string[]): HeldNoAnswerNotice | undefined {
+    return turnIds.map((id) => this.#heldNoAnswerNotices.get(id)).find((notice) => notice !== undefined);
+  }
+
+  #showNoAnswerAfterSteps(
+    agentId: string,
+    turnId: string,
+    { provider, model }: HeldNoAnswerNotice,
+    messages: ConversationMessage[],
+  ): void {
     const notice = sourceText("error.provider.noAnswerAfterSteps", {
-      provider: agentProviderDescriptor(source.provider).displayName,
+      provider: agentProviderDescriptor(provider).displayName,
     });
     messages.push({
       id: `${turnId}:no-answer`,
@@ -1143,8 +1166,8 @@ export class TurnLifecycle {
     });
     this.#hooks.emitError("agent_error", notice, agentId, {
       causeCode: "empty_answer",
-      provider: source.provider,
-      model: this.#hooks.turnModel(agentId, turnId),
+      provider,
+      model,
       turnId,
       severity: "warning",
     });
@@ -2658,10 +2681,18 @@ export class TurnLifecycle {
           this.#teammateWorksInBackground(agentId, laneTaskId));
       const turnPlan = snapshot.messages.find((message) => message.id === `${turnId}:plan`)?.plan ?? null;
       const toolSteps = trace?.steps.filter((step) => step.kind === "tool") ?? [];
+      const requestTurnIds = [turnId, ...deliveries.flatMap(({ planContinuation }) => planContinuation?.turnIds ?? [])];
+      const turnShowsResult =
+        latestAssistant !== undefined ||
+        snapshot.messages.some((message) => message.turnId === turnId && showsOutput(message));
+      if (turnShowsResult) for (const id of requestTurnIds) this.#heldNoAnswerNotices.delete(id);
+      const heldNoAnswerNotice = turnShowsResult ? undefined : this.#heldNoAnswerNotice(requestTurnIds);
+      const checkedAnswer =
+        latestAssistant?.text ?? (heldNoAnswerNotice !== undefined && toolSteps.length > 0 ? "" : undefined);
       const finishCheck: FinishCheckMode =
-        latestAssistant === undefined ||
+        checkedAnswer === undefined ||
         this.#hooks.checkFinish === undefined ||
-        (toolSteps.length === 0 && !promisesWork(latestAssistant.text) && !awaitsEarlierRequest)
+        (toolSteps.length === 0 && !promisesWork(checkedAnswer) && !awaitsEarlierRequest)
           ? "no"
           : continueMode;
       const proposed =
@@ -2681,7 +2712,7 @@ export class TurnLifecycle {
               nextStep: !awaitsEarlierRequest,
             });
       const gap =
-        proposed?.kind === "check" && latestAssistant
+        proposed?.kind === "check" && checkedAnswer !== undefined
           ? yield* this.#checkFinish(
               agentId,
               laneTaskId,
@@ -2691,7 +2722,7 @@ export class TurnLifecycle {
               toolSteps,
               toolOutcomes,
               turnPlan,
-              latestAssistant.text,
+              checkedAnswer,
               proposed.continuations,
               proposed.earlierGaps,
               awaitsEarlierRequest,
@@ -2708,11 +2739,19 @@ export class TurnLifecycle {
         (considered && considered.kind !== "stopped" && considered.kind !== "limitReached" ? considered : null);
       const planStopped = considered?.kind === "stopped" && latestAssistant === undefined;
       const limitReached = considered?.kind === "limitReached";
-      if (!continuation)
+      if (!continuation) {
         this.#planContinuation.cancel(
           agentId,
           laneTaskId ?? (this.#laneForThread(agentId, threadId) === MESSAGING_LANE ? MESSAGING_LANE : null),
         );
+        for (const id of requestTurnIds) this.#heldNoAnswerNotices.delete(id);
+        if (
+          outcome === "completed" &&
+          heldNoAnswerNotice !== undefined &&
+          !this.#hooks.turnStopped(agentId, laneTaskId, turnId)
+        )
+          this.#showNoAnswerAfterSteps(agentId, turnId, heldNoAnswerNotice, snapshot.messages);
+      }
       const resultsKey = `${agentId}\u0000${publicThreadId}`;
       if (deliveries.length > 0) {
         const terminal = outcome === "failed" ? "failed" : outcome === "interrupted" ? "interrupted" : "completed";
