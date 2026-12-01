@@ -2841,6 +2841,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
               publicKey={server.publicKey}
               active={(foreground && (!othersHeld || server.id === activeServerId)) || backgroundRefreshing}
               background={!foreground}
+              fullLoad={backgroundRefreshing}
               directory={directory}
               register={registerConnection}
               load={loadServer}
