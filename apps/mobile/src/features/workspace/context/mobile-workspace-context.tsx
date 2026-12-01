@@ -824,6 +824,7 @@ export function MobileWorkspaceProvider({ children }: PropsWithChildren) {
   );
   const applyLiveActivityEvent = useLiveActivity({
     servers,
+    serversReady: serverDirectoryState === "ready",
     activeServerId,
     agents: directoryAgents,
     liveState,
