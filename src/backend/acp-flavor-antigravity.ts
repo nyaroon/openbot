@@ -493,5 +493,6 @@ export const ANTIGRAVITY_ACP_FLAVOR: AcpFlavor = {
   sessionProcesses: true,
   modelsLoadWithSession: true,
   keepModelsOnRefreshFailure: true,
+  quietAnswerMarker: true,
   noModelsAfterRetry: () => sourceText("error.provider.geminiNoModels"),
 };
