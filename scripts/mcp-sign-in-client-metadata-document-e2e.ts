@@ -4,6 +4,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { McpServerConfig } from "@openbot/contracts/ipc";
+import { ACCOUNT_SERVICE_ORIGIN, PRODUCT_NAME } from "@openbot/contracts/product";
 import { sourceText } from "@openbot/i18n/source";
 import { createOpenBotLogger } from "@openbot/logging";
 import { Effect } from "effect";
@@ -18,7 +19,7 @@ import { OpenBotDatabase } from "../src/backend/openbot-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
 const out = resolve(import.meta.dirname, "../.openbot-build/mcp-sign-in-client-metadata-document-e2e");
-const CLIENT_METADATA_URL = "https://openbot.run/oauth/mcp-client.json";
+const CLIENT_METADATA_URL = `${ACCOUNT_SERVICE_ORIGIN}/oauth/mcp-client.json`;
 const REDIRECT_URL = "http://127.0.0.1:28417/mcp-auth";
 const OTHER_REDIRECT_URL = "http://127.0.0.1:28418/mcp-auth";
 const ACCESS_TOKEN = "e2e-access-token";
@@ -480,7 +481,8 @@ async function main(): Promise<void> {
     const noDocument = await runCase("registration-refused-no-document", true, "access", false);
     check(
       noDocument,
-      noDocument.attempts[0]?.error?.startsWith("The sign-in server does not accept OpenBot as an app yet.") ?? false,
+      noDocument.attempts[0]?.error?.startsWith(`The sign-in server does not accept ${PRODUCT_NAME} as an app yet.`) ??
+        false,
       `the sign-in said: ${noDocument.attempts[0]?.error}`,
     );
     check(noDocument, noDocument.pageClientIds.length === 0, `the pages named ${noDocument.pageClientIds.join()}`);
@@ -501,7 +503,8 @@ async function main(): Promise<void> {
       );
       check(
         redirect,
-        redirect.attempts[0]?.error?.startsWith("The sign-in server does not accept OpenBot as an app yet.") ?? false,
+        redirect.attempts[0]?.error?.startsWith(`The sign-in server does not accept ${PRODUCT_NAME} as an app yet.`) ??
+          false,
         `the sign-in said: ${redirect.attempts[0]?.error}`,
       );
       check(redirect, redirect.pageClientIds.length === 0, `the pages named ${redirect.pageClientIds.join()}`);
@@ -513,7 +516,8 @@ async function main(): Promise<void> {
     const stored = await runCase("redirect-refused-stored-document", true, "redirect", true, true);
     check(
       stored,
-      stored.attempts[0]?.error?.startsWith("The sign-in server does not accept OpenBot as an app yet.") ?? false,
+      stored.attempts[0]?.error?.startsWith(`The sign-in server does not accept ${PRODUCT_NAME} as an app yet.`) ??
+        false,
       `the sign-in said: ${stored.attempts[0]?.error}`,
     );
     check(stored, stored.pageClientIds.length === 0, `the pages named ${stored.pageClientIds.join()}`);

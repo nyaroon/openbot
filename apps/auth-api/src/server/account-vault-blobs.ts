@@ -3,8 +3,8 @@ import { AccountVaultError, AccountVaultStorageError, notSetUp } from "./account
 import { type ObjectBucket, StorageNotConfiguredError } from "./object-storage";
 
 export const VAULT_BLOB_LIMIT = 12 * 1024 * 1024;
-export const VAULT_BLOB_COUNT_LIMIT = 100;
-export const VAULT_BLOB_TOTAL_LIMIT = 300 * 1024 * 1024;
+const VAULT_BLOB_COUNT_LIMIT = 100;
+const VAULT_BLOB_TOTAL_LIMIT = 300 * 1024 * 1024;
 
 const BLOB_ID = /^[A-Za-z0-9_-]{1,64}$/u;
 

@@ -9,7 +9,7 @@ export interface ObjectHttpMetadata {
   cacheControl?: string;
 }
 
-export interface StoredObjectInfo {
+interface StoredObjectInfo {
   readonly key: string;
   readonly size: number;
   /** The entity tag without quotes. */

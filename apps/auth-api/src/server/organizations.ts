@@ -5,21 +5,21 @@ import { D1AuthRepository } from "./d1-auth-repository";
 import { decryptOrgVaultValue, encryptOrgVaultValue, importOrgVaultKey } from "./org-vault-crypto";
 import { RemoteControlPlaneError, type RemoteFailure, storedAppearance } from "./remote-control-plane";
 
-export const ORG_LIMIT = 100;
-export const ORG_MEMBER_LIMIT = 200;
-export const ORG_VAULT_LIVE_ITEM_LIMIT = 2000;
-export const ORG_VAULT_ITEM_BYTES_LIMIT = 64 * 1024;
+const ORG_LIMIT = 100;
+const ORG_MEMBER_LIMIT = 200;
+const ORG_VAULT_LIVE_ITEM_LIMIT = 2000;
+const ORG_VAULT_ITEM_BYTES_LIMIT = 64 * 1024;
 export const ORG_VAULT_ITEM_BODY_LIMIT = 96 * 1024;
-export const ORG_VAULT_PAGE_DEFAULT = 200;
-export const ORG_VAULT_PAGE_MAX = 500;
+const ORG_VAULT_PAGE_DEFAULT = 200;
+const ORG_VAULT_PAGE_MAX = 500;
 const NAME_MAX = 80;
 const ITEM_ID = /^[A-Za-z0-9_-]{1,64}$/u;
 const KINDS = ["login", "card", "contact", "apiKey"] as const;
 const ROLES = ["owner", "admin", "member"] as const;
 
-export type OrgVaultKind = (typeof KINDS)[number];
+type OrgVaultKind = (typeof KINDS)[number];
 export type OrganizationRole = (typeof ROLES)[number];
-export type OrgVaultRemoval = "deleted" | "unshared";
+type OrgVaultRemoval = "deleted" | "unshared";
 
 export interface OrganizationActor {
   id: string;
@@ -39,7 +39,7 @@ export class OrganizationError extends Error {
 
 export class OrganizationStorageError extends Error {}
 
-export interface OrganizationView {
+interface OrganizationView {
   id: string;
   name: string;
   role: OrganizationRole | null;
@@ -49,7 +49,7 @@ export interface OrganizationView {
   updatedAt: number;
 }
 
-export interface OrganizationMemberView {
+interface OrganizationMemberView {
   userId: string;
   phone: string;
   name: string | null;
@@ -57,7 +57,7 @@ export interface OrganizationMemberView {
   createdAt: number;
 }
 
-export interface OrgVaultContentEntry {
+interface OrgVaultContentEntry {
   itemId: string;
   kind: OrgVaultKind;
   revision: number;
@@ -68,16 +68,16 @@ export interface OrgVaultContentEntry {
   seq: number;
 }
 
-export interface OrgVaultRemovalEntry {
+interface OrgVaultRemovalEntry {
   itemId: string;
   removal: OrgVaultRemoval;
   revision: number;
   seq: number;
 }
 
-export type OrgVaultEntry = OrgVaultContentEntry | OrgVaultRemovalEntry;
+type OrgVaultEntry = OrgVaultContentEntry | OrgVaultRemovalEntry;
 
-export interface OrgVaultPage {
+interface OrgVaultPage {
   role: OrganizationRole;
   changeSeq: number;
   items: OrgVaultEntry[];
@@ -244,7 +244,7 @@ export interface OrganizationServerHooks {
   revokeAll(userId: string, organizationId: string): Effect.Effect<void, RemoteFailure>;
 }
 
-export interface OrganizationServerView {
+interface OrganizationServerView {
   hostId: string;
   name: string;
   appearance: ReturnType<typeof storedAppearance>;
@@ -255,7 +255,7 @@ export interface OrganizationServerView {
   canUnbind: boolean;
 }
 
-export interface OrganizationBindableServer {
+interface OrganizationBindableServer {
   hostId: string;
   name: string;
   appearance: ReturnType<typeof storedAppearance>;

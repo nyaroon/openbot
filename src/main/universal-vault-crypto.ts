@@ -2,7 +2,7 @@ import { createCipheriv, createDecipheriv, randomBytes, scrypt } from "node:cryp
 import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { sourceText } from "@openbot/i18n/source";
 
-export const UNIVERSAL_PASSPHRASE_MIN = 10;
+const UNIVERSAL_PASSPHRASE_MIN = 10;
 export const UNIVERSAL_PASSPHRASE_MAX = 256;
 
 const KEY_BYTES = 32;
@@ -17,7 +17,7 @@ const BLOB_AAD = "openbot-universal-vault:v1:blob:";
 
 export type UniversalItemKind = "login" | "card" | "contact" | "apiKey" | "device" | "mcp" | "skill";
 
-export interface UniversalKdf {
+interface UniversalKdf {
   name: "scrypt";
   n: number;
   r: number;
@@ -30,7 +30,7 @@ export interface UniversalKeyMaterial {
   wrappedKey: string;
 }
 
-export const UNIVERSAL_KDF: UniversalKdf = { name: "scrypt", n: 2 ** 17, r: 8, p: 1 };
+const UNIVERSAL_KDF: UniversalKdf = { name: "scrypt", n: 2 ** 17, r: 8, p: 1 };
 
 export class UniversalVaultWrongPassphraseError extends Error {
   constructor() {
@@ -38,13 +38,13 @@ export class UniversalVaultWrongPassphraseError extends Error {
   }
 }
 
-export class UniversalVaultDataError extends Error {
+class UniversalVaultDataError extends Error {
   constructor(message: string) {
     super(message);
   }
 }
 
-export function requireStrongPassphrase(passphrase: string): void {
+function requireStrongPassphrase(passphrase: string): void {
   if (passphrase.normalize("NFKC").length < UNIVERSAL_PASSPHRASE_MIN)
     throw new Error(sourceText("error.vault.universalPassphraseShort"));
 }

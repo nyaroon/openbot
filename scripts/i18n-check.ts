@@ -47,6 +47,9 @@ const RELEASED_SOURCE_KEYS = new Set([
   "error.connector.onePasswordRateLimited",
 ]);
 
+// Texts whose only user is a feature of the OpenBot project that this product removed (company sign-in). The texts
+// stay in the catalogs, so that catalog changes of the OpenBot project apply without a conflict.
+const REMOVED_FEATURE_KEYS = new Set(["error.mcp.redirectNoSignIn"]);
 const logger = createOpenBotLogger("i18n-check");
 const failures: string[] = [];
 const OBJECT_START = "export const messages = {";
@@ -309,7 +312,7 @@ const code = CODE_ROOTS.flatMap((root) => files(resolve(ROOT, root), CODE_EXTENS
   .map((path) => readFileSync(path, "utf8"))
   .join("\n");
 for (const [key, name] of owner) {
-  if (RELEASED_SOURCE_KEYS.has(key)) continue;
+  if (RELEASED_SOURCE_KEYS.has(key) || REMOVED_FEATURE_KEYS.has(key)) continue;
   if (!code.includes(`"${key}"`) && !code.includes(`'${key}'`) && !code.includes(`\`${key}\``)) {
     failures.push(`en/${name}.ts: ${key} is not used. Remove it, or name it as a literal where it renders.`);
   }

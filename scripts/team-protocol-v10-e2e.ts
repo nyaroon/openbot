@@ -463,7 +463,13 @@ try {
     );
     assert.equal(compatibility.negotiatedProtocol, TEAM_PROTOCOL_V9);
     const released = decodeTeamProtocolSupportV9(fixture("v9/host-compatibility.json"));
-    assert.deepEqual(compatibility.capabilities, released.capabilities);
+    // The fixture is the list of a released host. It has names that this product removed (hosted sites), and the
+    // protocol 9 host of this test answers only with the names that the registry has.
+    const known = new Set<string>(teamCapabilitiesForProtocol(TEAM_PROTOCOL_V9));
+    assert.deepEqual(
+      compatibility.capabilities,
+      released.capabilities.filter((capability) => known.has(capability)),
+    );
     assert.ok(!v9Host.protocols.includes(String(TEAM_PROTOCOL_V10)), `Protocols sent: ${v9Host.protocols.join()}.`);
     assert.deepEqual(v9Host.absent, []);
     return { negotiatedProtocol: compatibility.negotiatedProtocol, protocolsSent: v9Host.protocols };

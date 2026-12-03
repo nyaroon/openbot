@@ -3,13 +3,13 @@ import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values"
 import { Effect } from "effect";
 import { type ObjectBucket, StorageNotConfiguredError } from "./object-storage";
 
-export const ARTIFACT_HTML_LIMIT = 512_000;
+const ARTIFACT_HTML_LIMIT = 512_000;
 export const ARTIFACT_BODY_LIMIT = 2 * ARTIFACT_HTML_LIMIT;
-export const ARTIFACT_TITLE_LIMIT = 200;
-export const ARTIFACT_LIMIT = 500;
+const ARTIFACT_TITLE_LIMIT = 200;
+const ARTIFACT_LIMIT = 500;
 export const ARTIFACT_VERSION_LIMIT = 20;
-export const ARTIFACT_COMMENT_LIMIT = 2_000;
-export const ARTIFACT_COMMENTS_LIMIT = 200;
+const ARTIFACT_COMMENT_LIMIT = 2_000;
+const ARTIFACT_COMMENTS_LIMIT = 200;
 
 const ID = /^[A-Za-z0-9_-]{22}$/u;
 
@@ -44,13 +44,13 @@ export interface ArtifactView {
   updatedAt: number;
 }
 
-export interface ArtifactVersionView {
+interface ArtifactVersionView {
   version: number;
   bytes: number;
   createdAt: number;
 }
 
-export interface ArtifactCommentView {
+interface ArtifactCommentView {
   id: string;
   author: string;
   body: string;

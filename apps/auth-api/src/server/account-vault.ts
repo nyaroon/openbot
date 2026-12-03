@@ -1,11 +1,11 @@
 import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { Effect } from "effect";
 
-export const VAULT_CIPHERTEXT_LIMIT = 64 * 1024;
+const VAULT_CIPHERTEXT_LIMIT = 64 * 1024;
 export const VAULT_ITEM_BODY_LIMIT = 96 * 1024;
-export const VAULT_LIVE_ITEM_LIMIT = 2000;
-export const VAULT_PAGE_DEFAULT = 200;
-export const VAULT_PAGE_MAX = 500;
+const VAULT_LIVE_ITEM_LIMIT = 2000;
+const VAULT_PAGE_DEFAULT = 200;
+const VAULT_PAGE_MAX = 500;
 export const VAULT_TOMBSTONE_RETENTION_MS = 90 * 24 * 60 * 60_000;
 
 const KINDS = ["login", "card", "contact", "apiKey", "device", "mcp", "skill"] as const;
@@ -18,10 +18,10 @@ const NONCE_BYTES = 12;
 const SCRYPT_COST_MIN = 2 ** 15;
 const SCRYPT_COST_MAX = 2 ** 20;
 
-export type VaultItemKind = (typeof KINDS)[number];
-export type VaultRemoval = "deleted" | "unshared";
+type VaultItemKind = (typeof KINDS)[number];
+type VaultRemoval = "deleted" | "unshared";
 
-export interface VaultKdf {
+interface VaultKdf {
   name: "scrypt";
   n: number;
   r: number;
@@ -35,7 +35,7 @@ export interface VaultMetaInput {
   baseRevision: number | null;
 }
 
-export interface VaultMeta {
+interface VaultMeta {
   kdf: VaultKdf;
   salt: string;
   wrappedKey: string;
@@ -55,7 +55,7 @@ export interface VaultItemRemoval {
   mode: VaultRemoval;
 }
 
-export interface VaultItemEntry {
+interface VaultItemEntry {
   id: string;
   kind: VaultItemKind;
   revision: number;
@@ -65,7 +65,7 @@ export interface VaultItemEntry {
   seq: number;
 }
 
-export interface VaultItemPage {
+interface VaultItemPage {
   items: VaultItemEntry[];
   next: number;
   more: boolean;

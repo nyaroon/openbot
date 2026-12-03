@@ -391,7 +391,7 @@ and runs its safe mode: each member's app shows why the server does not start an
 runs. The safe mode opens no database. After one hour it exits, and the restart policy starts the
 container again. A newer image is the fix. See hosted servers.
 
-The entrypoint also starts the [watchdog](hosted-servers.md#watchdog) of the hosted servers. When
+The entrypoint also starts the watchdog of the hosted servers. When
 main stops updating its heartbeat file for 10 minutes, for example because its main thread is
 blocked, the watchdog stops OpenBot with `SIGKILL`. The container then exits, and the restart policy
 starts it again. A blocked main thread cannot answer `docker stop`, so without the watchdog the

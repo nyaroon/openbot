@@ -1,4 +1,3 @@
-import { ACCOUNT_SERVICE_ORIGIN } from "@openbot/contracts/product";
 /**
  * The plugins the marketplace offers.
  *
@@ -65,7 +64,7 @@ const AAVE: MarketplacePluginDetail = {
   installs: 0,
   featured: true,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/aave`,
+  shareUrl: "https://jujurly.id/plugins/aave",
 };
 
 const CANVA: MarketplacePluginDetail = {
@@ -106,7 +105,7 @@ const CANVA: MarketplacePluginDetail = {
   installs: 0,
   featured: true,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/canva`,
+  shareUrl: "https://jujurly.id/plugins/canva",
 };
 
 const LINEAR: MarketplacePluginDetail = {
@@ -147,7 +146,7 @@ const LINEAR: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/linear`,
+  shareUrl: "https://jujurly.id/plugins/linear",
 };
 
 const NOTION: MarketplacePluginDetail = {
@@ -188,7 +187,7 @@ const NOTION: MarketplacePluginDetail = {
   installs: 0,
   featured: true,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/notion`,
+  shareUrl: "https://jujurly.id/plugins/notion",
 };
 
 const OBSIDIAN: MarketplacePluginDetail = {
@@ -246,7 +245,7 @@ const OBSIDIAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/obsidian`,
+  shareUrl: "https://jujurly.id/plugins/obsidian",
 };
 
 const ATLASSIAN: MarketplacePluginDetail = {
@@ -286,7 +285,7 @@ const ATLASSIAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/atlassian`,
+  shareUrl: "https://jujurly.id/plugins/atlassian",
 };
 
 const TODOIST: MarketplacePluginDetail = {
@@ -326,7 +325,7 @@ const TODOIST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/todoist`,
+  shareUrl: "https://jujurly.id/plugins/todoist",
 };
 
 const TICKTICK: MarketplacePluginDetail = {
@@ -366,7 +365,7 @@ const TICKTICK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/ticktick`,
+  shareUrl: "https://jujurly.id/plugins/ticktick",
 };
 
 const TRELLO: MarketplacePluginDetail = {
@@ -406,7 +405,7 @@ const TRELLO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/trello`,
+  shareUrl: "https://jujurly.id/plugins/trello",
 };
 
 const COBRAIN: MarketplacePluginDetail = {
@@ -446,7 +445,7 @@ const COBRAIN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/cobrain`,
+  shareUrl: "https://jujurly.id/plugins/cobrain",
 };
 
 const HONCHO: MarketplacePluginDetail = {
@@ -505,7 +504,7 @@ const HONCHO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/honcho`,
+  shareUrl: "https://jujurly.id/plugins/honcho",
 };
 
 const HINDSIGHT: MarketplacePluginDetail = {
@@ -567,7 +566,7 @@ const HINDSIGHT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/hindsight`,
+  shareUrl: "https://jujurly.id/plugins/hindsight",
 };
 
 const MEM0: MarketplacePluginDetail = {
@@ -611,7 +610,7 @@ const MEM0: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/mem0`,
+  shareUrl: "https://jujurly.id/plugins/mem0",
 };
 
 const FIGMA: MarketplacePluginDetail = {
@@ -666,7 +665,7 @@ const FIGMA: MarketplacePluginDetail = {
   installs: 0,
   featured: true,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/figma`,
+  shareUrl: "https://jujurly.id/plugins/figma",
 };
 
 const PAPER: MarketplacePluginDetail = {
@@ -702,7 +701,7 @@ const PAPER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/paper`,
+  shareUrl: "https://jujurly.id/plugins/paper",
 };
 
 const HIGGSFIELD: MarketplacePluginDetail = {
@@ -743,7 +742,7 @@ const HIGGSFIELD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/higgsfield`,
+  shareUrl: "https://jujurly.id/plugins/higgsfield",
 };
 
 const SUNRA: MarketplacePluginDetail = {
@@ -784,7 +783,7 @@ const SUNRA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/sunra`,
+  shareUrl: "https://jujurly.id/plugins/sunra",
 };
 
 const ELEVENLABS: MarketplacePluginDetail = {
@@ -825,7 +824,7 @@ const ELEVENLABS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/elevenlabs`,
+  shareUrl: "https://jujurly.id/plugins/elevenlabs",
 };
 
 const APPLE_APPS: MarketplacePluginDetail = {
@@ -865,7 +864,7 @@ const APPLE_APPS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/apple-apps`,
+  shareUrl: "https://jujurly.id/plugins/apple-apps",
 };
 
 const SENTRY: MarketplacePluginDetail = {
@@ -905,7 +904,7 @@ const SENTRY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/sentry`,
+  shareUrl: "https://jujurly.id/plugins/sentry",
 };
 
 const APPSIGNAL: MarketplacePluginDetail = {
@@ -946,7 +945,7 @@ const APPSIGNAL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/appsignal`,
+  shareUrl: "https://jujurly.id/plugins/appsignal",
 };
 
 const GITLAB: MarketplacePluginDetail = {
@@ -987,7 +986,7 @@ const GITLAB: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/gitlab`,
+  shareUrl: "https://jujurly.id/plugins/gitlab",
 };
 
 const VERCEL: MarketplacePluginDetail = {
@@ -1028,7 +1027,7 @@ const VERCEL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/vercel`,
+  shareUrl: "https://jujurly.id/plugins/vercel",
 };
 
 const CLOUDFLARE: MarketplacePluginDetail = {
@@ -1068,7 +1067,7 @@ const CLOUDFLARE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/cloudflare`,
+  shareUrl: "https://jujurly.id/plugins/cloudflare",
 };
 
 const SUPABASE: MarketplacePluginDetail = {
@@ -1108,7 +1107,7 @@ const SUPABASE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/supabase`,
+  shareUrl: "https://jujurly.id/plugins/supabase",
 };
 
 const NEON: MarketplacePluginDetail = {
@@ -1151,7 +1150,7 @@ const NEON: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/neon`,
+  shareUrl: "https://jujurly.id/plugins/neon",
 };
 
 const PRISMA: MarketplacePluginDetail = {
@@ -1191,7 +1190,7 @@ const PRISMA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/prisma`,
+  shareUrl: "https://jujurly.id/plugins/prisma",
 };
 
 const NETLIFY: MarketplacePluginDetail = {
@@ -1232,7 +1231,7 @@ const NETLIFY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/netlify`,
+  shareUrl: "https://jujurly.id/plugins/netlify",
 };
 
 const RAILWAY: MarketplacePluginDetail = {
@@ -1272,7 +1271,7 @@ const RAILWAY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/railway`,
+  shareUrl: "https://jujurly.id/plugins/railway",
 };
 
 const RENDER: MarketplacePluginDetail = {
@@ -1330,7 +1329,7 @@ const RENDER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/render`,
+  shareUrl: "https://jujurly.id/plugins/render",
 };
 
 const CLOUD66: MarketplacePluginDetail = {
@@ -1371,7 +1370,7 @@ const CLOUD66: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/cloud66`,
+  shareUrl: "https://jujurly.id/plugins/cloud66",
 };
 
 const CONTEXT7: MarketplacePluginDetail = {
@@ -1406,7 +1405,7 @@ const CONTEXT7: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/context7`,
+  shareUrl: "https://jujurly.id/plugins/context7",
 };
 
 const HUGGINGFACE: MarketplacePluginDetail = {
@@ -1441,7 +1440,7 @@ const HUGGINGFACE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/huggingface`,
+  shareUrl: "https://jujurly.id/plugins/huggingface",
 };
 
 const STRIPE: MarketplacePluginDetail = {
@@ -1481,7 +1480,7 @@ const STRIPE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/stripe`,
+  shareUrl: "https://jujurly.id/plugins/stripe",
 };
 
 const REVENUECAT: MarketplacePluginDetail = {
@@ -1540,7 +1539,7 @@ const REVENUECAT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/revenuecat`,
+  shareUrl: "https://jujurly.id/plugins/revenuecat",
 };
 
 const POSTHOG: MarketplacePluginDetail = {
@@ -1598,7 +1597,7 @@ const POSTHOG: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/posthog`,
+  shareUrl: "https://jujurly.id/plugins/posthog",
 };
 
 const AIRTABLE: MarketplacePluginDetail = {
@@ -1648,7 +1647,7 @@ const AIRTABLE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/airtable`,
+  shareUrl: "https://jujurly.id/plugins/airtable",
 };
 
 const FIRECRAWL: MarketplacePluginDetail = {
@@ -1706,7 +1705,7 @@ const FIRECRAWL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/firecrawl`,
+  shareUrl: "https://jujurly.id/plugins/firecrawl",
 };
 
 const BRAVE_SEARCH: MarketplacePluginDetail = {
@@ -1760,7 +1759,7 @@ const BRAVE_SEARCH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/brave-search`,
+  shareUrl: "https://jujurly.id/plugins/brave-search",
 };
 
 const RESEND: MarketplacePluginDetail = {
@@ -1812,7 +1811,7 @@ const RESEND: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/resend`,
+  shareUrl: "https://jujurly.id/plugins/resend",
 };
 
 const OMNISEND: MarketplacePluginDetail = {
@@ -1869,7 +1868,7 @@ const OMNISEND: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/omnisend`,
+  shareUrl: "https://jujurly.id/plugins/omnisend",
 };
 
 const POSTIZ: MarketplacePluginDetail = {
@@ -1928,7 +1927,7 @@ const POSTIZ: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/postiz`,
+  shareUrl: "https://jujurly.id/plugins/postiz",
 };
 
 const TRYPOST: MarketplacePluginDetail = {
@@ -1968,7 +1967,7 @@ const TRYPOST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/trypost`,
+  shareUrl: "https://jujurly.id/plugins/trypost",
 };
 
 const COMPOSIO: MarketplacePluginDetail = {
@@ -2026,7 +2025,7 @@ const COMPOSIO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/composio`,
+  shareUrl: "https://jujurly.id/plugins/composio",
 };
 
 const CLICKUP: MarketplacePluginDetail = {
@@ -2066,7 +2065,7 @@ const CLICKUP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/clickup`,
+  shareUrl: "https://jujurly.id/plugins/clickup",
 };
 
 const COINBASE: MarketplacePluginDetail = {
@@ -2109,7 +2108,7 @@ const COINBASE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/coinbase`,
+  shareUrl: "https://jujurly.id/plugins/coinbase",
 };
 
 const ROBINHOOD: MarketplacePluginDetail = {
@@ -2149,7 +2148,7 @@ const ROBINHOOD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/robinhood`,
+  shareUrl: "https://jujurly.id/plugins/robinhood",
 };
 
 const PLUGIN_1INCH: MarketplacePluginDetail = {
@@ -2184,7 +2183,7 @@ const PLUGIN_1INCH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/1inch`,
+  shareUrl: "https://jujurly.id/plugins/1inch",
 };
 
 const PLUGIN_21ST: MarketplacePluginDetail = {
@@ -2224,7 +2223,7 @@ const PLUGIN_21ST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/21st`,
+  shareUrl: "https://jujurly.id/plugins/21st",
 };
 
 const PLUGIN_2CHAT: MarketplacePluginDetail = {
@@ -2264,7 +2263,7 @@ const PLUGIN_2CHAT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/2chat`,
+  shareUrl: "https://jujurly.id/plugins/2chat",
 };
 
 const ADOBE_ANALYTICS: MarketplacePluginDetail = {
@@ -2305,7 +2304,7 @@ const ADOBE_ANALYTICS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/adobe-analytics`,
+  shareUrl: "https://jujurly.id/plugins/adobe-analytics",
 };
 
 const ADSPIRER: MarketplacePluginDetail = {
@@ -2345,7 +2344,7 @@ const ADSPIRER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/adspirer`,
+  shareUrl: "https://jujurly.id/plugins/adspirer",
 };
 
 const AFFINITY: MarketplacePluginDetail = {
@@ -2385,7 +2384,7 @@ const AFFINITY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/affinity`,
+  shareUrl: "https://jujurly.id/plugins/affinity",
 };
 
 const AGENTMAIL: MarketplacePluginDetail = {
@@ -2425,7 +2424,7 @@ const AGENTMAIL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/agentmail`,
+  shareUrl: "https://jujurly.id/plugins/agentmail",
 };
 
 const AHREFS: MarketplacePluginDetail = {
@@ -2465,7 +2464,7 @@ const AHREFS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/ahrefs`,
+  shareUrl: "https://jujurly.id/plugins/ahrefs",
 };
 
 const AIRWALLEX: MarketplacePluginDetail = {
@@ -2508,7 +2507,7 @@ const AIRWALLEX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/airwallex`,
+  shareUrl: "https://jujurly.id/plugins/airwallex",
 };
 
 const AKIFLOW: MarketplacePluginDetail = {
@@ -2548,7 +2547,7 @@ const AKIFLOW: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/akiflow`,
+  shareUrl: "https://jujurly.id/plugins/akiflow",
 };
 
 const ALEPH: MarketplacePluginDetail = {
@@ -2589,7 +2588,7 @@ const ALEPH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/aleph`,
+  shareUrl: "https://jujurly.id/plugins/aleph",
 };
 
 const ALGOLIA: MarketplacePluginDetail = {
@@ -2629,7 +2628,7 @@ const ALGOLIA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/algolia`,
+  shareUrl: "https://jujurly.id/plugins/algolia",
 };
 
 const ALLO: MarketplacePluginDetail = {
@@ -2669,7 +2668,7 @@ const ALLO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/allo`,
+  shareUrl: "https://jujurly.id/plugins/allo",
 };
 
 const ALPHAVANTAGE: MarketplacePluginDetail = {
@@ -2709,7 +2708,7 @@ const ALPHAVANTAGE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/alphavantage`,
+  shareUrl: "https://jujurly.id/plugins/alphavantage",
 };
 
 const AMPLEMARKET: MarketplacePluginDetail = {
@@ -2753,7 +2752,7 @@ const AMPLEMARKET: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/amplemarket`,
+  shareUrl: "https://jujurly.id/plugins/amplemarket",
 };
 
 const AMPLITUDE: MarketplacePluginDetail = {
@@ -2793,7 +2792,7 @@ const AMPLITUDE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/amplitude`,
+  shareUrl: "https://jujurly.id/plugins/amplitude",
 };
 
 const ANDO: MarketplacePluginDetail = {
@@ -2833,7 +2832,7 @@ const ANDO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/ando`,
+  shareUrl: "https://jujurly.id/plugins/ando",
 };
 
 const APIFY: MarketplacePluginDetail = {
@@ -2873,7 +2872,7 @@ const APIFY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/apify`,
+  shareUrl: "https://jujurly.id/plugins/apify",
 };
 
 const APOLLO: MarketplacePluginDetail = {
@@ -2913,7 +2912,7 @@ const APOLLO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/apollo`,
+  shareUrl: "https://jujurly.id/plugins/apollo",
 };
 
 const ARTIE: MarketplacePluginDetail = {
@@ -2953,7 +2952,7 @@ const ARTIE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/artie`,
+  shareUrl: "https://jujurly.id/plugins/artie",
 };
 
 const ATLAN: MarketplacePluginDetail = {
@@ -2993,7 +2992,7 @@ const ATLAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/atlan`,
+  shareUrl: "https://jujurly.id/plugins/atlan",
 };
 
 const ATTIO: MarketplacePluginDetail = {
@@ -3035,7 +3034,7 @@ const ATTIO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/attio`,
+  shareUrl: "https://jujurly.id/plugins/attio",
 };
 
 const AWS_KNOWLEDGE: MarketplacePluginDetail = {
@@ -3071,7 +3070,7 @@ const AWS_KNOWLEDGE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/aws-knowledge`,
+  shareUrl: "https://jujurly.id/plugins/aws-knowledge",
 };
 
 const BASE44: MarketplacePluginDetail = {
@@ -3113,7 +3112,7 @@ const BASE44: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/base44`,
+  shareUrl: "https://jujurly.id/plugins/base44",
 };
 
 const BASECAMP: MarketplacePluginDetail = {
@@ -3153,7 +3152,7 @@ const BASECAMP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/basecamp`,
+  shareUrl: "https://jujurly.id/plugins/basecamp",
 };
 
 const BEEHIIV: MarketplacePluginDetail = {
@@ -3193,7 +3192,7 @@ const BEEHIIV: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/beehiiv`,
+  shareUrl: "https://jujurly.id/plugins/beehiiv",
 };
 
 const BETTERSTACK: MarketplacePluginDetail = {
@@ -3233,7 +3232,7 @@ const BETTERSTACK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/betterstack`,
+  shareUrl: "https://jujurly.id/plugins/betterstack",
 };
 
 const BIRD: MarketplacePluginDetail = {
@@ -3273,7 +3272,7 @@ const BIRD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/bird`,
+  shareUrl: "https://jujurly.id/plugins/bird",
 };
 
 const BLOTATO: MarketplacePluginDetail = {
@@ -3313,7 +3312,7 @@ const BLOTATO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/blotato`,
+  shareUrl: "https://jujurly.id/plugins/blotato",
 };
 
 const BREX: MarketplacePluginDetail = {
@@ -3353,7 +3352,7 @@ const BREX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/brex`,
+  shareUrl: "https://jujurly.id/plugins/brex",
 };
 
 const BRIGHTDATA: MarketplacePluginDetail = {
@@ -3397,7 +3396,7 @@ const BRIGHTDATA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/brightdata`,
+  shareUrl: "https://jujurly.id/plugins/brightdata",
 };
 
 const BROWSERLESS: MarketplacePluginDetail = {
@@ -3438,7 +3437,7 @@ const BROWSERLESS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/browserless`,
+  shareUrl: "https://jujurly.id/plugins/browserless",
 };
 
 const BUFFER: MarketplacePluginDetail = {
@@ -3478,7 +3477,7 @@ const BUFFER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/buffer`,
+  shareUrl: "https://jujurly.id/plugins/buffer",
 };
 
 const BUILDKITE: MarketplacePluginDetail = {
@@ -3518,7 +3517,7 @@ const BUILDKITE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/buildkite`,
+  shareUrl: "https://jujurly.id/plugins/buildkite",
 };
 
 const CALENDLY: MarketplacePluginDetail = {
@@ -3559,7 +3558,7 @@ const CALENDLY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/calendly`,
+  shareUrl: "https://jujurly.id/plugins/calendly",
 };
 
 const CARTESIA: MarketplacePluginDetail = {
@@ -3600,7 +3599,7 @@ const CARTESIA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/cartesia`,
+  shareUrl: "https://jujurly.id/plugins/cartesia",
 };
 
 const CIRCLEBACK: MarketplacePluginDetail = {
@@ -3640,7 +3639,7 @@ const CIRCLEBACK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/circleback`,
+  shareUrl: "https://jujurly.id/plugins/circleback",
 };
 
 const CLARIFY: MarketplacePluginDetail = {
@@ -3680,7 +3679,7 @@ const CLARIFY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/clarify`,
+  shareUrl: "https://jujurly.id/plugins/clarify",
 };
 
 const CLERK: MarketplacePluginDetail = {
@@ -3720,7 +3719,7 @@ const CLERK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/clerk`,
+  shareUrl: "https://jujurly.id/plugins/clerk",
 };
 
 const CLICKHOUSE: MarketplacePluginDetail = {
@@ -3761,7 +3760,7 @@ const CLICKHOUSE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/clickhouse`,
+  shareUrl: "https://jujurly.id/plugins/clickhouse",
 };
 
 const CLOSE: MarketplacePluginDetail = {
@@ -3803,7 +3802,7 @@ const CLOSE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/close`,
+  shareUrl: "https://jujurly.id/plugins/close",
 };
 
 const CLOUDINARY: MarketplacePluginDetail = {
@@ -3843,7 +3842,7 @@ const CLOUDINARY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/cloudinary`,
+  shareUrl: "https://jujurly.id/plugins/cloudinary",
 };
 
 const CODA: MarketplacePluginDetail = {
@@ -3883,7 +3882,7 @@ const CODA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/coda`,
+  shareUrl: "https://jujurly.id/plugins/coda",
 };
 
 const COINGECKO: MarketplacePluginDetail = {
@@ -3920,7 +3919,7 @@ const COINGECKO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/coingecko`,
+  shareUrl: "https://jujurly.id/plugins/coingecko",
 };
 
 const COINMARKETCAP: MarketplacePluginDetail = {
@@ -3984,7 +3983,7 @@ const COINMARKETCAP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: "https://openbot.run/plugins/coinmarketcap",
+  shareUrl: "https://jujurly.id/plugins/coinmarketcap",
 };
 
 const CONVEX: MarketplacePluginDetail = {
@@ -4019,7 +4018,7 @@ const CONVEX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/convex`,
+  shareUrl: "https://jujurly.id/plugins/convex",
 };
 
 const CRAFT: MarketplacePluginDetail = {
@@ -4059,7 +4058,7 @@ const CRAFT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/craft`,
+  shareUrl: "https://jujurly.id/plugins/craft",
 };
 
 const CRUSTDATA: MarketplacePluginDetail = {
@@ -4100,7 +4099,7 @@ const CRUSTDATA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/crustdata`,
+  shareUrl: "https://jujurly.id/plugins/crustdata",
 };
 
 const CUSTOMERIO: MarketplacePluginDetail = {
@@ -4141,7 +4140,7 @@ const CUSTOMERIO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/customerio`,
+  shareUrl: "https://jujurly.id/plugins/customerio",
 };
 
 const DART: MarketplacePluginDetail = {
@@ -4181,7 +4180,7 @@ const DART: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/dart`,
+  shareUrl: "https://jujurly.id/plugins/dart",
 };
 
 const DATADOG: MarketplacePluginDetail = {
@@ -4221,7 +4220,7 @@ const DATADOG: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/datadog`,
+  shareUrl: "https://jujurly.id/plugins/datadog",
 };
 
 const DATADOG_EU: MarketplacePluginDetail = {
@@ -4261,7 +4260,7 @@ const DATADOG_EU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/datadog-eu`,
+  shareUrl: "https://jujurly.id/plugins/datadog-eu",
 };
 
 const DATAFORSEO: MarketplacePluginDetail = {
@@ -4302,7 +4301,7 @@ const DATAFORSEO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/dataforseo`,
+  shareUrl: "https://jujurly.id/plugins/dataforseo",
 };
 
 const DEALROOM: MarketplacePluginDetail = {
@@ -4343,7 +4342,7 @@ const DEALROOM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/dealroom`,
+  shareUrl: "https://jujurly.id/plugins/dealroom",
 };
 
 const DEEPLEDGER: MarketplacePluginDetail = {
@@ -4383,7 +4382,7 @@ const DEEPLEDGER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/deepledger`,
+  shareUrl: "https://jujurly.id/plugins/deepledger",
 };
 
 const DEEPWIKI: MarketplacePluginDetail = {
@@ -4418,7 +4417,7 @@ const DEEPWIKI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/deepwiki`,
+  shareUrl: "https://jujurly.id/plugins/deepwiki",
 };
 
 const DIDA365: MarketplacePluginDetail = {
@@ -4458,7 +4457,7 @@ const DIDA365: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/dida365`,
+  shareUrl: "https://jujurly.id/plugins/dida365",
 };
 
 const DIGITALOCEAN: MarketplacePluginDetail = {
@@ -4499,7 +4498,7 @@ const DIGITALOCEAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/digitalocean`,
+  shareUrl: "https://jujurly.id/plugins/digitalocean",
 };
 
 const DROPBOX: MarketplacePluginDetail = {
@@ -4539,7 +4538,7 @@ const DROPBOX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/dropbox`,
+  shareUrl: "https://jujurly.id/plugins/dropbox",
 };
 
 const EDEN: MarketplacePluginDetail = {
@@ -4579,7 +4578,7 @@ const EDEN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/eden`,
+  shareUrl: "https://jujurly.id/plugins/eden",
 };
 
 const ERA: MarketplacePluginDetail = {
@@ -4619,7 +4618,7 @@ const ERA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/era`,
+  shareUrl: "https://jujurly.id/plugins/era",
 };
 
 const ETORO: MarketplacePluginDetail = {
@@ -4659,7 +4658,7 @@ const ETORO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/etoro`,
+  shareUrl: "https://jujurly.id/plugins/etoro",
 };
 
 const EVERNOTE: MarketplacePluginDetail = {
@@ -4699,7 +4698,7 @@ const EVERNOTE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/evernote`,
+  shareUrl: "https://jujurly.id/plugins/evernote",
 };
 
 const EXA: MarketplacePluginDetail = {
@@ -4733,7 +4732,7 @@ const EXA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/exa`,
+  shareUrl: "https://jujurly.id/plugins/exa",
 };
 
 const EXCALIDRAW: MarketplacePluginDetail = {
@@ -4771,7 +4770,7 @@ const EXCALIDRAW: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/excalidraw`,
+  shareUrl: "https://jujurly.id/plugins/excalidraw",
 };
 
 const EXTEND: MarketplacePluginDetail = {
@@ -4813,7 +4812,7 @@ const EXTEND: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/extend`,
+  shareUrl: "https://jujurly.id/plugins/extend",
 };
 
 const FAL: MarketplacePluginDetail = {
@@ -4857,7 +4856,7 @@ const FAL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/fal`,
+  shareUrl: "https://jujurly.id/plugins/fal",
 };
 
 const FANVUE: MarketplacePluginDetail = {
@@ -4897,7 +4896,7 @@ const FANVUE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/fanvue`,
+  shareUrl: "https://jujurly.id/plugins/fanvue",
 };
 
 const FASTMAIL: MarketplacePluginDetail = {
@@ -4937,7 +4936,7 @@ const FASTMAIL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/fastmail`,
+  shareUrl: "https://jujurly.id/plugins/fastmail",
 };
 
 const FATHOM: MarketplacePluginDetail = {
@@ -4979,7 +4978,7 @@ const FATHOM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/fathom`,
+  shareUrl: "https://jujurly.id/plugins/fathom",
 };
 
 const FEISHU: MarketplacePluginDetail = {
@@ -5019,7 +5018,7 @@ const FEISHU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/feishu`,
+  shareUrl: "https://jujurly.id/plugins/feishu",
 };
 
 const FELLOW: MarketplacePluginDetail = {
@@ -5059,7 +5058,7 @@ const FELLOW: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/fellow`,
+  shareUrl: "https://jujurly.id/plugins/fellow",
 };
 
 const FIREFLIES: MarketplacePluginDetail = {
@@ -5102,7 +5101,7 @@ const FIREFLIES: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/fireflies`,
+  shareUrl: "https://jujurly.id/plugins/fireflies",
 };
 
 const FLOOT: MarketplacePluginDetail = {
@@ -5142,7 +5141,7 @@ const FLOOT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/floot`,
+  shareUrl: "https://jujurly.id/plugins/floot",
 };
 
 const FOLK: MarketplacePluginDetail = {
@@ -5184,7 +5183,7 @@ const FOLK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/folk`,
+  shareUrl: "https://jujurly.id/plugins/folk",
 };
 
 const FREEE: MarketplacePluginDetail = {
@@ -5224,7 +5223,7 @@ const FREEE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/freee`,
+  shareUrl: "https://jujurly.id/plugins/freee",
 };
 
 const FUTU: MarketplacePluginDetail = {
@@ -5266,7 +5265,7 @@ const FUTU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/futu`,
+  shareUrl: "https://jujurly.id/plugins/futu",
 };
 
 const GITBOOK: MarketplacePluginDetail = {
@@ -5306,7 +5305,7 @@ const GITBOOK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/gitbook`,
+  shareUrl: "https://jujurly.id/plugins/gitbook",
 };
 
 const GODADDY: MarketplacePluginDetail = {
@@ -5346,7 +5345,7 @@ const GODADDY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/godaddy`,
+  shareUrl: "https://jujurly.id/plugins/godaddy",
 };
 
 const GOJIBERRY: MarketplacePluginDetail = {
@@ -5386,7 +5385,7 @@ const GOJIBERRY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/gojiberry`,
+  shareUrl: "https://jujurly.id/plugins/gojiberry",
 };
 
 const GRAFANA: MarketplacePluginDetail = {
@@ -5428,7 +5427,7 @@ const GRAFANA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/grafana`,
+  shareUrl: "https://jujurly.id/plugins/grafana",
 };
 
 const GRANOLA: MarketplacePluginDetail = {
@@ -5468,7 +5467,7 @@ const GRANOLA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/granola`,
+  shareUrl: "https://jujurly.id/plugins/granola",
 };
 
 const GREENHOUSE: MarketplacePluginDetail = {
@@ -5512,7 +5511,7 @@ const GREENHOUSE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/greenhouse`,
+  shareUrl: "https://jujurly.id/plugins/greenhouse",
 };
 
 const GURU: MarketplacePluginDetail = {
@@ -5554,7 +5553,7 @@ const GURU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/guru`,
+  shareUrl: "https://jujurly.id/plugins/guru",
 };
 
 const HARMONIC: MarketplacePluginDetail = {
@@ -5599,7 +5598,7 @@ const HARMONIC: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/harmonic`,
+  shareUrl: "https://jujurly.id/plugins/harmonic",
 };
 
 const HELIUM10: MarketplacePluginDetail = {
@@ -5641,7 +5640,7 @@ const HELIUM10: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/helium10`,
+  shareUrl: "https://jujurly.id/plugins/helium10",
 };
 
 const HELPSCOUT: MarketplacePluginDetail = {
@@ -5684,7 +5683,7 @@ const HELPSCOUT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/helpscout`,
+  shareUrl: "https://jujurly.id/plugins/helpscout",
 };
 
 const HEX: MarketplacePluginDetail = {
@@ -5724,7 +5723,7 @@ const HEX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/hex`,
+  shareUrl: "https://jujurly.id/plugins/hex",
 };
 
 const HEYREACH: MarketplacePluginDetail = {
@@ -5766,7 +5765,7 @@ const HEYREACH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/heyreach`,
+  shareUrl: "https://jujurly.id/plugins/heyreach",
 };
 
 const HIGHLEVEL: MarketplacePluginDetail = {
@@ -5831,7 +5830,7 @@ const HIGHLEVEL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/highlevel`,
+  shareUrl: "https://jujurly.id/plugins/highlevel",
 };
 
 const HOSPITABLE: MarketplacePluginDetail = {
@@ -5872,7 +5871,7 @@ const HOSPITABLE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/hospitable`,
+  shareUrl: "https://jujurly.id/plugins/hospitable",
 };
 
 const HOSTINGER: MarketplacePluginDetail = {
@@ -5912,7 +5911,7 @@ const HOSTINGER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/hostinger`,
+  shareUrl: "https://jujurly.id/plugins/hostinger",
 };
 
 const HUBSPOT: MarketplacePluginDetail = {
@@ -5971,7 +5970,7 @@ const HUBSPOT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/hubspot`,
+  shareUrl: "https://jujurly.id/plugins/hubspot",
 };
 
 const IBKR: MarketplacePluginDetail = {
@@ -6012,7 +6011,7 @@ const IBKR: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/ibkr`,
+  shareUrl: "https://jujurly.id/plugins/ibkr",
 };
 
 const IFTTT: MarketplacePluginDetail = {
@@ -6052,7 +6051,7 @@ const IFTTT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/ifttt`,
+  shareUrl: "https://jujurly.id/plugins/ifttt",
 };
 
 const INCIDENTIO: MarketplacePluginDetail = {
@@ -6093,7 +6092,7 @@ const INCIDENTIO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/incidentio`,
+  shareUrl: "https://jujurly.id/plugins/incidentio",
 };
 
 const INSTANTLY: MarketplacePluginDetail = {
@@ -6136,7 +6135,7 @@ const INSTANTLY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/instantly`,
+  shareUrl: "https://jujurly.id/plugins/instantly",
 };
 
 const INTERCOM: MarketplacePluginDetail = {
@@ -6176,7 +6175,7 @@ const INTERCOM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/intercom`,
+  shareUrl: "https://jujurly.id/plugins/intercom",
 };
 
 const INVIDEO: MarketplacePluginDetail = {
@@ -6216,7 +6215,7 @@ const INVIDEO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/invideo`,
+  shareUrl: "https://jujurly.id/plugins/invideo",
 };
 
 const JOBTREAD: MarketplacePluginDetail = {
@@ -6256,7 +6255,7 @@ const JOBTREAD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/jobtread`,
+  shareUrl: "https://jujurly.id/plugins/jobtread",
 };
 
 const KAJABI: MarketplacePluginDetail = {
@@ -6296,7 +6295,7 @@ const KAJABI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/kajabi`,
+  shareUrl: "https://jujurly.id/plugins/kajabi",
 };
 
 const KENSHO: MarketplacePluginDetail = {
@@ -6336,7 +6335,7 @@ const KENSHO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/kensho`,
+  shareUrl: "https://jujurly.id/plugins/kensho",
 };
 
 const KIT: MarketplacePluginDetail = {
@@ -6376,7 +6375,7 @@ const KIT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/kit`,
+  shareUrl: "https://jujurly.id/plugins/kit",
 };
 
 const KLAVIYO: MarketplacePluginDetail = {
@@ -6419,7 +6418,7 @@ const KLAVIYO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/klaviyo`,
+  shareUrl: "https://jujurly.id/plugins/klaviyo",
 };
 
 const KNOWIFY: MarketplacePluginDetail = {
@@ -6461,7 +6460,7 @@ const KNOWIFY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/knowify`,
+  shareUrl: "https://jujurly.id/plugins/knowify",
 };
 
 const KRISP: MarketplacePluginDetail = {
@@ -6504,7 +6503,7 @@ const KRISP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/krisp`,
+  shareUrl: "https://jujurly.id/plugins/krisp",
 };
 
 const LARK: MarketplacePluginDetail = {
@@ -6544,7 +6543,7 @@ const LARK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/lark`,
+  shareUrl: "https://jujurly.id/plugins/lark",
 };
 
 const LAUNCHDARKLY: MarketplacePluginDetail = {
@@ -6587,7 +6586,7 @@ const LAUNCHDARKLY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/launchdarkly`,
+  shareUrl: "https://jujurly.id/plugins/launchdarkly",
 };
 
 const LEMLIST: MarketplacePluginDetail = {
@@ -6627,7 +6626,7 @@ const LEMLIST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/lemlist`,
+  shareUrl: "https://jujurly.id/plugins/lemlist",
 };
 
 const LITTLEBIRD: MarketplacePluginDetail = {
@@ -6669,7 +6668,7 @@ const LITTLEBIRD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/littlebird`,
+  shareUrl: "https://jujurly.id/plugins/littlebird",
 };
 
 const LOCALMCP: MarketplacePluginDetail = {
@@ -6709,7 +6708,7 @@ const LOCALMCP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/localmcp`,
+  shareUrl: "https://jujurly.id/plugins/localmcp",
 };
 
 const LONGBRIDGE: MarketplacePluginDetail = {
@@ -6749,7 +6748,7 @@ const LONGBRIDGE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/longbridge`,
+  shareUrl: "https://jujurly.id/plugins/longbridge",
 };
 
 const LOVABLE: MarketplacePluginDetail = {
@@ -6791,7 +6790,7 @@ const LOVABLE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/lovable`,
+  shareUrl: "https://jujurly.id/plugins/lovable",
 };
 
 const LUSHA: MarketplacePluginDetail = {
@@ -6834,7 +6833,7 @@ const LUSHA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/lusha`,
+  shareUrl: "https://jujurly.id/plugins/lusha",
 };
 
 const MAGICPATTERNS: MarketplacePluginDetail = {
@@ -6874,7 +6873,7 @@ const MAGICPATTERNS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/magicpatterns`,
+  shareUrl: "https://jujurly.id/plugins/magicpatterns",
 };
 
 const MAGNIFIC: MarketplacePluginDetail = {
@@ -6914,7 +6913,7 @@ const MAGNIFIC: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/magnific`,
+  shareUrl: "https://jujurly.id/plugins/magnific",
 };
 
 const MAILERLITE: MarketplacePluginDetail = {
@@ -6955,7 +6954,7 @@ const MAILERLITE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/mailerlite`,
+  shareUrl: "https://jujurly.id/plugins/mailerlite",
 };
 
 const MAKE: MarketplacePluginDetail = {
@@ -6997,7 +6996,7 @@ const MAKE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/make`,
+  shareUrl: "https://jujurly.id/plugins/make",
 };
 
 const MASSIVE: MarketplacePluginDetail = {
@@ -7037,7 +7036,7 @@ const MASSIVE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/massive`,
+  shareUrl: "https://jujurly.id/plugins/massive",
 };
 
 const MEM: MarketplacePluginDetail = {
@@ -7079,7 +7078,7 @@ const MEM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/mem`,
+  shareUrl: "https://jujurly.id/plugins/mem",
 };
 
 const MERCURY: MarketplacePluginDetail = {
@@ -7120,7 +7119,7 @@ const MERCURY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/mercury`,
+  shareUrl: "https://jujurly.id/plugins/mercury",
 };
 
 const META_ADS: MarketplacePluginDetail = {
@@ -7165,7 +7164,7 @@ const META_ADS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/meta-ads`,
+  shareUrl: "https://jujurly.id/plugins/meta-ads",
 };
 
 const METRICOOL: MarketplacePluginDetail = {
@@ -7208,7 +7207,7 @@ const METRICOOL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/metricool`,
+  shareUrl: "https://jujurly.id/plugins/metricool",
 };
 
 const MIRO: MarketplacePluginDetail = {
@@ -7248,7 +7247,7 @@ const MIRO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/miro`,
+  shareUrl: "https://jujurly.id/plugins/miro",
 };
 
 const MIXPANEL: MarketplacePluginDetail = {
@@ -7288,7 +7287,7 @@ const MIXPANEL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/mixpanel`,
+  shareUrl: "https://jujurly.id/plugins/mixpanel",
 };
 
 const MOBBIN: MarketplacePluginDetail = {
@@ -7328,7 +7327,7 @@ const MOBBIN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/mobbin`,
+  shareUrl: "https://jujurly.id/plugins/mobbin",
 };
 
 const MONARCH: MarketplacePluginDetail = {
@@ -7368,7 +7367,7 @@ const MONARCH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/monarch`,
+  shareUrl: "https://jujurly.id/plugins/monarch",
 };
 
 const MONDAY: MarketplacePluginDetail = {
@@ -7414,7 +7413,7 @@ const MONDAY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/monday`,
+  shareUrl: "https://jujurly.id/plugins/monday",
 };
 
 const MOOMOO: MarketplacePluginDetail = {
@@ -7456,7 +7455,7 @@ const MOOMOO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/moomoo`,
+  shareUrl: "https://jujurly.id/plugins/moomoo",
 };
 
 const MURAL: MarketplacePluginDetail = {
@@ -7496,7 +7495,7 @@ const MURAL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/mural`,
+  shareUrl: "https://jujurly.id/plugins/mural",
 };
 
 const NAVAN: MarketplacePluginDetail = {
@@ -7536,7 +7535,7 @@ const NAVAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/navan`,
+  shareUrl: "https://jujurly.id/plugins/navan",
 };
 
 const NORTHBEAM: MarketplacePluginDetail = {
@@ -7578,7 +7577,7 @@ const NORTHBEAM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/northbeam`,
+  shareUrl: "https://jujurly.id/plugins/northbeam",
 };
 
 const OMNEKY: MarketplacePluginDetail = {
@@ -7618,7 +7617,7 @@ const OMNEKY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/omneky`,
+  shareUrl: "https://jujurly.id/plugins/omneky",
 };
 
 const OPENART: MarketplacePluginDetail = {
@@ -7658,7 +7657,7 @@ const OPENART: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/openart`,
+  shareUrl: "https://jujurly.id/plugins/openart",
 };
 
 const OPUSCLIP: MarketplacePluginDetail = {
@@ -7698,7 +7697,7 @@ const OPUSCLIP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/opusclip`,
+  shareUrl: "https://jujurly.id/plugins/opusclip",
 };
 
 const OTTER: MarketplacePluginDetail = {
@@ -7738,7 +7737,7 @@ const OTTER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/otter`,
+  shareUrl: "https://jujurly.id/plugins/otter",
 };
 
 const PANDADOC: MarketplacePluginDetail = {
@@ -7779,7 +7778,7 @@ const PANDADOC: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/pandadoc`,
+  shareUrl: "https://jujurly.id/plugins/pandadoc",
 };
 
 const PARALLEL: MarketplacePluginDetail = {
@@ -7818,7 +7817,7 @@ const PARALLEL: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/parallel`,
+  shareUrl: "https://jujurly.id/plugins/parallel",
 };
 
 const PENNYLANE: MarketplacePluginDetail = {
@@ -7858,7 +7857,7 @@ const PENNYLANE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/pennylane`,
+  shareUrl: "https://jujurly.id/plugins/pennylane",
 };
 
 const PICSART: MarketplacePluginDetail = {
@@ -7898,7 +7897,7 @@ const PICSART: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/picsart`,
+  shareUrl: "https://jujurly.id/plugins/picsart",
 };
 
 const PIPEDRIVE: MarketplacePluginDetail = {
@@ -7940,7 +7939,7 @@ const PIPEDRIVE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/pipedrive`,
+  shareUrl: "https://jujurly.id/plugins/pipedrive",
 };
 
 const PLANETSCALE: MarketplacePluginDetail = {
@@ -7981,7 +7980,7 @@ const PLANETSCALE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/planetscale`,
+  shareUrl: "https://jujurly.id/plugins/planetscale",
 };
 
 const PLANNINGCENTER: MarketplacePluginDetail = {
@@ -8021,7 +8020,7 @@ const PLANNINGCENTER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/planningcenter`,
+  shareUrl: "https://jujurly.id/plugins/planningcenter",
 };
 
 const PLAUD: MarketplacePluginDetail = {
@@ -8061,7 +8060,7 @@ const PLAUD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/plaud`,
+  shareUrl: "https://jujurly.id/plugins/plaud",
 };
 
 const POSTMAN: MarketplacePluginDetail = {
@@ -8102,7 +8101,7 @@ const POSTMAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/postman`,
+  shareUrl: "https://jujurly.id/plugins/postman",
 };
 
 const PROFOUND: MarketplacePluginDetail = {
@@ -8142,7 +8141,7 @@ const PROFOUND: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/profound`,
+  shareUrl: "https://jujurly.id/plugins/profound",
 };
 
 const PUBLIC: MarketplacePluginDetail = {
@@ -8184,7 +8183,7 @@ const PUBLIC: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/public`,
+  shareUrl: "https://jujurly.id/plugins/public",
 };
 
 const PYLON: MarketplacePluginDetail = {
@@ -8224,7 +8223,7 @@ const PYLON: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/pylon`,
+  shareUrl: "https://jujurly.id/plugins/pylon",
 };
 
 const QONTO: MarketplacePluginDetail = {
@@ -8266,7 +8265,7 @@ const QONTO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/qonto`,
+  shareUrl: "https://jujurly.id/plugins/qonto",
 };
 
 const QUO: MarketplacePluginDetail = {
@@ -8306,7 +8305,7 @@ const QUO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/quo`,
+  shareUrl: "https://jujurly.id/plugins/quo",
 };
 
 const RAINDROP: MarketplacePluginDetail = {
@@ -8348,7 +8347,7 @@ const RAINDROP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/raindrop`,
+  shareUrl: "https://jujurly.id/plugins/raindrop",
 };
 
 const RAMP: MarketplacePluginDetail = {
@@ -8388,7 +8387,7 @@ const RAMP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/ramp`,
+  shareUrl: "https://jujurly.id/plugins/ramp",
 };
 
 const READAI: MarketplacePluginDetail = {
@@ -8430,7 +8429,7 @@ const READAI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/readai`,
+  shareUrl: "https://jujurly.id/plugins/readai",
 };
 
 const READWISE: MarketplacePluginDetail = {
@@ -8470,7 +8469,7 @@ const READWISE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/readwise`,
+  shareUrl: "https://jujurly.id/plugins/readwise",
 };
 
 const REFERO: MarketplacePluginDetail = {
@@ -8510,7 +8509,7 @@ const REFERO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/refero`,
+  shareUrl: "https://jujurly.id/plugins/refero",
 };
 
 const RESTREAM: MarketplacePluginDetail = {
@@ -8550,7 +8549,7 @@ const RESTREAM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/restream`,
+  shareUrl: "https://jujurly.id/plugins/restream",
 };
 
 const RIVERSIDE: MarketplacePluginDetail = {
@@ -8590,7 +8589,7 @@ const RIVERSIDE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/riverside`,
+  shareUrl: "https://jujurly.id/plugins/riverside",
 };
 
 const ROAM: MarketplacePluginDetail = {
@@ -8630,7 +8629,7 @@ const ROAM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/roam`,
+  shareUrl: "https://jujurly.id/plugins/roam",
 };
 
 const RUNPOD: MarketplacePluginDetail = {
@@ -8672,7 +8671,7 @@ const RUNPOD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/runpod`,
+  shareUrl: "https://jujurly.id/plugins/runpod",
 };
 
 const RUNWAY: MarketplacePluginDetail = {
@@ -8712,7 +8711,7 @@ const RUNWAY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/runway`,
+  shareUrl: "https://jujurly.id/plugins/runway",
 };
 
 const RYZE: MarketplacePluginDetail = {
@@ -8755,7 +8754,7 @@ const RYZE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/ryze`,
+  shareUrl: "https://jujurly.id/plugins/ryze",
 };
 
 const SALESLOFT: MarketplacePluginDetail = {
@@ -8795,7 +8794,7 @@ const SALESLOFT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/salesloft`,
+  shareUrl: "https://jujurly.id/plugins/salesloft",
 };
 
 const SANITY: MarketplacePluginDetail = {
@@ -8835,7 +8834,7 @@ const SANITY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/sanity`,
+  shareUrl: "https://jujurly.id/plugins/sanity",
 };
 
 const SCRAPECREATORS: MarketplacePluginDetail = {
@@ -8875,7 +8874,7 @@ const SCRAPECREATORS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/scrapecreators`,
+  shareUrl: "https://jujurly.id/plugins/scrapecreators",
 };
 
 const SEARCHATLAS: MarketplacePluginDetail = {
@@ -8915,7 +8914,7 @@ const SEARCHATLAS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/searchatlas`,
+  shareUrl: "https://jujurly.id/plugins/searchatlas",
 };
 
 const SEMRUSH: MarketplacePluginDetail = {
@@ -8955,7 +8954,7 @@ const SEMRUSH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/semrush`,
+  shareUrl: "https://jujurly.id/plugins/semrush",
 };
 
 const SERANKING: MarketplacePluginDetail = {
@@ -8995,7 +8994,7 @@ const SERANKING: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/seranking`,
+  shareUrl: "https://jujurly.id/plugins/seranking",
 };
 
 const SERVICEM8: MarketplacePluginDetail = {
@@ -9035,7 +9034,7 @@ const SERVICEM8: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/servicem8`,
+  shareUrl: "https://jujurly.id/plugins/servicem8",
 };
 
 const SMARTLEAD: MarketplacePluginDetail = {
@@ -9078,7 +9077,7 @@ const SMARTLEAD: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/smartlead`,
+  shareUrl: "https://jujurly.id/plugins/smartlead",
 };
 
 const SNAPTRADE: MarketplacePluginDetail = {
@@ -9118,7 +9117,7 @@ const SNAPTRADE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/snaptrade`,
+  shareUrl: "https://jujurly.id/plugins/snaptrade",
 };
 
 const SONARQUBE: MarketplacePluginDetail = {
@@ -9159,7 +9158,7 @@ const SONARQUBE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/sonarqube`,
+  shareUrl: "https://jujurly.id/plugins/sonarqube",
 };
 
 const SPACEFAST: MarketplacePluginDetail = {
@@ -9199,7 +9198,7 @@ const SPACEFAST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/spacefast`,
+  shareUrl: "https://jujurly.id/plugins/spacefast",
 };
 
 const SPEKO: MarketplacePluginDetail = {
@@ -9239,7 +9238,7 @@ const SPEKO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/speko`,
+  shareUrl: "https://jujurly.id/plugins/speko",
 };
 
 const SQUARE: MarketplacePluginDetail = {
@@ -9279,7 +9278,7 @@ const SQUARE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/square`,
+  shareUrl: "https://jujurly.id/plugins/square",
 };
 
 const STATSIG: MarketplacePluginDetail = {
@@ -9326,7 +9325,7 @@ const STATSIG: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/statsig`,
+  shareUrl: "https://jujurly.id/plugins/statsig",
 };
 
 const SUNSAMA: MarketplacePluginDetail = {
@@ -9369,7 +9368,7 @@ const SUNSAMA: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/sunsama`,
+  shareUrl: "https://jujurly.id/plugins/sunsama",
 };
 
 const SUPERHUMAN: MarketplacePluginDetail = {
@@ -9411,7 +9410,7 @@ const SUPERHUMAN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/superhuman`,
+  shareUrl: "https://jujurly.id/plugins/superhuman",
 };
 
 const SUPERME: MarketplacePluginDetail = {
@@ -9457,7 +9456,7 @@ const SUPERME: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/superme`,
+  shareUrl: "https://jujurly.id/plugins/superme",
 };
 
 const SUPERMEMORY: MarketplacePluginDetail = {
@@ -9497,7 +9496,7 @@ const SUPERMEMORY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/supermemory`,
+  shareUrl: "https://jujurly.id/plugins/supermemory",
 };
 
 const SVELTE: MarketplacePluginDetail = {
@@ -9533,7 +9532,7 @@ const SVELTE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/svelte`,
+  shareUrl: "https://jujurly.id/plugins/svelte",
 };
 
 const SYNCRO: MarketplacePluginDetail = {
@@ -9573,7 +9572,7 @@ const SYNCRO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/syncro`,
+  shareUrl: "https://jujurly.id/plugins/syncro",
 };
 
 const TABLEAU: MarketplacePluginDetail = {
@@ -9617,7 +9616,7 @@ const TABLEAU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/tableau`,
+  shareUrl: "https://jujurly.id/plugins/tableau",
 };
 
 const TAVILY: MarketplacePluginDetail = {
@@ -9657,7 +9656,7 @@ const TAVILY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/tavily`,
+  shareUrl: "https://jujurly.id/plugins/tavily",
 };
 
 const TESSIE: MarketplacePluginDetail = {
@@ -9716,7 +9715,7 @@ const TESSIE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/tessie`,
+  shareUrl: "https://jujurly.id/plugins/tessie",
 };
 
 const TINYFISH: MarketplacePluginDetail = {
@@ -9756,7 +9755,7 @@ const TINYFISH: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/tinyfish`,
+  shareUrl: "https://jujurly.id/plugins/tinyfish",
 };
 
 const TRADINGVIEW: MarketplacePluginDetail = {
@@ -9796,7 +9795,7 @@ const TRADINGVIEW: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/tradingview`,
+  shareUrl: "https://jujurly.id/plugins/tradingview",
 };
 
 const TRANSCRIPTAPI: MarketplacePluginDetail = {
@@ -9836,7 +9835,7 @@ const TRANSCRIPTAPI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/transcriptapi`,
+  shareUrl: "https://jujurly.id/plugins/transcriptapi",
 };
 
 const TRUTHIFI: MarketplacePluginDetail = {
@@ -9876,7 +9875,7 @@ const TRUTHIFI: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/truthifi`,
+  shareUrl: "https://jujurly.id/plugins/truthifi",
 };
 
 const TURSO: MarketplacePluginDetail = {
@@ -9916,7 +9915,7 @@ const TURSO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/turso`,
+  shareUrl: "https://jujurly.id/plugins/turso",
 };
 
 const TWILIO_DOCS: MarketplacePluginDetail = {
@@ -9951,7 +9950,7 @@ const TWILIO_DOCS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/twilio-docs`,
+  shareUrl: "https://jujurly.id/plugins/twilio-docs",
 };
 
 const TYPEFORM: MarketplacePluginDetail = {
@@ -9995,7 +9994,7 @@ const TYPEFORM: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/typeform`,
+  shareUrl: "https://jujurly.id/plugins/typeform",
 };
 
 const TYPEFULLY: MarketplacePluginDetail = {
@@ -10035,7 +10034,7 @@ const TYPEFULLY: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/typefully`,
+  shareUrl: "https://jujurly.id/plugins/typefully",
 };
 
 const UBERSUGGEST: MarketplacePluginDetail = {
@@ -10076,7 +10075,7 @@ const UBERSUGGEST: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/ubersuggest`,
+  shareUrl: "https://jujurly.id/plugins/ubersuggest",
 };
 
 const UPWORK: MarketplacePluginDetail = {
@@ -10120,7 +10119,7 @@ const UPWORK: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/upwork`,
+  shareUrl: "https://jujurly.id/plugins/upwork",
 };
 
 const VIDEOGEN: MarketplacePluginDetail = {
@@ -10160,7 +10159,7 @@ const VIDEOGEN: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/videogen`,
+  shareUrl: "https://jujurly.id/plugins/videogen",
 };
 
 const VIDIQ: MarketplacePluginDetail = {
@@ -10200,7 +10199,7 @@ const VIDIQ: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/vidiq`,
+  shareUrl: "https://jujurly.id/plugins/vidiq",
 };
 
 const WEBFLOW: MarketplacePluginDetail = {
@@ -10240,7 +10239,7 @@ const WEBFLOW: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/webflow`,
+  shareUrl: "https://jujurly.id/plugins/webflow",
 };
 
 const WELLNESSPROJECT: MarketplacePluginDetail = {
@@ -10281,7 +10280,7 @@ const WELLNESSPROJECT: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/wellnessproject`,
+  shareUrl: "https://jujurly.id/plugins/wellnessproject",
 };
 
 const WHOP: MarketplacePluginDetail = {
@@ -10321,7 +10320,7 @@ const WHOP: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/whop`,
+  shareUrl: "https://jujurly.id/plugins/whop",
 };
 
 const WINDSOR: MarketplacePluginDetail = {
@@ -10361,7 +10360,7 @@ const WINDSOR: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/windsor`,
+  shareUrl: "https://jujurly.id/plugins/windsor",
 };
 
 const WITHINGS: MarketplacePluginDetail = {
@@ -10403,7 +10402,7 @@ const WITHINGS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/withings`,
+  shareUrl: "https://jujurly.id/plugins/withings",
 };
 
 const WIX: MarketplacePluginDetail = {
@@ -10444,7 +10443,7 @@ const WIX: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/wix`,
+  shareUrl: "https://jujurly.id/plugins/wix",
 };
 
 const WORDPRESS: MarketplacePluginDetail = {
@@ -10484,7 +10483,7 @@ const WORDPRESS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/wordpress`,
+  shareUrl: "https://jujurly.id/plugins/wordpress",
 };
 
 const WORKABLE: MarketplacePluginDetail = {
@@ -10527,7 +10526,7 @@ const WORKABLE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/workable`,
+  shareUrl: "https://jujurly.id/plugins/workable",
 };
 
 const WORKOS: MarketplacePluginDetail = {
@@ -10567,7 +10566,7 @@ const WORKOS: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/workos`,
+  shareUrl: "https://jujurly.id/plugins/workos",
 };
 
 const WPVIBE: MarketplacePluginDetail = {
@@ -10607,7 +10606,7 @@ const WPVIBE: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/wpvibe`,
+  shareUrl: "https://jujurly.id/plugins/wpvibe",
 };
 
 const YNAB: MarketplacePluginDetail = {
@@ -10648,7 +10647,7 @@ const YNAB: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/ynab`,
+  shareUrl: "https://jujurly.id/plugins/ynab",
 };
 
 const YOU: MarketplacePluginDetail = {
@@ -10688,7 +10687,7 @@ const YOU: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/you`,
+  shareUrl: "https://jujurly.id/plugins/you",
 };
 
 const ZAPIER: MarketplacePluginDetail = {
@@ -10731,7 +10730,7 @@ const ZAPIER: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/zapier`,
+  shareUrl: "https://jujurly.id/plugins/zapier",
 };
 
 const ZOOMINFO: MarketplacePluginDetail = {
@@ -10774,7 +10773,7 @@ const ZOOMINFO: MarketplacePluginDetail = {
   installs: 0,
   featured: false,
   updatedAt: "2026-11-10T00:00:00.000Z",
-  shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/zoominfo`,
+  shareUrl: "https://jujurly.id/plugins/zoominfo",
 };
 
 export const MARKETPLACE_PLUGINS: MarketplacePluginDetail[] = [

@@ -11,6 +11,7 @@ import {
   normalizeMcpConfig,
   type SkillCategory,
 } from "@openbot/contracts/ipc";
+import { ACCOUNT_SERVICE_ORIGIN } from "@openbot/contracts/product";
 import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
 import { createOpenBotLogger, toLogValue } from "@openbot/logging";
 
@@ -624,7 +625,7 @@ function renderRendererModule(plugins: PluginDetail[]): string {
       installs: 0,
       featured: plugin.featured,
       updatedAt: plugin.updatedAt,
-      shareUrl: `https://openbot.run/plugins/${plugin.slug}`,
+      shareUrl: `${ACCOUNT_SERVICE_ORIGIN}/plugins/${plugin.slug}`,
     })};`;
   });
   const list = plugins.map((plugin) => constName(plugin.slug)).join(",\n  ");

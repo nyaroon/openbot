@@ -25,7 +25,7 @@ const HOST_FIELDS = new Set(["agents", "addedBy", "universal", "fillSites"]);
 const API_KEY_COPY_SUFFIX = "_CONFLICT_COPY";
 const API_KEY_COPY_NAME_LIMIT = 48;
 
-export function taggedItems(record: VaultRecord): TaggedItem[] {
+function taggedItems(record: VaultRecord): TaggedItem[] {
   return [
     ...record.logins.map((item): TaggedItem => ({ kind: "login", item })),
     ...record.cards.map((item): TaggedItem => ({ kind: "card", item })),
@@ -44,7 +44,7 @@ function replaceOrAdd<T extends { id: string }>(items: readonly T[], item: T): T
     : [...items, item];
 }
 
-export function putTagged(record: VaultRecord, tagged: TaggedItem): VaultRecord {
+function putTagged(record: VaultRecord, tagged: TaggedItem): VaultRecord {
   switch (tagged.kind) {
     case "login":
       return { ...record, logins: replaceOrAdd(record.logins, tagged.item) };
@@ -57,7 +57,7 @@ export function putTagged(record: VaultRecord, tagged: TaggedItem): VaultRecord 
   }
 }
 
-export function dropItem(record: VaultRecord, id: string): VaultRecord {
+function dropItem(record: VaultRecord, id: string): VaultRecord {
   return {
     ...record,
     logins: record.logins.filter((login) => login.id !== id),
@@ -69,7 +69,7 @@ export function dropItem(record: VaultRecord, id: string): VaultRecord {
   };
 }
 
-export function withUniversal(tagged: TaggedItem, mark: UniversalMark | undefined): TaggedItem {
+function withUniversal(tagged: TaggedItem, mark: UniversalMark | undefined): TaggedItem {
   const universal = mark === undefined ? {} : { universal: mark };
   switch (tagged.kind) {
     case "login": {
@@ -99,7 +99,7 @@ function contentKey(tagged: TaggedItem): string {
   return canonicalJson(syncPlain(tagged));
 }
 
-export function sameContent(left: TaggedItem, right: TaggedItem): boolean {
+function sameContent(left: TaggedItem, right: TaggedItem): boolean {
   return contentKey(left) === contentKey(right);
 }
 

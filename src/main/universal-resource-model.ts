@@ -78,11 +78,10 @@ export const resourceFileSchema = Schema.Struct({
 
 export type ResourceFile = typeof resourceFileSchema.Type;
 export type ResourceEntry = typeof entrySchema.Type;
-export type DeviceRecord = typeof deviceSchema.Type;
 export type ResourceRemoval = typeof removalSchema.Type;
-export type BlobRef = typeof blobSchema.Type;
+type BlobRef = typeof blobSchema.Type;
 
-export const ALL_TARGETS: UniversalTargets = { mode: "all" };
+const ALL_TARGETS: UniversalTargets = { mode: "all" };
 
 export function emptyResourceFile(deviceId: string, deviceName: string): ResourceFile {
   return {
@@ -134,7 +133,7 @@ export function sha256Hex(bytes: Uint8Array | string): string {
   return createHash("sha256").update(bytes).digest("hex");
 }
 
-export function targetsPlain(targets: UniversalTargets): DynamicRecord {
+function targetsPlain(targets: UniversalTargets): DynamicRecord {
   return targets.mode === "all" ? { mode: "all" } : { mode: "only", deviceIds: [...targets.deviceIds] };
 }
 
@@ -143,7 +142,7 @@ export type McpSyncFields = Pick<
   "name" | "transport" | "command" | "args" | "env" | "envPassthrough" | "url" | "headers"
 >;
 
-export function mcpSyncFields(config: McpServerConfig): McpSyncFields {
+function mcpSyncFields(config: McpServerConfig): McpSyncFields {
   return {
     name: config.name,
     transport: config.transport,

@@ -204,54 +204,19 @@ async function aStoppedDrainKeepsTheSentEvents() {
   );
 }
 
-async function cronSendsTheEventsOfItsDeletesOnceAfterThem() {
+// The cron of the upstream project also deletes the sandboxes of its hosted servers and sends the events of those
+// deletes after them. This product has no hosted servers, so the cron only sends the events that wait in the outbox.
+async function cronSendsTheWaitingEventsOnce() {
   const database = await migratedDatabase();
   const now = Date.now() - 1_000;
-  database
-    .prepare("INSERT INTO users(id, identity_key, email, created_at, updated_at) VALUES (?, ?, ?, 1, 1)")
-    .run("owner", "email:owner@example.test", "owner@example.test");
-  for (const index of [1, 2]) {
-    const serverId = `server-${index}`;
-    const memberId = `member-${index}`;
-    database
-      .prepare("INSERT INTO users(id, identity_key, email, created_at, updated_at) VALUES (?, ?, ?, 1, 1)")
-      .run(memberId, `email:${memberId}@example.test`, `${memberId}@example.test`);
-    database
-      .prepare(
-        "INSERT INTO remote_hosts(host_id, owner_user_id, name, created_at, updated_at) VALUES (?, 'owner', 'Cloud server', 1, 1)",
-      )
-      .run(serverId);
-    database
-      .prepare(
-        `INSERT INTO remote_memberships(membership_id, host_id, user_id, role, created_at, updated_at)
-         VALUES (?, ?, ?, 'member', 1, 1)`,
-      )
-      .run(`membership-${index}`, serverId, memberId);
-    database
-      .prepare(
-        `INSERT INTO hosted_servers(
-           server_id, owner_user_id, name, provider_sandbox_id, size, plan, billing_interval, currency,
-           desired_state, observed_state, idempotency_key, created_at, updated_at
-         ) VALUES (?, 'owner', 'Cloud server', ?, 'default', 'standard', 'month', 'eur', 'deleted', 'running', ?, 1, 1)`,
-      )
-      .run(serverId, `bx_${index}`, `key-${index}`);
-  }
   seedProfileEvents(database, 5, now);
 
-  const order: string[] = [];
   const signal = fakeSignal(now);
   signal.release();
   const originalFetch = globalThis.fetch;
   const routedFetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input instanceof Request ? input.url : input);
-    if (url === SIGNAL_URL) {
-      order.push(`signal ${JSON.parse(String(init?.body)).type}`);
-      return signal.fetch(url, init ?? {});
-    }
-    if (url.startsWith("https://boat.dev/")) {
-      order.push(`boat ${init?.method ?? "GET"} ${new URL(url).pathname}`);
-      return Response.json({ ok: true });
-    }
+    if (url === SIGNAL_URL) return signal.fetch(url, init ?? {});
     throw new Error(`Unexpected request: ${url}`);
   };
   globalThis.fetch = Object.assign(routedFetch, { preconnect: originalFetch.preconnect });
@@ -268,32 +233,13 @@ async function cronSendsTheEventsOfItsDeletesOnceAfterThem() {
     globalThis.fetch = originalFetch;
   }
 
-  const lastBoatDelete = order.findLastIndex((entry) => entry.startsWith("boat DELETE"));
-  const firstHostEvent = order.findIndex((entry) => entry.startsWith("signal") && !entry.endsWith("profile-changed"));
-  check("the cron deletes both sandboxes", order.filter((entry) => entry.startsWith("boat DELETE")).length === 2, {
-    order,
-  });
-  check(
-    "the cron sends the events of its deletes only after the last delete",
-    firstHostEvent > lastBoatDelete && lastBoatDelete >= 0,
-    { order },
-  );
   check("the cron sends each event once", duplicates(signal.state.bodies).length === 0, {
     duplicates: duplicates(signal.state.bodies),
   });
-  check("the cron sends the 5 earlier events and the 4 events of its deletes", signal.state.bodies.length === 9, {
+  check("the cron sends the 5 waiting events", signal.state.bodies.length === 5, {
     sends: signal.state.bodies.length,
   });
   check("the cron leaves no event in the outbox", remaining(database).length === 0, { remaining: remaining(database) });
-  const states = database
-    .prepare("SELECT observed_state FROM hosted_servers")
-    .all()
-    .map((row) => row.observed_state);
-  check(
-    "the cron finishes both deletes",
-    states.every((state) => state === "deleted"),
-    { states },
-  );
 }
 
 function pendingTargets(database: DatabaseSync) {
@@ -409,7 +355,7 @@ const scenarios = [
   parallelDrainsSendEachEventOnce,
   oneDrainSendsSixAtATimeAndBacksOff,
   aStoppedDrainKeepsTheSentEvents,
-  cronSendsTheEventsOfItsDeletesOnceAfterThem,
+  cronSendsTheWaitingEventsOnce,
   eachSignalGetsEachEventAndOnlyTheFailedOneRetries,
 ];
 for (const scenario of scenarios) {

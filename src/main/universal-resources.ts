@@ -41,7 +41,7 @@ export interface McpSyncPort {
   onChange(listener: (event: McpSyncEvent) => void): () => void;
 }
 
-export interface SkillBundle {
+interface SkillBundle {
   bytes: Uint8Array;
   revision: number;
   sha256: string;
@@ -54,7 +54,7 @@ export interface SkillMarkTarget {
   name: string;
 }
 
-export type SkillInstallOutcome = "installed" | "present" | "conflict";
+type SkillInstallOutcome = "installed" | "present" | "conflict";
 
 export interface SkillSyncPort {
   agentIds(): string[];
@@ -128,7 +128,7 @@ export interface SetResourceRequest {
   agents?: UniversalSkillAgents;
 }
 
-export class UniversalResourceError extends Error {}
+class UniversalResourceError extends Error {}
 
 const decodeFile = Schema.decodeUnknownSync(resourceFileSchema);
 

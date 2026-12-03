@@ -3651,11 +3651,8 @@ try {
   const fourth = await call("POST", TEAM_API_ROUTES.join.server, {
     json: { inviteToken: seatInvite.token, username: "carol", password: "carol-password-e2e" },
   });
-  check(
-    "a fourth member is refused with memberLimit",
-    errorIs(fourth, 400, sourceText("error.team.memberLimit", { limit: 3 })) && store.listMembers().length === 3,
-    summary(fourth),
-  );
+  // No plan limits the members of a server in this product: the limit is `TEAM_MEMBER_LIMIT` (50).
+  check("a fourth member joins", fourth.status === 201 && store.listMembers().length === 4, summary(fourth));
 
   {
     const results: number[] = [];
@@ -3829,7 +3826,7 @@ try {
     );
 
     const members = await call("GET", TEAM_API_ROUTES.team.members, { token: adaToken });
-    check("an admin lists the three members", members.status === 200 && list(members.body).length === 3, {
+    check("an admin lists the four members", members.status === 200 && list(members.body).length === 4, {
       status: members.status,
       count: list(members.body).length,
     });

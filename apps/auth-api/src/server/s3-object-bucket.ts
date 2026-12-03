@@ -24,7 +24,7 @@ const DELETE_PARALLELISM = 8;
 const CONDITIONAL_HEADERS = ["if-none-match", "if-match", "if-modified-since", "if-unmodified-since"] as const;
 const encoder = new TextEncoder();
 
-export interface S3BucketConfig {
+interface S3BucketConfig {
   /** The service endpoint, such as `https://s3.us-east-1.amazonaws.com`. */
   endpoint: string;
   /** The signing region. Many S3-compatible services accept `auto` or `us-east-1`. */
@@ -40,7 +40,7 @@ export interface S3BucketConfig {
   now?: () => Date;
 }
 
-export interface SigV4Request {
+interface SigV4Request {
   method: string;
   /** The request URL without a query. The path must already be percent-encoded as it goes on the wire. */
   url: URL;
@@ -55,7 +55,7 @@ export interface SigV4Request {
   date: Date;
 }
 
-export interface SignedSigV4Request {
+interface SignedSigV4Request {
   /** The headers to send, including `authorization`. `host` is left out because `fetch` sets it. */
   headers: Record<string, string>;
   /** The canonical query string. Use it as the URL query. */
@@ -65,7 +65,7 @@ export interface SignedSigV4Request {
   stringToSign: string;
 }
 
-export async function signSigV4(request: SigV4Request): Promise<SignedSigV4Request> {
+async function signSigV4(request: SigV4Request): Promise<SignedSigV4Request> {
   const service = request.service ?? "s3";
   const amzDate = request.date
     .toISOString()
@@ -104,7 +104,7 @@ export async function signSigV4(request: SigV4Request): Promise<SignedSigV4Reque
   return { headers, search, signature, canonicalRequest, stringToSign };
 }
 
-export function createS3Bucket(config: S3BucketConfig): ObjectBucket {
+function createS3Bucket(config: S3BucketConfig): ObjectBucket {
   return new S3ObjectBucket(config);
 }
 

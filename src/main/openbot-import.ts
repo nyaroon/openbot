@@ -34,7 +34,7 @@ const BACKUP_PREFIX = "before-openbot-import-";
  * The newest OpenBot database that this app reads. In a newer one, the migration numbers mean
  * other changes than the same numbers here, so the app cannot tell what the database holds.
  */
-export const NEWEST_IMPORTABLE_OPENBOT_SCHEMA = 73;
+const NEWEST_IMPORTABLE_OPENBOT_SCHEMA = 73;
 
 /**
  * From this version on, OpenBot and this app number their migrations differently. OpenBot 70 to 73
@@ -61,7 +61,7 @@ const OPENBOT_SYNC_OBJECTS_SQL = `
  * Makes a copied OpenBot database follow the migration numbers of this app. The migrations from
  * the first diverging version on only add what is missing, so they run again here and add boards.
  */
-export function adaptImportedDatabase(databasePath: string): void {
+function adaptImportedDatabase(databasePath: string): void {
   const db = new DatabaseSync(databasePath);
   try {
     const row = db.prepare("SELECT MAX(version) AS version FROM schema_migrations").get();
@@ -140,7 +140,7 @@ export function openBotDataDirectory(appDataPath: string): string {
 }
 
 /** Whether an OpenBot that uses this data folder is running now. */
-export function openBotIsRunning(directory: string, platform: NodeJS.Platform = process.platform): boolean {
+function openBotIsRunning(directory: string, platform: NodeJS.Platform = process.platform): boolean {
   if (platform === "win32") {
     const lock = join(directory, "lockfile");
     if (!existsSync(lock)) return false;

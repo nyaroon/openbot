@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { PRODUCT_NAME } from "@openbot/contracts/product";
 import { writeJsonFileAtomically } from "../src/backend/atomic-json-file";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { RemoteServerStore } from "../src/main/remote-server-store";
@@ -83,7 +84,7 @@ try {
     const path = join(directory, "openbot-remote-servers-v1.json");
     await writeFile(path, '{"version":3,"servers":[{"encryptedToken":"SECRET-TOKEN-VALUE"');
     const message = await startError(() => runCauseEffect(new RemoteServerStore({ path, cipher }).load()));
-    assert.equal(message, `OpenBot cannot read ${path}. The file is damaged.`);
+    assert.equal(message, `${PRODUCT_NAME} cannot read ${path}. The file is damaged.`);
     assert.ok(!message.includes("SECRET"));
     assert.deepEqual(await setAsideCopies(directory, "openbot-remote-servers-v1.json"), []);
     return message;

@@ -10,7 +10,7 @@ import {
 } from "@openbot/contracts/ipc";
 import { createStore } from "solid-js";
 
-export function createUniversalVaultStore(api: () => UniversalVaultDesktopApi = () => window.openbot.universalVault) {
+function createUniversalVaultStore(api: () => UniversalVaultDesktopApi = () => window.openbot.universalVault) {
   const [state, setState] = createStore<{ vault: UniversalVaultState }>({ vault: { ...EMPTY_UNIVERSAL_VAULT } });
   let request = 0;
 

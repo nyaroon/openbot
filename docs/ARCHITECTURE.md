@@ -44,7 +44,6 @@ The architecture notes are in one file for each topic:
   - [Storage and files](architecture/servers.md#storage-and-files)
   - [Desktop server notifications](architecture/servers.md#desktop-server-notifications)
   - [macOS Host Manager](architecture/servers.md#macos-host-manager)
-  - [Hosted servers](architecture/servers.md#hosted-servers)
 - [Channels, messaging, and mobile](architecture/channels-and-messaging.md)
   - [iPhone Live Activity updates](architecture/channels-and-messaging.md#iphone-live-activity-updates)
   - [iPhone notifications](architecture/channels-and-messaging.md#iphone-notifications)

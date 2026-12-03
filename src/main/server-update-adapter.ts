@@ -16,7 +16,7 @@ export interface ServerUpdatePaths {
   readonly stagedReady: string;
 }
 
-export const SERVER_RUNTIME_DIRECTORY = "/run/openbot";
+const SERVER_RUNTIME_DIRECTORY = "/run/openbot";
 
 const SERVER_UPDATE_PATHS: ServerUpdatePaths = {
   requests: SERVER_RUNTIME_DIRECTORY,

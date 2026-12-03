@@ -31,7 +31,7 @@ import { BoardsError } from "./boards-handle";
 
 type BoardsErrorKey = Extract<keyof SourceMessages, `error.boards.${string}`>;
 
-export const BOARD_POSITION_STEP = 1024;
+const BOARD_POSITION_STEP = 1024;
 
 function missing(key: BoardsErrorKey): BoardsError {
   return new BoardsError({ code: "missing", message: sourceText(key) });
@@ -41,11 +41,11 @@ function refused(key: BoardsErrorKey): BoardsError {
   return new BoardsError({ code: "refused", message: sourceText(key) });
 }
 
-export function newBoardId(): string {
+function newBoardId(): string {
   return randomBytes(16).toString("hex");
 }
 
-export function positionBetween(before: number | undefined, after: number | undefined): number | null {
+function positionBetween(before: number | undefined, after: number | undefined): number | null {
   if (before === undefined && after === undefined) return 0;
   if (before === undefined) return (after ?? 0) - BOARD_POSITION_STEP;
   if (after === undefined) return before + BOARD_POSITION_STEP;

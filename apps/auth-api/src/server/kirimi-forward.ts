@@ -22,7 +22,7 @@ export function readKirimiForwardUrl(bindings: KirimiForwardBindings): string | 
 }
 
 /** The headers the other system needs to check Kirimi's signature, without the caller's address. */
-export function forwardedKirimiHeaders(incoming: Headers): Headers {
+function forwardedKirimiHeaders(incoming: Headers): Headers {
   const headers = new Headers();
   incoming.forEach((value, name) => {
     const lower = name.toLowerCase();

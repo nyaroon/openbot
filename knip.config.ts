@@ -14,6 +14,22 @@ const config: KnipConfig = {
     "packages/contracts/src/team-protocol/provider-aware-codec.ts": ["exports", "types"],
     "src/backend/migrations/[0-9]*.ts": ["exports"],
     "apps/auth-api/src/lib/plugin-catalog.generated.ts": ["exports", "types"],
+    // Jujurly: files of the OpenBot project that lost their only user when this product removed the hosted
+    // servers, the plans, the download pages and the analytics. They stay as they are, so that the changes of the
+    // OpenBot project apply without a conflict.
+    "apps/auth-api/src/components/download/*.tsx": ["files"],
+    "apps/auth-api/src/components/landing/{glass-lens,glass-scene,pricing-glass}.ts": ["files"],
+    "apps/auth-api/src/server/{latest-download,request-country}.ts": ["files"],
+    "apps/auth-api/src/lib/download-pages.ts": ["exports", "types"],
+    "apps/auth-api/src/lib/landing-links.ts": ["duplicates"],
+    "apps/auth-api/src/server/{account-analytics,canonical-redirect,crypto}.ts": ["exports"],
+    "apps/mobile/src/features/auth/api/mobile-auth.ts": ["exports"],
+    "apps/mobile/src/features/live-activity/model/live-activity-removals.ts": ["exports"],
+    "apps/mobile/src/shared/lib/mobile-features.ts": ["exports"],
+    "src/backend/agent/routine-tools.ts": ["exports"],
+    "src/backend/disk-restore.ts": ["exports"],
+    "src/main/requested-update.ts": ["exports"],
+    "src/renderer/src/features/updates/host-restart-toast.ts": ["exports"],
   },
   ignoreBinaries: [
     "xterm",

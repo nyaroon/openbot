@@ -28,9 +28,5 @@
     "hello@openbot",
     "Team license"
   ],
-  "skipPaths": [
-    ".github/",
-    "apps/auth-api/src/content/",
-    "apps/auth-api/src/components/landing/"
-  ]
+  "skipPaths": [".github/", "apps/auth-api/src/content/", "apps/auth-api/src/components/landing/"]
 }
