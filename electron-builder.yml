@@ -113,7 +113,9 @@ mac:
   entitlementsInherit: build/entitlements.mac.inherit.plist
   darkModeSupport: true
   extendInfo:
-    CFBundleIconName: Icon
+    # No CFBundleIconName: build/macos/Assets.car still has the icon of the OpenBot project, and macOS 26
+    # would show it. Without the name, macOS shows build/icon-production.icns.
+    # `dist:mac:signed` replaces this team, which is the team of the OpenBot project.
     ElectronTeamID: ZTRDTUL87R
     NSMicrophoneUsageDescription: Jujurly uses the microphone to transcribe voice prompts locally on this Mac.
     NSLocationUsageDescription: Jujurly shares the location of this Mac with a page in the Jujurly browser only when you allow it.

@@ -1,7 +1,8 @@
 import { isDynamicRecord } from "@openbot/contracts/runtime-values";
 import { Directory, File, Paths } from "expo-file-system";
 
-const APP_GROUP = "group.run.openbot.mobile";
+// The app group of `jujurly.config.js`: the app identifier with `group.` before it.
+const APP_GROUP = "group.id.jujurly.bot.mobile";
 
 export function appGroupFile(name: string): File | null {
   const container = Paths.appleSharedContainers[APP_GROUP];

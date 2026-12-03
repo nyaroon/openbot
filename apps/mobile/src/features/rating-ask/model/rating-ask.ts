@@ -69,8 +69,12 @@ export function recordRatingAskUse(now = Date.now()): void {
   void save({ days: [...state.days, today].slice(-MIN_USE_DAYS), firstUse: state.firstUse ?? now });
 }
 
+/** Jujurly is in no store, so there is no page to rate it on, and the app does not ask. */
+const RATING_ASK_ENABLED = false;
+
 export function ratingAskDue(now = Date.now()): boolean {
   if (devShowRatingAsk()) return true;
+  if (!RATING_ASK_ENABLED) return false;
   const { ready, done, days, firstUse, lastAsked } = useRatingAsk.getState();
   if (!ready || done || days.length < MIN_USE_DAYS || firstUse === null) return false;
   if (now - firstUse < MIN_AGE_MS) return false;

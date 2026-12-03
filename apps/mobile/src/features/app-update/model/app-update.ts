@@ -4,6 +4,7 @@ import {
   type MobileReleaseNotes,
   parseMobileReleaseNotes,
 } from "@openbot/contracts/mobile-features";
+import { ACCOUNT_SERVICE_ORIGIN, DOWNLOAD_URL } from "@openbot/contracts/product";
 import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
 import { useQuery } from "@tanstack/react-query";
 import * as SecureStore from "expo-secure-store";
@@ -23,12 +24,14 @@ export type AppUpdate =
   | { kind: "ready"; id: string; updateId: string | null }
   | { kind: "store"; id: string; version: string };
 
-const IOS_STORE_URL = "itms-apps://apps.apple.com/app/id6807024266";
-const IOS_STORE_WEB_URL = "https://apps.apple.com/app/id6807024266";
-const ANDROID_STORE_URL = "market://details?id=run.openbot.mobile";
-const ANDROID_STORE_WEB_URL = "https://openbot.run/download/android";
+// Jujurly is in no store. The store pages of the OpenBot project are not its pages, so both systems
+// open the download page.
+const IOS_STORE_URL = DOWNLOAD_URL;
+const IOS_STORE_WEB_URL = DOWNLOAD_URL;
+const ANDROID_STORE_URL = DOWNLOAD_URL;
+const ANDROID_STORE_WEB_URL = DOWNLOAD_URL;
 
-export const MOBILE_CHANGELOG_URL = "https://openbot.run/changelog?platform=mobile";
+export const MOBILE_CHANGELOG_URL = `${ACCOUNT_SERVICE_ORIGIN}/changelog?platform=mobile`;
 const NOTES_TIMEOUT_MS = 10_000;
 const NOTES_STALE_MS = 10 * 60_000;
 

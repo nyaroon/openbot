@@ -35,7 +35,8 @@ struct ShortcutDirectory: Decodable {
   /// The app's accent color, as `#rrggbb`.
   let accent: String
 
-  private static let appGroup = "group.run.openbot.mobile"
+  /// The app group of `jujurly.config.js`: the app identifier with `group.` before it.
+  private static let appGroup = "group.id.jujurly.bot.mobile"
   private static let directoryFile = "shortcuts.json"
   /// `src/features/share/model/share-extension.ts` writes this file and this folder.
   private static let shareDirectoryFile = "share-extension.json"

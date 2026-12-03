@@ -5,10 +5,13 @@
  *   bun scripts/release-desktop.ts              raise the patch version, build, upload
  *   bun scripts/release-desktop.ts --no-bump    build and upload the version in package.json
  *   bun scripts/release-desktop.ts --no-build   upload what is in dist/ already
+ *   bun scripts/release-desktop.ts --feed       on macOS, upload the feed file of an unsigned build too
  *
  * On Windows, run it from PowerShell: the Windows build needs it. On macOS it builds for the
- * processor of this Mac, without a signature unless the signing variables are set (see
- * docs/HANDOFF-MAC-BUILD.md). The upload token is read from the
+ * processor of this Mac. With the signing variables of electron-builder (CSC_LINK or CSC_NAME, and
+ * APPLE_TEAM_ID) it builds a signed app. Without them the app has no signature, and its feed file is
+ * not uploaded, because the macOS updater accepts only a signed app (see docs/HANDOFF-MAC-BUILD.md).
+ * The upload token is read from the
  * JUJURLY_RELEASE_TOKEN variable, or from apps/auth-api/.env.release-token, which git ignores.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -25,6 +28,8 @@ if (!mac && process.platform !== "win32") {
 }
 /** electron-builder writes one feed file per system. */
 const feedFile = mac ? "latest-mac.yml" : "latest.yml";
+/** electron-builder signs the Mac app when it has a certificate file or the name of one in the keychain. */
+const signedMac = mac && Boolean(process.env.CSC_LINK?.trim() || process.env.CSC_NAME?.trim());
 
 function say(message: string): void {
   process.stdout.write(`${message}
@@ -55,7 +60,10 @@ function raiseVersion(): string {
 }
 
 async function build(): Promise<void> {
-  const child = Bun.spawn(["bun", "run", mac ? "dist:mac" : "dist:win"], {
+  if (signedMac && !process.env.APPLE_TEAM_ID?.trim()) {
+    fail("A signed Mac build needs APPLE_TEAM_ID, the team of the certificate.");
+  }
+  const child = Bun.spawn(["bun", "run", mac ? (signedMac ? "dist:mac:signed" : "dist:mac") : "dist:win"], {
     cwd: root,
     stdout: "inherit",
     stderr: "inherit",
@@ -103,5 +111,12 @@ if (mac) {
     if (!files.includes(name) && existsSync(join(root, "dist", name))) await upload(token, name);
   }
 }
-await upload(token, feedFile);
-say(`Released ${version}. Installed apps find it at ${origin}/updates/${feedFile}.`);
+// An installed Mac app with no signature downloads each version that the feed names and then cannot
+// install it. So the feed names only signed versions, unless `--feed` asks for it.
+if (mac && !signedMac && !flags.has("--feed")) {
+  say(`Uploaded ${version} without ${feedFile}: this build has no signature, so installed apps cannot update to it.`);
+  say("Give people the .dmg for the first install.");
+} else {
+  await upload(token, feedFile);
+  say(`Released ${version}. Installed apps find it at ${origin}/updates/${feedFile}.`);
+}
