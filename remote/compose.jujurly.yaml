@@ -1,0 +1,23 @@
+# Signal and the TURN relay of Jujurly, on one server. Use it on top of `compose.yaml`:
+#
+#   docker compose --env-file /opt/jujurly/remote.env -f compose.yaml -f compose.jujurly.yaml up -d --build
+#
+# `scripts/deploy-remote-jujurly.sh` copies the source to the server and runs this command.
+# `jujurly.env.example` lists the values of the environment file.
+#
+# What is different from `compose.yaml`:
+# - The certificates come through the HTTP-01 challenge on port 80, so the server needs no
+#   Cloudflare token. `CLOUDFLARE_DNS_API_TOKEN` must still have a value, because `compose.yaml`
+#   refuses an empty one; the value is not used.
+# - The capacity report does not start. It sends analytics to the OpenPanel project of OpenBot.
+
+services:
+  acme:
+    entrypoint: ["/bin/sh", "/opt/openbot/renew-http.sh"]
+    ports:
+      - "80:80/tcp"
+    volumes:
+      - ./acme/renew-http.sh:/opt/openbot/renew-http.sh:ro
+
+  capacity-report:
+    profiles: ["analytics"]

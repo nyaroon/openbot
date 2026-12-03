@@ -49,11 +49,11 @@
     "KIRIMI_WEBHOOK_FORWARD_URL": "https://hexsearch.hex256.com/kirimi-relay",
     "OWNER_WHATSAPP_NUMBERS": "6281221386406",
     "REMOTE_TICKET_KEY_ID": "openbot-remote-1",
-    "REMOTE_SIGNAL_URL": "",
+    "REMOTE_SIGNAL_URL": "wss://signal.jujurly.id/v1/signal",
     "REMOTE_SIGNAL_HOMES": "",
     "REMOTE_SIGNAL_HOME_LOCATIONS": "",
     "REMOTE_SIGNAL_HOME_COUNTRIES": "",
-    "REMOTE_AUTH_WEBHOOK_URL": "",
+    "REMOTE_AUTH_WEBHOOK_URL": "https://signal.jujurly.id/internal/auth-events",
     "REMOTE_AUTH_WEBHOOK_URLS": "",
     "FEEDBACK_WITHDRAWN_REPOSITORY": ""
   },
