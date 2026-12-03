@@ -22,6 +22,9 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY --from=dependencies /app/remote/api/node_modules ./remote/api/node_modules
 COPY packages/contracts ./packages/contracts
 COPY packages/i18n ./packages/i18n
+# In Jujurly, `@openbot/i18n` imports the product name from `@openbot/contracts`. Bun links that
+# dependency in the folder of the package, not in the root `node_modules`.
+COPY --from=dependencies /app/packages/i18n/node_modules ./packages/i18n/node_modules
 COPY remote/api ./remote/api
 USER bun
 WORKDIR /app/remote/api
