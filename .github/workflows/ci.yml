@@ -1534,7 +1534,9 @@ jobs:
 
   deploy-production:
     name: Deploy Cloudflare production
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Only the OpenBot repository has the deploy token and the key of the home page beam. In this
+    # fork the job is skipped: the account service of Jujurly is deployed by hand.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'nightly-labs/openbot'
     # `surfaces` gates the deploy even though the Worker it ships lives in
     # `apps/auth-api`, which `api` already covers: mobile, the site router, the
     # team client and the remote stack all consume the account API, so a red
