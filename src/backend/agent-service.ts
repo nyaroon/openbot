@@ -325,7 +325,7 @@ import {
 } from "./agent/workflow-generation-error";
 import { confinedWritesAllowed, effectiveAgentFolders } from "./agent/workspace-sandbox";
 import type { AgentApiKeys } from "./agent-api-keys";
-import { type AgentProvider, fixedContextCompaction } from "./agent-client";
+import { type AgentClient, type AgentProvider, fixedContextCompaction } from "./agent-client";
 import type { AgentTables } from "./agent-data/agent-tables";
 import {
   AgentHistoryTransfer,
@@ -1232,12 +1232,11 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
         const agent = store.get(agentId);
         return agent !== undefined && confinedWritesAllowed(agent, store.sharedRoot, paths);
       },
-      beforeFileChangeAccepted: (client, threadId, agentId, paths) => {
+      beforeFileChangeAccepted: (_client, _threadId, agentId, paths) => {
         const workspace = store.get(agentId)?.workspacePath;
         if (!workspace) return Effect.void;
-        const queue = threadId ? this.#notificationQueues.get(client)?.get(threadId) : undefined;
-        const handled = queue ? Deferred.await(queue.tail) : Effect.void;
-        return this.#instructionChanges.beforeAgentWrite(agentId, workspace, paths, handled);
+        // This fork has no per-thread notification queue, so nothing is waited for here.
+        return this.#instructionChanges.beforeAgentWrite(agentId, workspace, paths, Effect.void);
       },
       messagingThread: (threadId) => this.messaging.store.linkForThread(threadId) !== null,
       messagingRequestTurn: (agentId, turnId) => this.#mailbox.answersMessagingRequest(agentId, turnId),

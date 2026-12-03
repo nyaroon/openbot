@@ -41,7 +41,7 @@ import { parseSidebarLayoutAction } from "../ipc/agent-inputs";
 import type { ModelVisibility } from "../model-visibility";
 import type { TeamApiAgents, TeamApiLibraryFolders, TeamApiOptions, TeamApiSidebarLayout } from "./dependencies";
 import { HttpError } from "./http-error";
-import { isPeerHiddenProvider } from "./provider-visibility";
+import { hiddenProviderAgentIds, isPeerHiddenProvider } from "./provider-visibility";
 import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
 import {
   agentCreate,
@@ -79,6 +79,7 @@ export async function routeAgents(
   { agents, skills, sidebarLayout, libraryFolders, duplicateAgent, visibleModels }: AgentRouteDependencies,
 ): Promise<RouteOutcome> {
   const { method, url, request, response, member, capabilities, json, empty } = context;
+  const hiddenAgentIds = hiddenProviderAgentIds(agents.listAgents(), context.protocol);
   function requireCompatibleDefault(): void {
     if (context.protocol < 4 && agents.preferredProvider() === "opencode") {
       throw new HttpError(400, sourceText("error.team.defaultProviderRequiresV4"));

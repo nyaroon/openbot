@@ -434,6 +434,7 @@ export async function runCommand(command: ClientBrowserCommand, context: Command
         await chrome.tabs.remove(id);
         return result("Closed the tab.", null);
     }
+    return command satisfies never;
   } catch (error) {
     if (!(error instanceof DialogBlocks)) throw error;
     const reached = error.dialog.openedAt >= started;

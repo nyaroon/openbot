@@ -89,8 +89,7 @@ export function IsOpenBotOpenSource() {
 
       <p>
         For this use, you buy seats. One seat is for one person, and AI agents do not count as seats. The full terms are
-        in the <Link to="/commercial-license">OpenBot Commercial License Agreement</Link>, and the current prices are on
-        the <Link to="/pricing">Pricing</Link> page.
+        in the OpenBot Commercial License Agreement, and the current prices are on the OpenBot Pricing page.
       </p>
 
       <h2>Why the code is public</h2>

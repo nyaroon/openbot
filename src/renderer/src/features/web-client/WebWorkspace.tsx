@@ -2700,9 +2700,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     return workspace.state.connectionError ?? null;
   };
   const unreachableNextStep = () =>
-    connectionPhase() === "waiting" && !workspace.state.hostOffline && workspace.state.host?.hosted !== true
-      ? t("server.connection.unreachableHint")
-      : null;
+    connectionPhase() === "waiting" && !workspace.state.hostOffline ? t("server.connection.unreachableHint") : null;
   const frameConnecting = () =>
     connectionShown() &&
     !fullWindowLoading() &&

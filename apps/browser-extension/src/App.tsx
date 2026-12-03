@@ -317,8 +317,7 @@ function ServerView(props: { session: ExtensionSession; onSignOut: () => void; o
     });
     if (!hosts.length) return;
     const saved = await readServerId();
-    const shown = hosts.filter((entry) => entry.hidden !== true);
-    const initial = shown.find((entry) => entry.hostId === saved) ?? shown[0] ?? hosts[0];
+    const initial = hosts.find((entry) => entry.hostId === saved) ?? hosts[0];
     if (initial) await open(initial.hostId);
   }
 
