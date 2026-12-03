@@ -6,6 +6,14 @@ All notable changes to OpenBot will be documented here. The project follows
 
 ## [Unreleased]
 
+## [0.78.5] - 2026-12-03
+
+### Changed
+
+- Takes 333 fixes from OpenBot up to 0.82, among them the desktop and host stability fixes, the message search that skips streaming text, and closing the database when Windows ends the session.
+- Migrations 73 and 74 add the mailbox idempotency table, the stability indexes and the message search.
+- The OpenBot import takes data of OpenBot up to schema 73 (OpenBot 0.82).
+
 ## [0.78.4] - 2026-11-27
 
 ### Changed
