@@ -13,6 +13,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { withTransaction } from "../backend/database/sqlite-transaction";
 
 /**
  * Brings the data of an OpenBot installation on this computer into this app: agents, threads,
@@ -33,7 +34,47 @@ const BACKUP_PREFIX = "before-openbot-import-";
  * The newest OpenBot database that this app reads. In a newer one, the migration numbers mean
  * other changes than the same numbers here, so the app cannot tell what the database holds.
  */
-export const NEWEST_IMPORTABLE_OPENBOT_SCHEMA = 70;
+export const NEWEST_IMPORTABLE_OPENBOT_SCHEMA = 73;
+
+/**
+ * From this version on, OpenBot and this app number their migrations differently. OpenBot 70 to 73
+ * are the thread activity index, the sync change table, the mailbox idempotency table and the
+ * stability indexes; here 70 to 74 are boards, the thread activity index, the boards repair, the
+ * mailbox idempotency table and the stability indexes.
+ */
+const FIRST_DIVERGING_SCHEMA = 70;
+
+/** The sync change table of OpenBot. This app does not keep it, so its triggers would let it grow. */
+const OPENBOT_SYNC_OBJECTS_SQL = `
+  DROP TRIGGER IF EXISTS sync_thread_message_insert;
+  DROP TRIGGER IF EXISTS sync_thread_message_update;
+  DROP TRIGGER IF EXISTS sync_thread_message_delete;
+  DROP TRIGGER IF EXISTS sync_channel_message_insert;
+  DROP TRIGGER IF EXISTS sync_channel_message_update;
+  DROP TRIGGER IF EXISTS sync_channel_message_delete;
+  DROP TRIGGER IF EXISTS sync_thread_changes_forget;
+  DROP TRIGGER IF EXISTS sync_channel_changes_forget;
+  DROP TABLE IF EXISTS sync_message_changes;
+`;
+
+/**
+ * Makes a copied OpenBot database follow the migration numbers of this app. The migrations from
+ * the first diverging version on only add what is missing, so they run again here and add boards.
+ */
+export function adaptImportedDatabase(databasePath: string): void {
+  const db = new DatabaseSync(databasePath);
+  try {
+    const row = db.prepare("SELECT MAX(version) AS version FROM schema_migrations").get();
+    const version = typeof row?.version === "number" ? row.version : 0;
+    if (version < FIRST_DIVERGING_SCHEMA) return;
+    withTransaction(db, () => {
+      db.exec(OPENBOT_SYNC_OBJECTS_SQL);
+      db.prepare("DELETE FROM schema_migrations WHERE version >= ?").run(FIRST_DIVERGING_SCHEMA);
+    });
+  } finally {
+    db.close();
+  }
+}
 
 /** Folders that the app builds again, or that are only useful to the installation they came from. */
 const SKIPPED_DIRECTORIES = new Set([
@@ -173,6 +214,7 @@ export function importOpenBotData(source: string, userDataPath: string, now: Dat
       cpSync(join(source, name), join(userDataPath, name), { recursive: true, errorOnExist: true, force: false });
       copied.push(name);
     }
+    if (copied.includes(DATABASE_FILE)) adaptImportedDatabase(join(userDataPath, DATABASE_FILE));
     return { ok: true, at, from: source, backup, copied: copied.length, error: null };
   } catch (error) {
     for (const name of copied) rmSync(join(userDataPath, name), { recursive: true, force: true });
