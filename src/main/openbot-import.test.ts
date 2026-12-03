@@ -54,8 +54,31 @@ describe("OpenBot import", () => {
     expect(readFileSync(join(source, "openbot-vault-v1.json"), "utf8")).toBe("vault");
   });
 
+  it("makes a database of OpenBot 73 run the migrations from 70 again and drops the sync table", () => {
+    const { source, target } = folders(73);
+    const db = new DatabaseSync(join(source, "openbot.db"));
+    db.exec("DELETE FROM schema_migrations");
+    for (const version of [68, 69, 70, 71, 72, 73]) {
+      db.prepare("INSERT INTO schema_migrations VALUES (?, 'now')").run(version);
+    }
+    db.exec("CREATE TABLE sync_message_changes (sequence INTEGER PRIMARY KEY, owner_id TEXT)");
+    db.exec("CREATE TABLE projection_channels (channel_id TEXT)");
+    db.exec(
+      "CREATE TRIGGER sync_channel_changes_forget AFTER DELETE ON projection_channels BEGIN DELETE FROM sync_message_changes; END",
+    );
+    db.close();
+
+    expect(importOpenBotData(source, target, new Date("2026-12-03T10:00:00.000Z")).ok).toBe(true);
+    const copy = new DatabaseSync(join(target, "openbot.db"));
+    const names = copy.prepare("SELECT name FROM sqlite_master WHERE name LIKE 'sync_%'").all();
+    const versions = copy.prepare("SELECT version FROM schema_migrations ORDER BY version").all();
+    copy.close();
+    expect(names).toEqual([]);
+    expect(versions).toEqual([{ version: 68 }, { version: 69 }]);
+  });
+
   it("refuses data that a newer OpenBot saved", () => {
-    const { source } = folders(71);
+    const { source } = folders(74);
     expect(inspectOpenBotData(source)).toBe("newer_data");
   });
 

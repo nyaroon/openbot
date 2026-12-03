@@ -112,8 +112,9 @@ Rules of the import:
 
 - Quit OpenBot first. The import refuses while OpenBot runs, and the two apps must not run at the
   same time afterwards, because both would host the same server.
-- The import refuses OpenBot data that is newer than schema version 70. The Windows host had
-  OpenBot 0.80 at schema 70.
+- The import refuses OpenBot data that is newer than schema version 73 (OpenBot 0.82). From
+  version 70 on, OpenBot and Jujurly number their migrations differently, so the import makes the
+  copied database run the migrations from 70 again; they only add what is missing.
 - If the Mac has no OpenBot data, there is no question. Jujurly starts as a new installation, and you
   create or join a server after the sign-in.
 

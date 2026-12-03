@@ -37,3 +37,5 @@
 - A database imported from OpenBot gets the board tables (migration 72).
 - The release command also releases the macOS app (`bun run release:mac`); `docs/HANDOFF-MAC-BUILD.md` says how to build on a Mac.
 - The app no longer asks its users to star the repository or to post about it.
+- The OpenBot import takes data of OpenBot up to schema 73 (OpenBot 0.82). From version 70 on the two apps number their migrations differently, so the copied database runs those migrations again and leaves out the OpenBot sync change table.
+- Migrations 73 and 74 add the mailbox idempotency table and the stability indexes and message search of OpenBot (OpenBot numbers them 72 and 73).
