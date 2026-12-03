@@ -114,6 +114,8 @@ export const messages = {
     "このエージェントが使用していたエンドポイントは削除されました。別のモデルを選択してください。",
   "error.agent.turnStalled":
     "{provider} が応答しなくなったため、OpenBot はこのターンを終了しました。メッセージをもう一度送信するか、別のモデルを選択してください。",
+  "error.agent.stepStalled":
+    "ステップ「{detail}」が長い間進まなかったため、OpenBot はこのターンを終了しました。メッセージをもう一度送信してください。",
   "error.agent.promptCancelled":
     "{provider} が開始前にこのメッセージをキャンセルしました。メッセージをもう一度送信してください。",
   "error.agent.toolLoopStopped":
@@ -145,6 +147,8 @@ export const messages = {
     "別のエージェントの作業がまだこのエージェントのフォルダを使っています。その作業が終わったとき、または OpenBot を再起動したあとに、もう一度削除してください。",
   "error.agent.deleteFolderLocked":
     "別のプログラム（エージェントが起動したプログラムなど）がまだこのエージェントのフォルダを使っています。そのプログラムを閉じるか、このエージェントが動いているコンピューターを再起動してから、もう一度エージェントを削除してください。",
+  "error.agent.deleteFolderNoPermission":
+    "OpenBot には、このエージェントのフォルダにある一部のファイルを削除する権限がありません。このエージェントが動いているコンピューターの管理者にそれらのファイルを削除してもらってから、もう一度エージェントを削除してください。",
   "error.agent.deleteWhenFolderFree":
     "別のエージェントの作業がまだこのエージェントのフォルダを使っています。その作業が終わると、OpenBot がこのエージェントを削除します。",
   "error.agent.duplicationBusy": "このエージェントはすでに複製中です。",
@@ -190,6 +194,8 @@ export const messages = {
     "「ワークスペースのみ」には {tool} が必要ですが、OpenBot は見つけられませんでした。インストールするか、エージェントの設定で「フルアクセス」を選んでください。",
   "error.agent.codexSandboxUnavailable":
     "「ワークスペースのみ」には Codex のサンドボックスが必要ですが、このコンピューターでは Codex がサンドボックスを開始できないため、エージェントのコマンドが失敗します。エージェントの設定で「事前に確認」か「フルアクセス」を選んでください。",
+  "error.agent.codexSandboxLinkRefused":
+    "このエージェントのフォルダーの1つは、「ワークスペースのみ」のエージェントが変更できるリンクを経由しているため、「ワークスペースのみ」では使えません。そのリンクを削除するか、エージェント設定で「事前に確認」または「フルアクセス」を選んでください。",
   "error.agent.claudeSandboxUnavailable":
     "「ワークスペースのみ」には Claude のサンドボックスが必要ですが、このコンピューターでは Claude がサンドボックスを開始できません: {reason}。エージェントの設定で「フルアクセス」か別のプロバイダーを選んでください。",
   "error.agent.claudeNoSandbox":

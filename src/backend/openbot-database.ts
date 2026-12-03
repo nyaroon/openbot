@@ -62,6 +62,8 @@ export type {
   ProviderHistoryTurnCursor,
 } from "./database/provider-history-store";
 
+import { keepNewMessagesAfterStored } from "./database/thread-message-order";
+
 import { perfTimed } from "./perf-probe-hooks";
 
 export type { ProviderSession } from "./database/provider-sessions";
@@ -265,12 +267,25 @@ export class OpenBotDatabase {
     cursor?: string,
     requestedLimit = 100,
     includeSideThreads = false,
+    excludedAgentIds: ReadonlySet<string> = new Set(),
   ): ConversationSearchPage {
-    return this.#conversations.searchConversationMessages(query, agentId, cursor, requestedLimit, includeSideThreads);
+    return this.#conversations.searchConversationMessages(
+      query,
+      agentId,
+      cursor,
+      requestedLimit,
+      includeSideThreads,
+      excludedAgentIds,
+    );
   }
 
-  searchConversationFiles(query: string, cursor?: string, requestedLimit = 50): ConversationFileSearchPage {
-    return this.#conversations.searchConversationFiles(query, cursor, requestedLimit);
+  searchConversationFiles(
+    query: string,
+    cursor?: string,
+    requestedLimit = 50,
+    excludedAgentIds: ReadonlySet<string> = new Set(),
+  ): ConversationFileSearchPage {
+    return this.#conversations.searchConversationFiles(query, cursor, requestedLimit, excludedAgentIds);
   }
 
   readSentMessageStats(): SentMessageStats {
@@ -286,6 +301,10 @@ export class OpenBotDatabase {
     return perfTimed("db.persistConversation", () =>
       this.#conversationWrites.persistConversation(snapshot, eventType, payload, commandId),
     );
+  }
+
+  keepNewMessagesAfterStored(threadId: string, messages: readonly ConversationMessage[]): void {
+    keepNewMessagesAfterStored(this.connection, threadId, messages);
   }
 
   persistStreamingMessage(input: StreamingMessageWrite): number {

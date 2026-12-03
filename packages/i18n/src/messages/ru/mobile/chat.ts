@@ -302,6 +302,9 @@ export const messages = {
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice остановлен",
   "mobile.chat.liveVoice.gptMicrophoneOff":
     "Разрешите OpenBot использовать микрофон в Настройках. Затем включите микрофон, чтобы повторить.",
+  "mobile.chat.liveVoice.gptCodexMissingTitle": "Живой голос GPT недоступен на этом сервере",
+  "mobile.chat.liveVoice.gptCodexMissing":
+    "ChatGPT не загружен на компьютер, на котором работает этот сервер, поэтому живой голос GPT не может запуститься. Этот чат использует голос этого телефона.",
   "mobile.chat.composer.addAttachment": "Добавить вложение",
   "mobile.chat.composer.ask": "Спросить: {name}",
   "mobile.chat.composer.stopFailed": "Не удалось остановить агента. Возможно, он уже закончил.",
@@ -469,7 +472,7 @@ export const messages = {
   "mobile.chat.browserSecret.signInBlockedBody":
     "Этот сайт не принимает вход с сервера. Откройте этот чат в приложении OpenBot для компьютера и войдите там.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot не смог до конца ввести пароль или код. Введите на странице недостающее. Затем обновите страницу и только потом нажмите «Готово».",
+    "OpenBot не смог до конца ввести пароль или код. Поля могут снова оказаться пустыми. Введите все значения ещё раз, пройдите проверку на странице, если она есть, и войдите. Затем обновите страницу и только потом нажмите «Готово».",
   "mobile.chat.browserSecret.takeoverFailed": "Не удалось выполнить запрос.",
   "mobile.chat.browserSecret.done": "Готово",
   "mobile.chat.browserSecret.submitOnce": "Однократная отправка на {origin}. Это значение не попадёт в чат.",
@@ -538,7 +541,8 @@ export const messages = {
   "mobile.chat.outbox.failedHold": "Не отправлено. Нажмите и удерживайте сообщение, чтобы повторить.",
   "mobile.chat.outbox.cancelSend": "Не отправлять",
   "mobile.chat.outbox.menuHint": "Показывает действия для этого сообщения.",
-  "mobile.chat.outbox.unconfirmed": "Не подтверждено. Проверьте чат, прежде чем отправлять сообщение снова.",
+  "mobile.chat.outbox.unconfirmed":
+    "Не подтверждено. Проверьте чат, затем нажмите и удерживайте сообщение, чтобы изменить или отменить его.",
   "mobile.chat.outbox.editFailed": "Не удалось открыть сообщение для изменения.",
   "mobile.chat.outbox.saveFailed":
     "Не удалось сохранить ожидающие сообщения на этом телефоне. Не закрывайте приложение, пока они не будут отправлены.",
@@ -757,6 +761,8 @@ export const messages = {
   "mobile.chat.context.label": "Контекст заполнен на {percent}",
   "mobile.chat.context.labelEstimated": "Контекст заполнен примерно на {percent}",
   "mobile.chat.context.labelCompacting": "Сжатие контекста",
+  "mobile.chat.context.labelUnknown": "Размер контекста пока неизвестен",
+  "mobile.chat.context.unknown": "Размер контекста появится после следующего ответа.",
   "mobile.chat.context.title": "Контекст",
   "mobile.chat.context.percent": "Заполнено на {percent}",
   "mobile.chat.context.tokens": "{used} из {total} токенов",

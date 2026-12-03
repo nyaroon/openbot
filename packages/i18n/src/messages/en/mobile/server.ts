@@ -1061,7 +1061,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.connectors.telegram.directDescription":
     "Every message in this chat goes to the Telegram Orchestrator.",
   "mobile.server.connectors.telegram.helpRemoved":
-    "The OpenBot bot is no longer in this chat. Disconnect the chat, then add the bot again.",
+    "The bot was removed, or the group became a supergroup. Link it again with Link another chat.",
   "mobile.server.connectors.telegram.helpRelay":
     "OpenBot on {host} cannot receive Telegram messages. On {host}, sign in, give the server a name in Server settings, and keep OpenBot open.",
   "mobile.server.connectors.telegram.helpError": "OpenBot cannot reach this chat. Reconnect, or disconnect the chat.",
@@ -1686,6 +1686,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.planLimits.windowLeft": "{window} {percent}% left",
   "mobile.server.planLimits.resetsAt": "Resets {time}",
   "mobile.server.planLimits.empty": "No provider has reported its limits yet.",
+  "mobile.server.planLimits.notReported": "No usage reading",
   "mobile.server.planLimits.more": "+{number}",
   "mobile.server.planLimits.window.limit": "Limit",
   "mobile.server.planLimits.window.weekly": "Weekly",
@@ -1695,6 +1696,9 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.planLimits.window.hours": { one: "{count}-hour", other: "{count}-hour" },
   "mobile.server.planLimits.window.minutes": "{minutes} min",
   "mobile.server.planLimits.window.group": "{group} · {window}",
+  "mobile.server.planLimits.window.total": "Total",
+  "mobile.server.planLimits.window.cursorModels": "Cursor models",
+  "mobile.server.planLimits.window.otherModels": "Other models",
   "mobile.server.settings.updates": "Updates",
   "mobile.server.settings.updateAvailable": "Update available",
   "mobile.server.route.updates": "Updates",

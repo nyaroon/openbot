@@ -6,6 +6,9 @@ export const messages = {
   "server.connection.loading": "{name} wird geladen",
   "server.connection.connecting": "Verbindung mit {name} wird hergestellt",
   "server.connection.reconnecting": "Verbindung mit {name} wird wiederhergestellt",
+  "server.connection.unreachable": "{name} ist nicht erreichbar",
+  "server.connection.unreachableHint":
+    "Prüfe, ob sein Computer eingeschaltet und OpenBot geöffnet ist. Wenn ja, versuche ein anderes Netzwerk.",
   "server.connection.blocked": "{name} erfordert deine Aufmerksamkeit",
   "server.connection.nextRetry": "Nächster Versuch in {seconds} Sekunden.",
   "server.connection.loadingHint": "Du kannst einen anderen Server auswählen, während dieser geladen wird.",
@@ -605,6 +608,7 @@ export const messages = {
   "server.update.reason.browserControl": "Browsersteuerung durch einen Agenten",
   "server.update.reason.updateOperation": "einen weiteren Update-Schritt",
   "server.update.reason.initialization": "den Start von OpenBot",
+  "server.update.reason.openQuestion": "eine Antwort auf die Frage eines Agenten",
   "server.update.reason.other": "andere Aufgaben",
   "server.restartNotice.waitingTitle": "{name} startet neu, um ein Update zu installieren",
   "server.restartNotice.waitingVersionTitle": "{name} startet neu, um OpenBot {version} zu installieren",

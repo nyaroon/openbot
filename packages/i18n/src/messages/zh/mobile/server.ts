@@ -743,7 +743,8 @@ export const messages = {
   "mobile.server.connectors.telegram.directTitle": "私聊",
   "mobile.server.connectors.telegram.groupDescription": "人们提及机器人或回复它的消息。",
   "mobile.server.connectors.telegram.directDescription": "该聊天中的所有消息都会交给 Telegram 调度助手。",
-  "mobile.server.connectors.telegram.helpRemoved": "OpenBot 机器人已不在该聊天中。请断开该聊天，然后重新添加机器人。",
+  "mobile.server.connectors.telegram.helpRemoved":
+    "机器人已被移除，或该群组已变为超级群组。请用「关联其他聊天」重新关联。",
   "mobile.server.connectors.telegram.helpRelay":
     "{host} 上的 OpenBot 无法接收 Telegram 消息。请在 {host} 上登录，在“服务器设置”中为服务器命名，并保持 OpenBot 打开。",
   "mobile.server.connectors.telegram.helpError": "OpenBot 无法连接到该聊天。请重新连接，或断开该聊天。",
@@ -1158,6 +1159,7 @@ export const messages = {
   "mobile.server.planLimits.windowLeft": "{window}剩余 {percent}%",
   "mobile.server.planLimits.resetsAt": "{time} 重置",
   "mobile.server.planLimits.empty": "还没有服务商报告其额度。",
+  "mobile.server.planLimits.notReported": "无用量数据",
   "mobile.server.planLimits.more": "+{number}",
   "mobile.server.planLimits.window.limit": "额度",
   "mobile.server.planLimits.window.weekly": "每周",
@@ -1167,6 +1169,9 @@ export const messages = {
   "mobile.server.planLimits.window.hours": { other: "{count} 小时" },
   "mobile.server.planLimits.window.minutes": "{minutes} 分钟",
   "mobile.server.planLimits.window.group": "{group} · {window}",
+  "mobile.server.planLimits.window.total": "总计",
+  "mobile.server.planLimits.window.cursorModels": "Cursor 模型",
+  "mobile.server.planLimits.window.otherModels": "其他模型",
   "mobile.server.settings.updates": "更新",
   "mobile.server.settings.updateAvailable": "有可用更新",
   "mobile.server.route.updates": "更新",

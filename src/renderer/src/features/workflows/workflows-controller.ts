@@ -946,7 +946,7 @@ export function createWorkflowsController(
       tracked("stop_run", () => host.workflows.stopRun(runId)).catch(report);
     },
     onRetry: (stepId) => {
-      tracked("retry_step", () => host.workflows.retryStep({ stepId, requestId: crypto.randomUUID() })).catch(report);
+      start("retry_step", () => host.workflows.retryStep({ stepId, requestId: crypto.randomUUID() }));
     },
     onDecide: (stepId, approved) =>
       reported(tracked(approved ? "approve" : "reject", () => host.workflows.decide({ stepId, approved }))),
@@ -995,9 +995,14 @@ export function createWorkflowsController(
     },
     get onSetPaused() {
       if (!host.pauseSupported()) return undefined;
-      return (workflowId: string, paused: boolean) => {
-        host.workflows.setPaused({ workflowId, paused }).catch(report);
-      };
+      return (workflowId: string, paused: boolean) =>
+        host.workflows.setPaused({ workflowId, paused }).then(
+          () => true,
+          (error: unknown) => {
+            report(error);
+            return false;
+          },
+        );
     },
     get onExport() {
       if (!host.portableSupported()) return undefined;

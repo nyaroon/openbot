@@ -53,6 +53,7 @@ import { type NotificationRelayRequest, PushNotificationService } from "../src/m
 
 const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-notifications-e2e");
 const STEP_DEADLINE_MS = 20_000;
+const LIVE_ACTIVITY_CHANGE_INTERVAL_MS = 30_000;
 const MEMBER = "fixture-member";
 const SERVER = "fixture-server";
 const AGENT = "fixture-agent";
@@ -185,6 +186,7 @@ const agents = {
   readConversationPageFor: () => Effect.succeed(mainPage()),
   readTask,
   getRuntimeSnapshot: snapshot,
+  listTaskReads: () => [],
   listConversationReads: () =>
     Object.fromEntries(
       state.unread > 0
@@ -193,6 +195,7 @@ const agents = {
     ),
 };
 
+let liveActivityClockOffset = 0;
 const liveActivity = new LiveActivityPushService({
   agents,
   send: (push) =>
@@ -204,6 +207,7 @@ const liveActivity = new LiveActivityPushService({
   memberActive: (memberId) => memberId === MEMBER,
   sideThreadOfTurn: (_agentId, turnId) => (turnId === SIDE_WORK_TURN ? SIDE_THREAD : null),
   randomBytes: (size) => new Uint8Array(randomBytes(size)),
+  now: () => Date.now() + liveActivityClockOffset,
 });
 
 const directory = mkdtempSync(join(tmpdir(), "openbot-thread-notifications-"));
@@ -568,7 +572,7 @@ try {
         mutedUntil: null,
         preview: true,
         sound: "openbot",
-        liveActivityStartedAt: null,
+        liveActivityStartedAt: Math.floor(Date.now() / 1000),
       },
     },
   );
@@ -636,6 +640,7 @@ try {
       threadId: SIDE_THREAD,
     });
     const main = activityPushes.length;
+    liveActivityClockOffset += LIVE_ACTIVITY_CHANGE_INTERVAL_MS;
     state.workTurn = MAIN_WORK_TURN;
     events.emit("event", { type: "queue-invalidated", agentId: AGENT });
     const chat = await activityPropsWith(

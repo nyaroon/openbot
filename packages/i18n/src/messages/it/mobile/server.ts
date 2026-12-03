@@ -828,7 +828,7 @@ export const messages = {
   "mobile.server.connectors.telegram.groupDescription": "Le persone menzionano il bot o rispondono ai suoi messaggi.",
   "mobile.server.connectors.telegram.directDescription": "Ogni messaggio di questa chat va al Telegram Orchestrator.",
   "mobile.server.connectors.telegram.helpRemoved":
-    "Il bot OpenBot non è più in questa chat. Disconnetti la chat, poi aggiungi di nuovo il bot.",
+    "Il bot è stato rimosso, o il gruppo è diventato un supergruppo. Collegalo di nuovo con “Collega un'altra chat”.",
   "mobile.server.connectors.telegram.helpRelay":
     "OpenBot su {host} non può ricevere i messaggi di Telegram. Su {host}, accedi, dai un nome al server nelle impostazioni del server e tieni OpenBot aperto.",
   "mobile.server.connectors.telegram.helpError":
@@ -1294,6 +1294,7 @@ export const messages = {
   "mobile.server.planLimits.windowLeft": "{window}: {percent}% rimanente",
   "mobile.server.planLimits.resetsAt": "Si azzera il {time}",
   "mobile.server.planLimits.empty": "Nessun provider ha ancora indicato i suoi limiti.",
+  "mobile.server.planLimits.notReported": "Nessuna lettura dell'utilizzo",
   "mobile.server.planLimits.more": "+{number}",
   "mobile.server.planLimits.window.limit": "Limite",
   "mobile.server.planLimits.window.weekly": "Settimanale",
@@ -1303,6 +1304,9 @@ export const messages = {
   "mobile.server.planLimits.window.hours": { one: "{count} ora", other: "{count} ore" },
   "mobile.server.planLimits.window.minutes": "{minutes} min",
   "mobile.server.planLimits.window.group": "{group} · {window}",
+  "mobile.server.planLimits.window.total": "Totale",
+  "mobile.server.planLimits.window.cursorModels": "Modelli Cursor",
+  "mobile.server.planLimits.window.otherModels": "Altri modelli",
   "mobile.server.settings.updates": "Aggiornamenti",
   "mobile.server.settings.updateAvailable": "Aggiornamento disponibile",
   "mobile.server.route.updates": "Aggiornamenti",

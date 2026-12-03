@@ -90,8 +90,9 @@ import {
   CUSTOM_ENDPOINT_SILENCE_MS,
   type CustomProviderSource,
   clearedInheritedOpenCodeKeyEnv,
+  customProviderSecretValues,
   customProvidersOn,
-  hasCustomProviderCredentials,
+  hasCustomProviderMediaKey,
   OPENCODE_GO_PROVIDER,
   OPENCODE_PROFILE_CONFIG,
   openCodeAgentConfig,
@@ -103,6 +104,7 @@ import {
   hasOpenCodeMediaSignIn,
   hasOpenCodeProviderKey,
   readOpenCodeGoUsage,
+  readOpenCodeMediaProviders,
   readOpenCodeRefusalStatus,
   readOpenCodeStoredKey,
 } from "./opencode-usage";
@@ -466,6 +468,7 @@ export interface ProviderClientContext {
   readonly promptCacheTtl?: () => PromptCacheTtl;
   readonly claudeUserSetup?: () => boolean;
   readonly launchProcess?: ProcessLaunch;
+  readonly waitsForPerson?: (threadId: string, turnId: string) => boolean;
   readonly claudeCompactWindow?: () => number | null;
   readonly codexTurnContext?: TurnContext;
   readonly providerEnvironment?: (provider: ProviderEnvironmentProvider) => Readonly<Record<string, string>>;
@@ -552,6 +555,7 @@ export interface BuiltInProviderDriver {
   id: AgentProviderId;
   signIn: ProviderSignIn;
   signInFiles?(): readonly string[];
+  rechecksFirstSignInFailure?: boolean;
   codeSignIn?: ProviderCodeSignIn;
   accounts?: ProviderAccountSupport;
   signOut?: ProviderCliCommand;
@@ -559,6 +563,7 @@ export interface BuiltInProviderDriver {
   catalog?: ProviderModelCatalog;
   resolveCli(options?: {
     bundledExecutable?: string | null | undefined;
+    launchProcess?: ProcessLaunch | undefined;
   }): Effect.Effect<AgentCliInfo, ProviderClientOperationError>;
   createClient(
     cli: AgentCliInfo,
@@ -619,6 +624,11 @@ function piKeyProvider(provider: "pi" | KeyOnlyProviderId, context: ProviderClie
 
 function openCodeEndpoints(context: ProviderClientContext): CustomProviderSource {
   return customProvidersOn(context.customProviders, "opencode");
+}
+
+function openCodeEndpointSecrets(context: ProviderClientContext): () => readonly string[] {
+  const endpoints = openCodeEndpoints(context);
+  return () => customProviderSecretValues(endpoints());
 }
 
 function piProfileClient(
@@ -786,6 +796,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         claudeFallbackApiKey(context),
         context.claudeUserSetup,
         context.launchProcess,
+        context.waitsForPerson,
       ),
     authState: (account) => ({ kind: "claude", email: account?.email ?? null }),
     validateAccount: () => undefined,
@@ -879,15 +890,18 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         flavor: OPENCODE_ACP_FLAVOR,
         argv: ["acp"],
         env: {},
+        encodesModelIds: "afterProvider",
+        redactValues: openCodeEndpointSecrets(context),
         ...(confinement ? { confine: (target) => confineSpawnTarget(target, confinement, openCodeStatePaths()) } : {}),
         extraEnv: () => {
           const agentEnvironment = context.agentEnvironment?.();
           const keyEnv = clearedInheritedOpenCodeKeyEnv(context.apiKey("opencode"));
           const processEnv = { ...process.env, ...agentEnvironment, ...keyEnv };
+          const media = Effect.runSync(readOpenCodeMediaProviders(processEnv));
           const mediaSignIn =
-            hasCustomProviderCredentials(openCodeEndpoints(context)()) ||
-            openCodeUserConfigHasMediaSetup(processEnv) ||
-            Effect.runSync(hasOpenCodeMediaSignIn(processEnv));
+            hasCustomProviderMediaKey(openCodeEndpoints(context)(), media.paysForMedia) ||
+            openCodeUserConfigHasMediaSetup(processEnv, media.paysForMedia) ||
+            Effect.runSync(hasOpenCodeMediaSignIn(processEnv, media));
           return {
             ...agentEnvironment,
             ...opencodeEnv(cli),
@@ -956,6 +970,8 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         argv: ["acp"],
         profileGeneration: true,
         env: {},
+        encodesModelIds: "afterProvider",
+        redactValues: openCodeEndpointSecrets(context),
         extraEnv: () => ({
           ...opencodeEnv(cli),
           ...openCodeConfigEnv(OPENCODE_PROFILE_CONFIG, openCodeEndpoints(context), context.apiKey("opencode")),
@@ -971,6 +987,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
   {
     id: "antigravity",
     signIn: ANTIGRAVITY_SIGN_IN,
+    rechecksFirstSignInFailure: true,
     codeSignIn: { kind: "cli", flow: "paste", command: ANTIGRAVITY_CODE_SIGN_IN },
     accounts: {
       homeVariable: "GEMINI_HOME",
@@ -1108,7 +1125,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         ...(confinement ? { confine: (target) => confineClineTarget(target, confinement) } : {}),
         extraEnv: () => ({ ...context.agentEnvironment?.() }),
         additionalModels: clineFreeModels(),
-        encodesModelIds: true,
+        encodesModelIds: "whole",
         signInMessage: sourceText("error.provider.clineSignIn"),
         servesModel: context.servesModel,
         mcpServers: context.mcpServers,
@@ -1126,7 +1143,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
         profileGeneration: true,
         env: { ...CLINE_ENV },
         additionalModels: clineFreeModels(),
-        encodesModelIds: true,
+        encodesModelIds: "whole",
         signInMessage: sourceText("error.provider.clineSignIn"),
         servesModel: context.servesModel,
       }),
@@ -1376,7 +1393,7 @@ export const BUILT_IN_PROVIDER_DRIVERS: readonly BuiltInProviderDriver[] = [
       },
     },
     signInFiles: () => ["auth.json", ".env", "config.yaml"].map((name) => join(hermesHome(), name)),
-    resolveCli: () => resolveHermesCli(),
+    resolveCli: (options) => resolveHermesCli({ launchProcess: options?.launchProcess }),
     createClient: (cli, timeout, context, confinement) =>
       new AcpAgentClient(cli, timeout, {
         provider: "hermes",

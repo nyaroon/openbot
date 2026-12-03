@@ -185,6 +185,7 @@ export function ConversationTimeline() {
     openQuote,
     openTaggedReference,
     pendingSendFor,
+    pendingSendsHeldByFailed,
     presentedQueueDeliveries,
     providerUpdateRequired,
     previewAttachment,
@@ -211,6 +212,7 @@ export function ConversationTimeline() {
     setOpenReactionMessageId,
     setRequiredInteractionElement,
     registerPromptComposerAnswer,
+    keepUnsavedKey,
     showScrollToLatest,
     unreadDividerVisible,
     updateScrollFade,
@@ -833,6 +835,11 @@ export function ConversationTimeline() {
           }
         >
           <ReplyReturnButton onBack={() => void replyJump.returnToReply()} onStay={replyJump.stayHere} />
+        </Show>
+        <Show when={!props.loaded && channel?.loading?.()}>
+          <div class="conversation-history-status" role="status">
+            {t("conversation.direct.loading")}
+          </div>
         </Show>
         <Show when={props.loaded}>
           <Show when={props.loadingOlder || props.olderError}>
@@ -1585,6 +1592,7 @@ export function ConversationTimeline() {
                                   <PendingSendStatus
                                     state={pendingState()}
                                     updateRequired={Boolean(providerUpdateRequired())}
+                                    heldByFailed={pendingSendsHeldByFailed()}
                                     error={pendingSend()?.error ?? null}
                                     errorReference={pendingSend()?.errorReference ?? null}
                                     retrySafe={pendingRetrySafe()}
@@ -1711,6 +1719,7 @@ export function ConversationTimeline() {
                 <ConversationQuestionPrompt
                   elementRef={setRequiredInteractionElement}
                   registerComposerAnswer={registerPromptComposerAnswer}
+                  onUnsavedKeyChange={keepUnsavedKey}
                 />
               </div>
             </Show>

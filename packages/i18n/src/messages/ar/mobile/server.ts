@@ -1104,7 +1104,7 @@ export const messages = {
   "mobile.server.connectors.telegram.groupDescription": "يذكر الأشخاص البوت أو يردون على رسائله.",
   "mobile.server.connectors.telegram.directDescription": "تذهب كل رسالة في هذه الدردشة إلى Telegram Orchestrator.",
   "mobile.server.connectors.telegram.helpRemoved":
-    "لم يعد بوت OpenBot في هذه الدردشة. اقطع اتصال الدردشة، ثم أضف البوت مجددًا.",
+    "أُزيل البوت، أو أصبحت المجموعة مجموعة خارقة. اربطها مجددًا عبر “ربط دردشة أخرى”.",
   "mobile.server.connectors.telegram.helpRelay":
     "لا يستطيع OpenBot على {host} تلقي رسائل Telegram. على {host}، سجّل الدخول، وامنح الخادم اسمًا في إعدادات الخادم، وأبقِ OpenBot مفتوحًا.",
   "mobile.server.connectors.telegram.helpError":
@@ -1754,6 +1754,7 @@ export const messages = {
   "mobile.server.planLimits.windowLeft": "{window} متبقٍّ {percent}%",
   "mobile.server.planLimits.resetsAt": "يُعاد التعيين {time}",
   "mobile.server.planLimits.empty": "لم يُبلغ أي مزوّد عن حدوده بعد.",
+  "mobile.server.planLimits.notReported": "لا توجد قراءة للاستخدام",
   "mobile.server.planLimits.more": "+{number}",
   "mobile.server.planLimits.window.limit": "الحد",
   "mobile.server.planLimits.window.weekly": "أسبوعي",
@@ -1770,6 +1771,9 @@ export const messages = {
   },
   "mobile.server.planLimits.window.minutes": "{minutes} دقيقة",
   "mobile.server.planLimits.window.group": "{group} · {window}",
+  "mobile.server.planLimits.window.total": "الإجمالي",
+  "mobile.server.planLimits.window.cursorModels": "نماذج Cursor",
+  "mobile.server.planLimits.window.otherModels": "نماذج أخرى",
   "mobile.server.settings.updates": "التحديثات",
   "mobile.server.settings.updateAvailable": "يتوفر تحديث",
   "mobile.server.route.updates": "التحديثات",

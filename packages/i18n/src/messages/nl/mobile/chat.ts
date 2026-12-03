@@ -206,6 +206,9 @@ export const messages = {
   "mobile.chat.voice.listening": "Luisteren…",
   "mobile.chat.liveVoice.gptFailedTitle": "GPT Live Voice kon niet starten",
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice is gestopt",
+  "mobile.chat.liveVoice.gptCodexMissingTitle": "GPT Live Voice is niet beschikbaar op deze server",
+  "mobile.chat.liveVoice.gptCodexMissing":
+    "ChatGPT is niet gedownload op de computer van deze server, dus GPT Live Voice kan niet starten. Deze chat gebruikt de stem van deze telefoon.",
   "mobile.chat.composer.addAttachment": "Voeg bijlage toe",
   "mobile.chat.composer.ask": "Vraag {name}",
   "mobile.chat.composer.stopFailed": "Kan de agent niet stoppen. Misschien is die al klaar.",
@@ -369,7 +372,7 @@ export const messages = {
   "mobile.chat.browserSecret.signInBlockedBody":
     "Deze site accepteert geen aanmelding vanaf de server. Open deze chat in de OpenBot-desktopapp op je computer en log daar in.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot kon het wachtwoord of de code niet helemaal invullen. Vul op de pagina in wat ontbreekt. Laad daarna de pagina opnieuw voordat je Ik ben klaar kiest.",
+    "OpenBot kon het wachtwoord of de code niet helemaal invullen. De velden kunnen weer leeg zijn. Vul alle waarden opnieuw in, rond elke controle op de pagina af en log in. Laad daarna de pagina opnieuw voordat je Ik ben klaar kiest.",
   "mobile.chat.browserSecret.takeoverFailed": "Het verzoek kan niet worden voltooid.",
   "mobile.chat.browserSecret.done": "Ik ben klaar",
   "mobile.chat.browserSecret.submitOnce":
@@ -426,7 +429,8 @@ export const messages = {
   "mobile.chat.outbox.failedHold": "Niet verstuurd. Houd het bericht ingedrukt om het opnieuw te proberen.",
   "mobile.chat.outbox.cancelSend": "Niet versturen",
   "mobile.chat.outbox.menuHint": "Toont de opties voor dit bericht.",
-  "mobile.chat.outbox.unconfirmed": "Niet bevestigd. Controleer de chat voordat je het opnieuw verstuurt.",
+  "mobile.chat.outbox.unconfirmed":
+    "Niet bevestigd. Controleer de chat en houd daarna het bericht ingedrukt om het te bewerken of te annuleren.",
   "mobile.chat.outbox.editFailed": "Kan het bericht niet openen om het te bewerken.",
   "mobile.chat.outbox.saveFailed":
     "Kan wachtende berichten niet op deze telefoon bewaren. Houd de app open totdat ze zijn verstuurd.",
@@ -640,6 +644,8 @@ export const messages = {
   "mobile.chat.context.label": "Context {percent} vol",
   "mobile.chat.context.labelEstimated": "Context ongeveer {percent} vol",
   "mobile.chat.context.labelCompacting": "Context comprimeren",
+  "mobile.chat.context.labelUnknown": "Contextgrootte nog onbekend",
+  "mobile.chat.context.unknown": "De contextgrootte verschijnt na het volgende antwoord.",
   "mobile.chat.context.title": "Context",
   "mobile.chat.context.percent": "{percent} vol",
   "mobile.chat.context.tokens": "{used} van {total} tokens",

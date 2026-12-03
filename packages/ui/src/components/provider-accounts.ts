@@ -34,7 +34,7 @@ export interface ProviderAccountActions {
 
 export function providerAccountName(
   t: AppTranslate,
-  accounts: readonly Pick<ProviderAccountStatus, "id" | "label" | "email">[],
+  accounts: readonly Pick<ProviderAccountStatus, "id" | "label" | "email" | "usesApiKey">[],
   accountId: string,
 ): string {
   const index = Math.max(
@@ -46,7 +46,7 @@ export function providerAccountName(
   return (
     account?.label ||
     (sharesEmail ? null : account?.email) ||
-    (account && isApiKeyAccount(account.id) ? t("provider.account.apiKey") : null) ||
+    (account && (account.usesApiKey || isApiKeyAccount(account.id)) ? t("provider.account.apiKey") : null) ||
     t("provider.account.numbered", { number: index + 1 })
   );
 }

@@ -83,7 +83,10 @@ ignores these files when OpenBot 0.75.0 or earlier wrote them: those versions co
 mistake after a reboot or a GPU reset. A GPU process restart after a lost GPU context, for example
 after suspend, does not count. A GPU process that stops while OpenBot quits or the computer shuts down
 or restarts does not count either. A server (`OPENBOT_SERVER=1` or a hosted server) always renders on the
-CPU, and its browser runs WebGL on the CPU (SwiftShader) for sites such as the Figma editor. A GPU
+CPU, and its browser runs WebGL on the CPU (SwiftShader) for sites such as the Figma editor. Its GPU
+process starts on SwiftShader at once and does not try a GPU first: a virtual display has none. If the
+GPU process stops 10 times in a minute, not counting lost GPU contexts, a server quits, and its
+service starts it again. A GPU
 process crash on a server writes `gpu-crash.json` and turns off WebGL at the next start. Chromium
 also renders on the CPU when it blocks the GPU driver, for example in a remote desktop.
 
@@ -95,12 +98,28 @@ still open.
 On a Wayland session, a start that renders on the CPU opens OpenBot again on XWayland: on Wayland,
 Chromium can leave the window empty, and KDE then shows only a 1x1 taskbar entry. The log then shows
 "Software rendering is on, so OpenBot uses XWayland". Without XWayland (no `DISPLAY`), OpenBot stays
-on Wayland. To stay on Wayland, start OpenBot with `--ozone-platform=wayland`.
+on Wayland. To stay on Wayland, start OpenBot with `--ozone-platform=wayland`. The Dynamic Island and the
+agent dock above other apps can still move OpenBot to XWayland (see below).
 
 - To try the GPU again, for example after a driver update, remove the file. The log names it.
 - To always use the GPU, start OpenBot with `OPENBOT_DISABLE_GPU=0`. A server ignores this value.
 - If OpenBot stops at each start, start it with `OPENBOT_DISABLE_GPU=1` to always render on the CPU.
   This value also turns off WebGL.
+
+## OpenBot stops after a GPU driver reset on Windows
+
+On Windows, a GPU driver reset (for example a LiveKernelEvent 141 in Reliability Monitor) stops the
+OpenBot GPU process. OpenBot starts it again, and the agents and routines continue. The window can be
+empty or flicker for a moment. Earlier versions closed all of OpenBot after a few of these stops
+("GPU process isn't usable. Goodbye." in the log).
+
+When the GPU process stops 6 times in 30 minutes, or 10 times in 60 seconds, OpenBot shows "OpenBot
+restarts when the agents are idle". When no work runs, it restarts and renders on the CPU until the
+next start. OpenBot saves no file for this: the next start uses the GPU again. Click "Restart now" to
+restart at once, or "Cancel restart" to stay on the GPU. If the GPU process still stops 10 times in 60
+seconds after that, OpenBot restarts on the CPU at once. If it also stops 10 times in 60 seconds on the
+CPU, OpenBot quits. A GPU process that stops while OpenBot quits or Windows shuts down
+does not count.
 
 ## OpenBot does not start on Linux when the monitor is off
 
@@ -111,6 +130,18 @@ when a monitor comes on, and the next start uses Wayland again.
 
 - If the session has no XWayland (no `DISPLAY`), OpenBot starts when a monitor is on.
 - To always use XWayland, start OpenBot with `--ozone-platform=x11`.
+
+## The Dynamic Island or the agent dock on Wayland
+
+On Wayland, the Dynamic Island and the agent dock "Above other apps" show only through XWayland. Settings then
+shows "Restart needed" with a Restart button. After Restart, OpenBot starts on XWayland at each start while the
+island is on or the dock is "Above other apps". This is also true when the launcher starts OpenBot with
+`--ozone-platform=wayland`, but only after you click Restart. To stay on Wayland, turn off the island and set the
+dock to "In the OpenBot window". Without XWayland (no `DISPLAY`), OpenBot stays on Wayland and Settings has no
+Restart button.
+
+On Hyprland, OpenBot pins the island and the dock, so they show on each workspace, and turns off blur and shadow
+for them. When Hyprland refuses this, the log shows "Hyprland refused", and a window rule can do the same.
 
 ## Computer Use is unavailable
 

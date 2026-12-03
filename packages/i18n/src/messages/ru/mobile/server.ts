@@ -914,7 +914,7 @@ export const messages = {
   "mobile.server.connectors.telegram.groupDescription": "Люди упоминают бота или отвечают на его сообщения.",
   "mobile.server.connectors.telegram.directDescription": "Каждое сообщение в этом чате получает Оркестратор Telegram.",
   "mobile.server.connectors.telegram.helpRemoved":
-    "Бота OpenBot больше нет в этом чате. Отключите чат, затем снова добавьте бота.",
+    "Бота удалили, или группа стала супергруппой. Привяжите её снова через «Привязать ещё один чат».",
   "mobile.server.connectors.telegram.helpRelay":
     "OpenBot на {host} не может получать сообщения Telegram. На {host} войдите в аккаунт, задайте серверу имя в настройках сервера и не закрывайте OpenBot.",
   "mobile.server.connectors.telegram.helpError":
@@ -1397,6 +1397,7 @@ export const messages = {
   "mobile.server.planLimits.windowLeft": "{window}: осталось {percent}%",
   "mobile.server.planLimits.resetsAt": "Сброс: {time}",
   "mobile.server.planLimits.empty": "Ни один провайдер ещё не сообщил свои лимиты.",
+  "mobile.server.planLimits.notReported": "Нет данных об использовании",
   "mobile.server.planLimits.more": "+{number}",
   "mobile.server.planLimits.window.limit": "Лимит",
   "mobile.server.planLimits.window.weekly": "Неделя",
@@ -1411,6 +1412,9 @@ export const messages = {
   },
   "mobile.server.planLimits.window.minutes": "{minutes} мин",
   "mobile.server.planLimits.window.group": "{group} · {window}",
+  "mobile.server.planLimits.window.total": "Всего",
+  "mobile.server.planLimits.window.cursorModels": "Модели Cursor",
+  "mobile.server.planLimits.window.otherModels": "Другие модели",
   "mobile.server.settings.updates": "Обновления",
   "mobile.server.settings.updateAvailable": "Доступно обновление",
   "mobile.server.route.updates": "Обновления",

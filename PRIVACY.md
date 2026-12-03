@@ -30,7 +30,7 @@ Worker. A Slack or Discord install sends its sealed grant to the host on the sam
 computer cannot open it. Neither computer logs the code, and the host keeps the grant.
 When a member of a joined server selects "Sign in on this computer" in that server's browser, the
 desktop app opens the site in a window on their computer, with a session in memory only. When the
-window finds a completed sign-in, or when the member selects Done, it sends the cookies of that site,
+member selects Done, it sends the cookies of that site,
 and of no other site, to the host through the same encrypted host connection, not through the account
 Worker. The host sets them in the browser session of the tab: the shared session, which every agent
 and member of the server can use, the session of an agent that has a browser session of its own, or
@@ -457,6 +457,12 @@ On macOS, that protection is the Keychain. When the Keychain refuses OpenBot (fo
 with it while the Keychain cannot encrypt. Secrets that the Keychain keeps stay there, and when the
 Keychain works again, it keeps the new secrets. Delete the file only when no secret uses it; a
 secret that it encrypted then cannot be read, and you must sign in again or save it again.
+
+On Windows, that protection is the Windows data protection of your user account (DPAPI). When it is
+not available when OpenBot starts, OpenBot makes the same random key in
+`%APPDATA%\OpenBot\secret-storage.key` and encrypts new secrets with it while the Windows protection
+is not available. Only the access rights of your user folder protect that file. The same rules as on
+macOS apply when the Windows protection works again and when you delete the file.
 
 The desktop app also keeps, for each joined server, the ID of its logical remote session and the
 Signal address, so that the next start asks only for a new ticket. The file
@@ -1219,8 +1225,9 @@ Network traffic can also occur when:
   repository list. The service uses it
   only to ask GitHub which repositories you can push to, and gets back short-lived installation
   tokens for those repositories. When you open the repository list, the service also gives the names
-  of the public repositories where the OpenBot GitHub App is installed, so the list shows public
-  repositories that you can read but have no own access to. It does not store or log either token, and it gets no chats, files
+  of the public repositories where the OpenBot GitHub App is installed on your own account or on an
+  account where you can already reach a repository, so the list shows public repositories that you
+  can read but have no own access to. It does not store or log either token, and it gets no chats, files
   or commands. Agents reach the GitHub MCP server through a local server on `127.0.0.1`, which adds
   the right token to each call;
 - the user approves a bug report or a feature idea that an agent wrote. Before the card, OpenBot
@@ -2090,8 +2097,14 @@ keep its own delivery logs under its own policy.
 
 On the phone, the notification extension of the app opens the notification with keys that the app
 keeps in its App Group, and iOS shows the agent name and the text. A notification that the extension
-cannot open shows the app name only, so the account service, Apple, or a host that does not have the
-keys of the phone cannot make it show text. A host that has the keys can show text only in the name
+cannot open shows the app name and a fixed sentence that the app wrote, such as "You have a new
+notification. Open OpenBot to see it.", so the account service, Apple, or a host that does not have
+the keys of the phone cannot make it show its own text. The extension keeps a copy of that sentence
+without file protection, so it can show it before the first unlock after a restart. The copy holds
+only that sentence, and signing out deletes it. When the phone cannot open a notification, it keeps
+the time and the reason (for example "the keys file was locked") in a small file, and the app moves
+them into the support log of the phone. That file has no keys, names or text, and it does not leave
+the phone unless the user sends the support log. A host that has the keys can show text only in the name
 of its own server. Signing out removes the keys from the phone, asks each connected host to remove
 the registration, and makes a new phone secret. A host that does not get the request sends nothing
 more, because the account service refuses the ended session.
@@ -2125,7 +2138,12 @@ Google can keep its own delivery logs under its own policy.
 
 On the phone, the app opens the notification with keys that it keeps in its private files folder,
 and Android shows the agent name and the text. A notification that the app cannot open shows the app
-name only. Signing out removes the keys from the phone and makes a new phone secret, as on an iPhone.
+name and the same fixed sentence as on an iPhone, which the app keeps in that folder with the keys.
+When the phone has no keys, because it is signed out, it shows nothing. As on an iPhone, the phone
+keeps the time and the reason for each notification that it cannot open in a small file and in the
+system log of the phone, and the app moves them into the support log. They have no keys, names or
+text, and they do not leave the phone unless the user sends the support log. Signing out removes the
+keys and that file from the phone and makes a new phone secret, as on an iPhone.
 Notifications only inform: they have no buttons.
 
 Settings > Notifications turns this off, and sets the preview and the sound. Android also lists one

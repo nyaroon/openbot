@@ -143,6 +143,7 @@ interface PendingPrompt {
   autoAnswer?: { state: UiBlockAutoAnswer; timer: ReturnType<typeof setTimeout> };
   detach?: { target: LateAnswerTarget; timer?: ReturnType<typeof setTimeout> };
   detached?: LateAnswerTarget;
+  detachedAt?: number;
   expireTimer?: ReturnType<typeof setTimeout>;
   subagent?: true;
 }
@@ -226,6 +227,7 @@ const TAKEOVER_TAB_ID_MISSING = "Give tabId: the id of the tab, from open or lis
 const TAKEOVER_TAB_OF_OTHER_CHAT =
   "This chat cannot use this tab. Open the page in this chat with open, then call this tool with the new tabId.";
 const USER_ANSWER_LIMIT_MS = 10 * 60_000;
+const DETACHED_QUESTION_RESTART_HOLD_MS = 24 * 60 * 60_000;
 const TAKEOVER_ALREADY_WAITING = "A takeover of this tab already waits for the user. Wait for it to return.";
 const VAULT_UNAVAILABLE = "No Vault is available on this computer. Ask the user.";
 const ROUTINE_SAVED_LOGIN_NOT_FILLED =
@@ -467,6 +469,12 @@ export interface AttentionRegistryOptions {
   approvalAutomation?: ApprovalAutomationPolicy | undefined;
   workspaceSandboxed?(agentId: string): boolean;
   confinedWritesAllowed?(agentId: string, paths: readonly string[]): boolean;
+  beforeFileChangeAccepted?(
+    client: AgentClient,
+    threadId: string | null,
+    agentId: string,
+    paths: readonly string[],
+  ): Effect.Effect<void>;
   messagingThread?(threadId: string): boolean;
   messagingRequestTurn?(agentId: string, turnId: string): boolean;
   approvalChatThread?(agentId: string, threadId: string): string;
@@ -513,6 +521,7 @@ export class AttentionRegistry {
   readonly #approvalAutomation: ApprovalAutomationPolicy;
   readonly #workspaceSandboxed: (agentId: string) => boolean;
   readonly #confinedWritesAllowed: (agentId: string, paths: readonly string[]) => boolean;
+  readonly #beforeFileChangeAccepted: NonNullable<AttentionRegistryOptions["beforeFileChangeAccepted"]>;
   readonly #messagingThread: (threadId: string) => boolean;
   readonly #messagingRequestTurn: (agentId: string, turnId: string) => boolean;
   readonly #approvalChatThread: (agentId: string, threadId: string) => string;
@@ -533,6 +542,7 @@ export class AttentionRegistry {
   readonly #approvals = new Map<RequestId, PendingApproval>();
   readonly #takeovers = new Map<RequestId, PendingBrowserTakeover>();
   readonly #heldTakeoverResults = new Map<string, HeldTakeoverResult>();
+  readonly #scriptSkippedLogins = new Map<string, string>();
 
   constructor(options: AttentionRegistryOptions) {
     this.#conversation = options.conversation;
@@ -541,6 +551,7 @@ export class AttentionRegistry {
     this.#approvalAutomation = options.approvalAutomation ?? NO_APPROVAL_AUTOMATION;
     this.#workspaceSandboxed = options.workspaceSandboxed ?? (() => false);
     this.#confinedWritesAllowed = options.confinedWritesAllowed ?? (() => false);
+    this.#beforeFileChangeAccepted = options.beforeFileChangeAccepted ?? (() => Effect.void);
     this.#messagingThread = options.messagingThread ?? (() => false);
     this.#messagingRequestTurn = options.messagingRequestTurn ?? (() => false);
     this.#approvalChatThread = options.approvalChatThread ?? ((_agentId, threadId) => threadId);
@@ -663,6 +674,14 @@ export class AttentionRegistry {
     const handle = randomUUID();
     this.#localHandles.set(pending, handle);
     return handle;
+  }
+
+  hasDetachedQuestionHoldingRestart(now = Date.now()): boolean {
+    for (const pending of this.#prompts.values()) {
+      if (!pending.detached || pending.saving || pending.detachedAt === undefined) continue;
+      if (now - pending.detachedAt < DETACHED_QUESTION_RESTART_HOLD_MS) return true;
+    }
+    return false;
   }
 
   pendingPrompts(): RuntimeAttention["pendingPrompts"] {
@@ -904,6 +923,10 @@ export class AttentionRegistry {
     if (pending.decide) {
       pending.decide(input.decision, responder?.phone);
     } else {
+      if (input.decision === "accept") {
+        this.#approvals.delete(input.requestId);
+        yield* this.#beforeAccept(pending.client, pending.approval, pending.params);
+      }
       pending.client.respond(
         pending.id,
         approvalReply(pending.method, pending.params, input.decision, "The user declined this action."),
@@ -1011,8 +1034,25 @@ export class AttentionRegistry {
 
   #answerWithoutAsking(client: AgentClient, request: AppServerRequest, approval: AgentApproval): boolean {
     if (!this.#answersForAgent(approval.agentId) && !this.#confinedWrite(request, approval)) return false;
-    client.respond(request.id, approvalReply(request.method, request.params, "accept", ""));
+    const answer = () => client.respond(request.id, approvalReply(request.method, request.params, "accept", ""));
+    if (approval.kind !== "file-change") answer();
+    else
+      Effect.runFork(this.#beforeAccept(client, approval, request.params).pipe(Effect.ensuring(Effect.sync(answer))));
     return true;
+  }
+
+  #beforeAccept(client: AgentClient, approval: AgentApproval, params: unknown): Effect.Effect<void> {
+    if (approval.kind !== "file-change") return Effect.void;
+    const paths = [
+      getString(params, "grantRoot"),
+      ...getArray(params, "confinedWritePaths"),
+      ...getArray(params, "filePaths"),
+    ].filter(isString);
+    if (paths.length === 0) return Effect.void;
+    const threadId = getString(params, "threadId") ?? getString(params, "conversationId");
+    return this.#beforeFileChangeAccepted(client, threadId, approval.agentId, paths).pipe(
+      Effect.catchCause(() => Effect.void),
+    );
   }
 
   #confinedWrite(request: AppServerRequest, approval: AgentApproval): boolean {
@@ -1294,7 +1334,7 @@ export class AttentionRegistry {
               ),
             );
             this.#resolveBrowserTakeover(requestId, pending, "cancel");
-          } else if (pending.request.vaultSkip === "agent-script") {
+          } else if (pending.request.vaultSkip === "agent-script" && getString(args, "loginId")) {
             pending.resolve(
               browserTakeoverError(
                 `${pending.vaultSkipped} When OpenBot still does not fill the saved login, call submit_secret without loginId so that the user types the password, or use request_takeover.`,
@@ -2181,6 +2221,7 @@ export class AttentionRegistry {
     clearTimeout(pending.detach?.timer);
     delete pending.detach;
     pending.detached = target;
+    pending.detachedAt = Date.now();
     this.#routines.markRunningForTurn(pending.turnId);
     if (pending.client.running) {
       try {
@@ -2273,6 +2314,9 @@ export class AttentionRegistry {
     for (const [key, held] of this.#heldTakeoverResults) {
       if (!tabs.some((tab) => tab.id === held.tabId)) this.#heldTakeoverResults.delete(key);
     }
+    for (const tabId of this.#scriptSkippedLogins.keys()) {
+      if (!tabs.some((tab) => tab.id === tabId)) this.#scriptSkippedLogins.delete(tabId);
+    }
   }
 
   #respondToMalformedApproval(client: AgentClient, request: AppServerRequest): void {
@@ -2308,15 +2352,20 @@ export class AttentionRegistry {
     const args = Result.isSuccess(parsed) && parsed.success.tool === "submit_secret" ? parsed.success.args : undefined;
     const loginId = args?.loginId;
     const namedCard = (card: BrowserVaultSkipReason) => (loginId ? { loginId, card } : {});
-    if (pending.secret?.agentScriptedOrigin !== false)
+    const { tabId } = pending.request;
+    if (pending.secret?.agentScriptedOrigin !== false) {
+      if (loginId) this.#scriptSkippedLogins.set(tabId, request.origin);
+      const savedLoginSkipped = this.#scriptSkippedLogins.get(tabId) === request.origin;
       return skip(
         "agent-scripted-origin",
         "a script that you ran with evaluate can still run in this page or in another open page of this site. First close or navigate each other tab of this site, also a popup or opener tab where you did not run evaluate. A tab of another agent or a channel can also block the fill, and list_tabs does not show it: when no other tab of this site is in list_tabs, ask the user to close the other tabs of this site. Then reload this page with navigate direction=reload, not with evaluate or by opening its address again, and call submit_secret again.",
-        namedCard("agent-script"),
+        savedLoginSkipped ? { ...(loginId ? { loginId } : {}), card: "agent-script" } : {},
       );
+    }
+    this.#scriptSkippedLogins.delete(tabId);
     const withCode = pending.secret.withCode;
     const codeFields =
-      'A code field has autocomplete="one-time-code", or is a text, tel, or number input with a word such as otp, totp, authentication code, or verification code in its id, name, aria-label, placeholder, title, or label, or a field named "code" or "passcode" in a form whose visible text names an authenticator app and no email or SMS. Its name and label have no backup, recovery, mail, phone, SMS, name, label, promo, coupon, voucher, discount, gift, invite, referral, zip, postal, country, card, CVC, CVV, or CSC word.';
+      'A code field has autocomplete="one-time-code", or is a text, tel, or number input with a word such as otp, totp, authentication code, or verification code in its id, name, aria-label, placeholder, title, or label, or a field named "code" or "passcode" whose form, or the nearest part of the page around it, shows text that names an authenticator app and no email or SMS. Its name and label have no backup, recovery, mail, phone, SMS, name, label, promo, coupon, voucher, discount, gift, invite, referral, zip, postal, country, card, CVC, CVV, or CSC word.';
     if (pending.secret.vaultFillable !== true)
       return skip(
         "field-kind",

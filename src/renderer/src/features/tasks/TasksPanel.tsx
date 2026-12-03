@@ -18,6 +18,7 @@ import { EMPTY_DRAFT } from "../conversation/composer-draft";
 import { composerDraftKey } from "../conversation/conversation-keys";
 import type { ComposerDraft } from "../conversation/conversation-types";
 import { createVoiceStore, VOICE_LEVEL_COUNT, type VoiceStoreDeps } from "../conversation/stores/voice-store";
+import { voiceStopNoticeText } from "../conversation/voice-status";
 import { createServerResponseStyle } from "../servers/server-personality";
 import { useServers } from "../servers/servers-context";
 import { TasksView, type TasksVoiceAdapter, type TasksVoiceControls } from "./TasksView";
@@ -160,7 +161,7 @@ function createTasksVoice(controls: TasksVoiceControls): TasksVoiceAdapter {
       appendTranscript: controls.appendTaskTranscript,
       send: controls.sendTask,
       reportError: (message) => actionToast.error(message),
-      reportLimit: () => actionToast.warning(currentText().t("composer.voice.limitReached")),
+      reportStop: (notice) => actionToast.warning(voiceStopNoticeText(notice)),
     },
   });
   createEffect(

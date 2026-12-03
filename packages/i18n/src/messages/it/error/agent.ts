@@ -113,6 +113,8 @@ export const messages = {
   "error.agent.endpointRemoved": "L'endpoint usato da questo agente è stato rimosso. Scegli un altro modello.",
   "error.agent.turnStalled":
     "{provider} ha smesso di rispondere, quindi OpenBot ha terminato questo turno. Invia di nuovo il messaggio o scegli un altro modello.",
+  "error.agent.stepStalled":
+    "Il passaggio «{detail}» non è andato avanti per molto tempo, quindi OpenBot ha terminato questo turno. Invia di nuovo il messaggio.",
   "error.agent.promptCancelled":
     "{provider} ha annullato questo messaggio prima che iniziasse. Invia di nuovo il messaggio.",
   "error.agent.toolLoopStopped":
@@ -143,6 +145,8 @@ export const messages = {
     "Il lavoro di un altro agente usa ancora la cartella di questo agente. Eliminalo di nuovo quando quel lavoro finisce, o dopo aver riavviato OpenBot.",
   "error.agent.deleteFolderLocked":
     "Un altro programma usa ancora la cartella di questo agente, per esempio un programma avviato dall'agente. Chiudi quel programma o riavvia il computer su cui funziona questo agente, poi elimina di nuovo l'agente.",
+  "error.agent.deleteFolderNoPermission":
+    "OpenBot non ha il permesso di rimuovere alcuni file nella cartella di questo agente. Chiedi all'amministratore del computer su cui funziona questo agente di rimuoverli, poi elimina di nuovo l'agente.",
   "error.agent.deleteWhenFolderFree":
     "Il lavoro di un altro agente usa ancora la cartella di questo agente. OpenBot elimina questo agente quando quel lavoro finisce.",
   "error.agent.duplicationBusy": "Questo agente è già in fase di duplicazione.",
@@ -187,6 +191,8 @@ export const messages = {
     "Solo workspace richiede {tool}, che OpenBot non ha trovato. Installalo, oppure scegli Accesso completo nelle impostazioni dell'agente.",
   "error.agent.codexSandboxUnavailable":
     "Solo workspace richiede la sandbox di Codex, che Codex non riesce ad avviare su questo computer, quindi i comandi dell'agente non riescono. Scegli Chiedi prima o Accesso completo nelle impostazioni dell'agente.",
+  "error.agent.codexSandboxLinkRefused":
+    "«Solo workspace» non può usare una cartella di questo agente, perché il suo percorso passa per un collegamento che un agente con «Solo workspace» può cambiare. Rimuovi il collegamento oppure scegli «Chiedi prima» o «Accesso completo» nelle impostazioni dell’agente.",
   "error.agent.claudeSandboxUnavailable":
     "Solo workspace richiede la sandbox di Claude, che Claude non riesce ad avviare su questo computer: {reason}. Scegli Accesso completo o un altro provider nelle impostazioni dell'agente.",
   "error.agent.claudeNoSandbox":

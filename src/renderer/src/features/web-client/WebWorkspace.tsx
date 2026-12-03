@@ -637,6 +637,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
     serverWorkspacePhase({
       updating: hostUpdating(),
       blocked: workspace.state.recovery?.phase === "suspended",
+      waiting: Boolean(workspace.state.host && workspace.state.connectionError) && !workspace.state.workspaceLoaded,
       // Signal holds the attempt of a host that is offline. As on desktop, that is not a load: the notice
       // shows the connect step, not "Loading" with Connect done.
       loading: workspace.state.status === "connecting" && !workspace.state.hostOffline,
@@ -1850,6 +1851,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       const hostId = workspace.state.host?.hostId;
       if (hostId) writeChannelSelection(props.accountId, hostId, channelId);
     },
+    remote: () => true,
     supported: channelsSupported,
     deletionSupported: () => canAdministerServer(workspace.state.host?.role),
     taskCancelSupported: () => workspace.state.capabilities.includes(CHANNEL_TASK_CANCEL_CAPABILITY),
@@ -2587,6 +2589,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   function showAgentsPage() {
     showAgents();
     setMobilePane("workspace");
+    if (!phone() && layout.sidebarClosed()) layout.setSidebarClosed(false);
   }
   function setAgentHidden(agentId: string, hidden: boolean): void {
     const agent = workspace.state.agents.find((candidate) => candidate.id === agentId);
@@ -2696,6 +2699,8 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
       };
     return workspace.state.connectionError ?? null;
   };
+  const unreachableNextStep = () =>
+    connectionPhase() === "waiting" && !workspace.state.hostOffline ? t("server.connection.unreachableHint") : null;
   const frameConnecting = () =>
     connectionShown() &&
     !fullWindowLoading() &&
@@ -2725,6 +2730,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
         loadingScene={startupLoadingScene()}
         updateVersion={workspace.state.hostRestart?.version ?? null}
         detail={connectionDetail()?.message ?? null}
+        nextStep={unreachableNextStep()}
         reference={connectionDetail()?.reference ?? null}
         phase={phase()}
         remainingSeconds={
@@ -3813,6 +3819,14 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                   onLoadOlder={() => void workspace.older()}
                   discontinuous={workspace.conversation()?.around === true}
                   onLoadLatest={workspace.loadLatest}
+                  onSentMessageMissing={(agentId) => {
+                    if (
+                      workspace.state.status === "online" &&
+                      agentId === workspace.state.selectedId &&
+                      workspace.conversation()?.around !== true
+                    )
+                      void workspace.refresh();
+                  }}
                   onSearchMessages={async (query) => {
                     const id = workspace.state.selectedId;
                     if (!id) return { messageIds: [], total: 0 };

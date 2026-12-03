@@ -249,6 +249,9 @@ export const messages = {
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice s’est arrêté",
   "mobile.chat.liveVoice.gptMicrophoneOff":
     "Autorisez OpenBot à utiliser le micro dans Réglages. Puis réactivez le micro pour réessayer.",
+  "mobile.chat.liveVoice.gptCodexMissingTitle": "La voix en direct GPT n’est pas sur ce serveur",
+  "mobile.chat.liveVoice.gptCodexMissing":
+    "ChatGPT n’est pas téléchargé sur l’ordinateur qui exécute ce serveur, donc la voix en direct GPT ne peut pas démarrer. Ce chat utilise la voix de ce téléphone.",
   "mobile.chat.composer.addAttachment": "Ajouter une pièce jointe",
   "mobile.chat.composer.ask": "Demander à {name}",
   "mobile.chat.composer.stopFailed": "Impossible d’arrêter l’agent. Il a peut-être déjà terminé.",
@@ -413,7 +416,7 @@ export const messages = {
   "mobile.chat.browserSecret.signInBlockedBody":
     "Ce site n’accepte pas de connexion depuis le serveur. Ouvrez ce chat dans l’application de bureau OpenBot sur votre ordinateur, et connectez-vous là.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot n’a pas pu finir de saisir le mot de passe ou le code. Saisissez sur la page ce qui manque. Rechargez ensuite la page avant de choisir « J’ai terminé ».",
+    "OpenBot n’a pas pu finir de saisir le mot de passe ou le code. Les champs peuvent être vides de nouveau. Saisissez à nouveau toutes les valeurs, effectuez toute vérification demandée par la page et connectez-vous. Rechargez ensuite la page avant de choisir « J’ai terminé ».",
   "mobile.chat.browserSecret.takeoverFailed": "La demande n’a pas pu aboutir.",
   "mobile.chat.browserSecret.done": "J’ai terminé",
   "mobile.chat.browserSecret.submitOnce":
@@ -469,7 +472,8 @@ export const messages = {
   "mobile.chat.outbox.failedHold": "Non envoyé. Maintenez le message appuyé pour réessayer.",
   "mobile.chat.outbox.cancelSend": "Ne pas envoyer",
   "mobile.chat.outbox.menuHint": "Affiche les options de ce message.",
-  "mobile.chat.outbox.unconfirmed": "Non confirmé. Vérifiez la discussion avant de l’envoyer de nouveau.",
+  "mobile.chat.outbox.unconfirmed":
+    "Non confirmé. Vérifiez la discussion, puis maintenez le message appuyé pour le modifier ou l’annuler.",
   "mobile.chat.outbox.editFailed": "Impossible d’ouvrir le message pour le modifier.",
   "mobile.chat.outbox.saveFailed":
     "Impossible d’enregistrer les messages en attente sur ce téléphone. Gardez l’app ouverte jusqu’à leur envoi.",
@@ -674,6 +678,8 @@ export const messages = {
   "mobile.chat.context.label": "Contexte rempli à {percent}",
   "mobile.chat.context.labelEstimated": "Contexte rempli à environ {percent}",
   "mobile.chat.context.labelCompacting": "Compactage du contexte",
+  "mobile.chat.context.labelUnknown": "Taille du contexte encore inconnue",
+  "mobile.chat.context.unknown": "La taille du contexte s'affiche après la prochaine réponse.",
   "mobile.chat.context.title": "Contexte",
   "mobile.chat.context.percent": "Rempli à {percent}",
   "mobile.chat.context.tokens": "{used} jetons sur {total}",

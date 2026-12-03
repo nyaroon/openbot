@@ -792,7 +792,7 @@ export const messages = {
   "mobile.server.connectors.telegram.groupDescription": "봇을 멘션하거나 봇의 메시지에 답장하세요.",
   "mobile.server.connectors.telegram.directDescription": "이 채팅의 모든 메시지는 Telegram Orchestrator로 전달돼요.",
   "mobile.server.connectors.telegram.helpRemoved":
-    "OpenBot 봇이 더 이상 이 채팅에 없어요. 채팅 연결을 해제한 다음 봇을 다시 추가해 주세요.",
+    "봇이 제거되었거나 그룹이 슈퍼그룹으로 바뀌었어요. ‘다른 채팅 연결’로 다시 연결해 주세요.",
   "mobile.server.connectors.telegram.helpRelay":
     "{host}의 OpenBot이 Telegram 메시지를 받을 수 없어요. {host}에서 로그인하고, 서버 설정에서 서버 이름을 지정한 다음 OpenBot을 계속 실행해 두세요.",
   "mobile.server.connectors.telegram.helpError":
@@ -1238,6 +1238,7 @@ export const messages = {
   "mobile.server.planLimits.windowLeft": "{window} {percent}% 남음",
   "mobile.server.planLimits.resetsAt": "{time} 초기화",
   "mobile.server.planLimits.empty": "한도를 보고한 제공자가 아직 없어요.",
+  "mobile.server.planLimits.notReported": "사용량 정보 없음",
   "mobile.server.planLimits.more": "+{number}",
   "mobile.server.planLimits.window.limit": "한도",
   "mobile.server.planLimits.window.weekly": "주간",
@@ -1247,6 +1248,9 @@ export const messages = {
   "mobile.server.planLimits.window.hours": { other: "{count}시간" },
   "mobile.server.planLimits.window.minutes": "{minutes}분",
   "mobile.server.planLimits.window.group": "{group} · {window}",
+  "mobile.server.planLimits.window.total": "전체",
+  "mobile.server.planLimits.window.cursorModels": "Cursor 모델",
+  "mobile.server.planLimits.window.otherModels": "기타 모델",
   "mobile.server.settings.updates": "업데이트",
   "mobile.server.settings.updateAvailable": "업데이트 가능",
   "mobile.server.route.updates": "업데이트",

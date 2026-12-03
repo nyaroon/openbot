@@ -240,6 +240,9 @@ export const messages = {
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice가 중지되었습니다",
   "mobile.chat.liveVoice.gptMicrophoneOff":
     "설정에서 OpenBot이 마이크를 사용하도록 허용하세요. 그런 다음 음소거를 해제하여 다시 시도하세요.",
+  "mobile.chat.liveVoice.gptCodexMissingTitle": "이 서버에는 GPT 라이브 음성이 없습니다",
+  "mobile.chat.liveVoice.gptCodexMissing":
+    "이 서버를 실행하는 컴퓨터에 ChatGPT가 다운로드되어 있지 않아 GPT 라이브 음성을 시작할 수 없습니다. 이 채팅은 이 휴대폰의 음성을 사용합니다.",
   "mobile.chat.composer.addAttachment": "첨부 파일 추가",
   "mobile.chat.composer.ask": "{name}에게 물어보기",
   "mobile.chat.composer.stopFailed": "에이전트를 중지할 수 없어요. 이미 끝났을 수 있어요.",
@@ -397,7 +400,7 @@ export const messages = {
   "mobile.chat.browserSecret.signInBlockedBody":
     "이 사이트는 서버에서의 로그인을 받지 않아요. 내 컴퓨터의 OpenBot 데스크톱 앱에서 이 채팅을 열고 그곳에서 로그인해 주세요.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot이 비밀번호 또는 코드를 끝까지 입력하지 못했어요. 페이지에서 빠진 부분을 입력해 주세요. 그런 다음 ‘완료’를 누르기 전에 페이지를 새로 고쳐 주세요.",
+    "OpenBot이 비밀번호 또는 코드를 끝까지 입력하지 못했어요. 입력란이 다시 비어 있을 수 있어요. 모든 값을 다시 입력하고 페이지의 확인 단계를 마친 뒤 로그인해 주세요. 그런 다음 ‘완료’를 누르기 전에 페이지를 새로 고쳐 주세요.",
   "mobile.chat.browserSecret.takeoverFailed": "요청을 완료할 수 없어요.",
   "mobile.chat.browserSecret.done": "완료",
   "mobile.chat.browserSecret.submitOnce": "{origin}에 한 번만 제출해요. 이 값은 채팅에 추가되지 않아요.",
@@ -449,7 +452,7 @@ export const messages = {
   "mobile.chat.outbox.failedHold": "보내지 못했어요. 메시지를 길게 눌러 다시 시도하세요.",
   "mobile.chat.outbox.cancelSend": "보내지 않기",
   "mobile.chat.outbox.menuHint": "이 메시지의 옵션을 보여 줘요.",
-  "mobile.chat.outbox.unconfirmed": "확인되지 않았어요. 다시 보내기 전에 채팅을 확인해 주세요.",
+  "mobile.chat.outbox.unconfirmed": "확인되지 않았어요. 채팅을 확인한 다음 메시지를 길게 눌러 수정하거나 취소하세요.",
   "mobile.chat.outbox.editFailed": "편집할 메시지를 열 수 없어요.",
   "mobile.chat.outbox.saveFailed":
     "대기 중인 메시지를 이 휴대폰에 저장할 수 없어요. 메시지가 전송될 때까지 앱을 열어 두세요.",
@@ -647,6 +650,8 @@ export const messages = {
   "mobile.chat.context.label": "컨텍스트 {percent} 사용",
   "mobile.chat.context.labelEstimated": "컨텍스트 약 {percent} 사용",
   "mobile.chat.context.labelCompacting": "컨텍스트 압축 중",
+  "mobile.chat.context.labelUnknown": "컨텍스트 크기를 아직 알 수 없음",
+  "mobile.chat.context.unknown": "컨텍스트 크기는 다음 답장 후에 표시됩니다.",
   "mobile.chat.context.title": "컨텍스트",
   "mobile.chat.context.percent": "{percent} 사용",
   "mobile.chat.context.tokens": "토큰 {used} / {total}",

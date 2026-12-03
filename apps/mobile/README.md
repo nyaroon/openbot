@@ -219,7 +219,13 @@ already loaded remain visible during reconnection.
 
 The phone keeps an encrypted copy of the agents, hidden agents, sections, latest chat pages,
 channels with the latest 50 messages of each opened channel, capabilities and last drawer values (`drawer-snapshot.ts`) of each server (`workspace-cache.ts`),
-and writes it when a server load ends and when the app goes to the background. It also keeps the
+and writes it when a server load ends and when the app goes to the background. Each server has two
+files: a small one with the agents, sections, channel list, capabilities and drawer values, and one
+with the chat and channel pages. Both files of one write have the same ID. At start the app reads
+the small file of each server first and shows the agent list, then reads the page files. It does not
+write a server while its page file is still being read. A copy in the older one-file format (from a
+previous app version) is read once and replaced at the next write; an older app bundle then finds no
+copy and loads from the host. It also keeps the
 last server list of the account service. After a start, the servers of that list connect at once,
 before the account service answers; a server whose key is not the key that the phone trusts waits
 for the account service. Its list then replaces the copy: it removes a server that the account
@@ -248,7 +254,8 @@ and a channel message uses the same id as its `operationId`, so a repeat after a
 the message once. A message that the host refused shows `Not sent`, and its menu adds Retry; it holds
 the later messages of its chat, which show `Waits for the message that was not sent`. A refused message writes its failure kind,
 its file count and its size to the support log, without the error text, which can name a file. A message that the host may have stored is not repeated when
-the host cannot drop a repeat, or 12 hours after its first attempt; it shows `Not confirmed`. This
+the host cannot drop a repeat, or 12 hours after its first attempt; it shows `Not confirmed` and tells
+the user to touch and hold it, where its menu has Edit and Don't send. This
 visual state is derived only in the mobile UI: it never changes the agent's synced avatar profile or
 sends appearance updates over RTC.
 
@@ -617,6 +624,25 @@ upload that artifact in Play Console to avoid rebuilding.
 
 A successful workflow means Google Play accepted the bundle on the selected track. Fastlane does not
 upload store metadata, screenshots or release notes. Write the release notes in Play Console.
+
+Each Android form factor with its own bundle has its own versionCode range of 100000000 codes, so
+the codes of two bundles of `run.openbot.mobile` never collide:
+
+| Form factor | versionCode |
+| --- | --- |
+| Phone, tablet, foldable and Android XR (one bundle) | the EAS build number, below `100000000` |
+| Wear OS | `100000000` plus the phone versionCode |
+
+A new form factor bundle takes the next range: `200000000`, `300000000` and so on. Google Play
+accepts versionCodes up to `2100000000`. The Wear OS build stops when the phone versionCode reaches
+`100000000`.
+
+With `wear` selected, the workflow also builds the Wear OS app (`wear-production` profile) and
+uploads it to the Wear OS track of the same testing track:
+`wear:qa` for `internal` and `wear:alpha` for `alpha`. The Wear OS form factor and that track must
+exist in Play Console first; else Google Play answers `Track not found`. A failed Wear OS upload does
+not stop the build record or the APK of the phone bundle. Upload the `android-wear-*` artifact in Play
+Console, on the Wear OS track, to avoid a new build.
 
 To build a signed `.aab` on your computer, run `bun run mobile:android:build:local`. It needs JDK 17
 and the Android SDK, and writes `/private/tmp/openbot-play.aab`.

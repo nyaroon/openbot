@@ -684,7 +684,13 @@ async function verifyHistoryKeepsRequests(agentId: string) {
       .messages.filter((message) => message.author === "user")
       .map((message) => ({ id: message.id, text: message.text }))
       .sort((left, right) => left.id.localeCompare(right.id));
+  const answers = () =>
+    database
+      .readConversation(agentId, threadId)
+      .messages.filter((message) => message.author === "assistant" && message.itemType === "agentMessage")
+      .map((message) => message.text);
   const before = users();
+  const answersBefore = answers();
   const client = clients.at(-1);
   const session = database.listProviderSessions(threadId).find((session) => session.state === "active");
   assert.ok(client && session);
@@ -710,6 +716,7 @@ async function verifyHistoryKeepsRequests(agentId: string) {
   assert.deepEqual(users(), before, "History import keeps one user request after independent continuation turn IDs.");
   const texts = users().map((message) => message.text);
   assert.equal(new Set(texts).size, texts.length, "History import adds no second copy of a user request.");
+  assert.deepEqual(answers(), answersBefore, "History import adds no second copy of an answer.");
 }
 
 try {
@@ -1248,14 +1255,16 @@ try {
     const moved = agentOf(agent.id);
     assert.equal(moved.provider, "claude", "The agent is on its backup model.");
     assert.equal(moved.usageLimitReturn ?? null, null, "The agent does not go back to a spent balance by itself.");
-    const spent =
+    const spentModel =
       service.listModels().find((option) => option.provider === "codex" && option.id === CODEX_MODEL)?.name ??
       CODEX_MODEL;
+    const spent = `ChatGPT · ${spentModel}`;
+    const backup = `Claude · ${modelName(moved.model)}`;
     const notes = await markers(agent.id, MODEL_SWITCH_ITEM_TYPES["provider-error"]);
     assert.deepEqual(
       notes,
-      [sourceText("status.agent.modelSwitchedForSpentBalance", { previous: spent, model: modelName(moved.model) })],
-      "The note names the spent model, the backup, and what to do.",
+      [sourceText("status.agent.modelSwitchedForSpentBalance", { previous: spent, model: backup })],
+      "The note names the provider and the model on each side of a switch to another provider, and what to do.",
     );
     return { notes };
   });
@@ -1316,6 +1325,85 @@ try {
     assert.equal(agentOf(agent.id).provider, "codex");
     assert.deepEqual(errorsFor(agent.id, since), [], "Work that waited for the limit shows no failure.");
     return { deliveryId, status, models: attempts.map((turn) => turn.model) };
+  });
+
+  await check("without a backup, a channel task keeps its work and continues when the limit ends", async () => {
+    await restart();
+    const agent = await createCodex("Channel no fallback", { automatic: true, order: [] });
+    const since = events.length;
+    const before = turns().length;
+    const beforeCodex = readLog<CodexTurn>(codexLog).length;
+    const beforeWork = readLog<{ caseId: string; step: string }>(workLog).length;
+    const channelId = randomUUID();
+    const actor = { id: "local", name: "Alex" };
+    await runCauseEffect(
+      service.channels.command(
+        {
+          type: "save",
+          operationId: randomUUID(),
+          channelId,
+          draft: {
+            name: "Waits for limit",
+            title: "",
+            instructions: "Finish the assigned work.",
+            members: [{ agentId: agent.id }],
+            leadAgentId: agent.id,
+          },
+        },
+        actor,
+      ),
+    );
+    await runCauseEffect(
+      service.channels.command(
+        {
+          type: "send",
+          operationId: randomUUID(),
+          channelId,
+          text: "usage-partial case:channel-wait",
+          recipientAgentId: agent.id,
+          replyToMessageId: null,
+          attachmentDraftIds: [],
+        },
+        actor,
+      ),
+    );
+    const continuation = await waitFor("the stopped channel work to wait for the limit", () => {
+      const deliveryId = service.channels.store.assignments(channelId).at(-1)?.deliveryId;
+      if (!deliveryId) return null;
+      return (
+        service.getRuntimeSnapshot().usageLimits?.some((limit) => limit.agentId === agent.id) &&
+        mailbox.getDelivery(deliveryId)?.delivery.status === "queued" &&
+        mailbox.getDelivery(deliveryId)?.resumeAfterUsageLimit
+      );
+    });
+    assert.ok(continuation.workSteps.includes("checkpoint-result=channel-wait"), "The completed action is kept.");
+    assert.ok(
+      service.channels.store.tasks(channelId).every((task) => task.state === "queued"),
+      "The task waits and does not stop.",
+    );
+    assert.equal(readLog<CodexTurn>(codexLog).length, beforeCodex + 1, "The held work does not run again.");
+    await runCauseEffect(service.resetProviderUsage("codex", DEFAULT_PROVIDER_ACCOUNT_ID));
+    const task = await waitFor("the channel task to end", () =>
+      service.channels.store
+        .tasks(channelId)
+        .find((item) => ["completed", "failed", "paused", "cancelled"].includes(item.state)),
+    );
+    assert.equal(task.state, "completed", `The channel task completes: ${task.error}`);
+    assert.equal(service.channels.store.tasks(channelId).length, 1, "The channel keeps one task.");
+    const attempts = readLog<CodexTurn>(codexLog).slice(beforeCodex);
+    assert.equal(attempts.length, 2, "The same model continues the work once.");
+    assert.ok(attempts[1]?.input.includes("Continue the unfinished task"), "The model gets a continuation request.");
+    assert.deepEqual(
+      readLog<{ caseId: string; step: string }>(workLog).slice(beforeWork),
+      [
+        { caseId: "channel-wait", step: "checkpoint" },
+        { caseId: "channel-wait", step: "final" },
+      ],
+      "The completed action runs once; the continuation runs only the remaining action.",
+    );
+    assert.equal(turns().length, before, "No backup runs.");
+    assert.deepEqual(errorsFor(agent.id, since), [], "Channel work that waited for the limit shows no failure.");
+    return { taskId: task.id, state: task.state, models: attempts.map((turn) => turn.model) };
   });
 
   await check("ask before switching continues partial work on the saved backup", async () => {

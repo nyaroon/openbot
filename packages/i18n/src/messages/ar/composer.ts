@@ -110,6 +110,7 @@ export const messages = {
   "composer.voice.recording": "تسجيل صوتي",
   "composer.voice.limitSoon": "يتوقف التسجيل خلال {seconds} ثانية.",
   "composer.voice.limitReached": "توقف التسجيل عند حد 10 دقائق. ما قلته موجود في الرسالة.",
+  "composer.voice.microphoneStopped": "توقف الميكروفون. ما قلته حتى تلك اللحظة موجود في الرسالة.",
   "composer.voice.languageNotice":
     "يعرف الإملاء الصوتي 25 لغة أوروبية، مثل الإنجليزية. تحتاج اللغات الأخرى إلى نموذج أكبر ({size})، ويظهر النص بعد أن تتوقف.",
   "composer.voice.languageNotice.action": "أتحدث لغة أخرى",
@@ -152,9 +153,16 @@ export const messages = {
   "composer.fastMode.confirmDescription":
     "يجيب Claude بشكل أسرع، لكن كل رمز يكلّف أكثر. مع اشتراك Claude، يستخدم الوضع السريع دائمًا أرصدة الاستخدام، حتى عندما يتبقى استخدام في خطتك.",
   "composer.fastMode.confirm": "تشغيل",
+  "composer.unsavedKey.title": "هل تريد حفظ المفتاح أولًا؟",
+  "composer.unsavedKey.description":
+    "كتبت مفتاحًا في النموذج، لكنك لم تحفظه. إذا أرسلت رسالتك الآن، فسيُغلق النموذج ويضيع المفتاح.",
+  "composer.unsavedKey.save": "حفظ المفتاح والإرسال",
+  "composer.unsavedKey.send": "إرسال دون المفتاح",
   "composer.context.label": "السياق ممتلئ بنسبة {percent}",
   "composer.context.labelEstimated": "السياق ممتلئ بنسبة {percent} تقريبًا",
   "composer.context.labelCompacting": "جارٍ ضغط السياق",
+  "composer.context.labelUnknown": "حجم السياق غير معروف بعد",
+  "composer.context.unknown": "يظهر حجم السياق بعد الرد التالي.",
   "composer.context.title": "السياق",
   "composer.context.percent": "ممتلئ بنسبة {percent}",
   "composer.context.tokens": "{used} من {total} رمز",

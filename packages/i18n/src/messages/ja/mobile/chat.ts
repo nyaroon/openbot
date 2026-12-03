@@ -244,6 +244,9 @@ export const messages = {
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice が停止しました",
   "mobile.chat.liveVoice.gptMicrophoneOff":
     "設定で OpenBot にマイクの使用を許可してから、ミュートを解除して再試行してください。",
+  "mobile.chat.liveVoice.gptCodexMissingTitle": "このサーバーでは GPT ライブ音声を使えません",
+  "mobile.chat.liveVoice.gptCodexMissing":
+    "このサーバーを実行するコンピューターに ChatGPT がダウンロードされていないため、GPT ライブ音声を開始できません。このチャットではこの電話の音声を使います。",
   "mobile.chat.composer.addAttachment": "添付ファイルを追加",
   "mobile.chat.composer.ask": "{name} に質問",
   "mobile.chat.composer.stopFailed": "エージェントを停止できませんでした。すでに終了している可能性があります。",
@@ -405,7 +408,7 @@ export const messages = {
   "mobile.chat.browserSecret.signInBlockedBody":
     "このサイトはサーバーからのサインインを受け付けません。お使いのコンピューターの OpenBot デスクトップアプリでこのチャットを開き、そこでサインインしてください。",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot はパスワードまたはコードの入力を完了できませんでした。ページで足りない部分を入力してください。その後、ページを再読み込みしてから「完了しました」を選択してください。",
+    "OpenBot はパスワードまたはコードの入力を完了できませんでした。入力欄が空に戻っている場合があります。すべての値をもう一度入力し、ページの確認があれば完了して、サインインしてください。その後、ページを再読み込みしてから「完了しました」を選択してください。",
   "mobile.chat.browserSecret.takeoverFailed": "リクエストを完了できませんでした。",
   "mobile.chat.browserSecret.done": "完了しました",
   "mobile.chat.browserSecret.submitOnce": "{origin} に一度だけ送信します。この値はチャットに追加されません。",
@@ -455,7 +458,8 @@ export const messages = {
   "mobile.chat.outbox.failedHold": "未送信です。メッセージを長押しして再試行してください。",
   "mobile.chat.outbox.cancelSend": "送信しない",
   "mobile.chat.outbox.menuHint": "このメッセージのオプションを表示します。",
-  "mobile.chat.outbox.unconfirmed": "未確認です。もう一度送信する前にチャットを確認してください。",
+  "mobile.chat.outbox.unconfirmed":
+    "未確認です。チャットを確認してから、メッセージを長押しして編集またはキャンセルしてください。",
   "mobile.chat.outbox.editFailed": "編集するメッセージを開けませんでした。",
   "mobile.chat.outbox.saveFailed":
     "待機中のメッセージをこのスマートフォンに保存できませんでした。送信されるまでアプリを開いたままにしてください。",
@@ -654,6 +658,8 @@ export const messages = {
   "mobile.chat.context.label": "コンテキスト使用率 {percent}",
   "mobile.chat.context.labelEstimated": "コンテキスト使用率 約 {percent}",
   "mobile.chat.context.labelCompacting": "コンテキストを圧縮しています",
+  "mobile.chat.context.labelUnknown": "コンテキストのサイズはまだ不明です",
+  "mobile.chat.context.unknown": "コンテキストのサイズは次の返信の後に表示されます。",
   "mobile.chat.context.title": "コンテキスト",
   "mobile.chat.context.percent": "{percent} 使用中",
   "mobile.chat.context.tokens": "{used} / {total} トークン",

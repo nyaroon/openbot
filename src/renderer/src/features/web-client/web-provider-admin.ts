@@ -516,6 +516,13 @@ export function createWebProviderSettings(options: WebProviderSettingsOptions) {
         ...(accountsServerId() ? { accountSignIn: accountSignIn(accountsServerId() ?? "") } : {}),
         ...(relayed ? { accountRelay: accountRelay(accountsServerId() ?? "", relayed) } : {}),
         ...(accountCodeServerId() ? { accountCode: accountCode(accountCodeServerId() ?? "") } : {}),
+        ...(id && runtimes.providerRuntimeDownloadsAvailable()
+          ? {
+              download: async (provider: AgentProviderId) => {
+                if (serverId() === id) await runtimes.downloadProviderRuntime(provider);
+              },
+            }
+          : {}),
         relay: {
           hostName: options.server()?.name ?? "",
           start: (provider: AgentProviderId) => admin.startRelaySignIn(provider, id ?? ""),
@@ -732,6 +739,10 @@ export function createWebProviderSettings(options: WebProviderSettingsOptions) {
     if (!store) throw new Error(currentText().t("webClient.error.saveEndpointOffline"));
     return store.updateCustomProvider(value);
   };
+  const refreshEndpoints = () =>
+    void customProviders()
+      ?.refreshCustomProviders()
+      .catch(() => undefined);
   const settings: HostProviderSettings = {
     get acpRegistry() {
       return registry();
@@ -838,12 +849,13 @@ export function createWebProviderSettings(options: WebProviderSettingsOptions) {
     get onShown() {
       const store = detection();
       const readsUse = providerUseServerId() !== undefined;
-      if (!store && !readsUse) return undefined;
       return () => {
+        refreshEndpoints();
         if (store) void store.scan();
         if (readsUse) refreshProviderUse();
       };
     },
+    refreshCustomProviders: refreshEndpoints,
     connection,
   };
   return {

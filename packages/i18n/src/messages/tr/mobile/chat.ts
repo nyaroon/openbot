@@ -242,6 +242,9 @@ export const messages = {
   "mobile.chat.liveVoice.gptEndedTitle": "GPT Live Voice durdu",
   "mobile.chat.liveVoice.gptMicrophoneOff":
     "Ayarlar'da OpenBot'un mikrofonu kullanmasına izin verin. Sonra yeniden denemek için mikrofonun sesini açın.",
+  "mobile.chat.liveVoice.gptCodexMissingTitle": "GPT canlı ses bu sunucuda yok",
+  "mobile.chat.liveVoice.gptCodexMissing":
+    "Bu sunucuyu çalıştıran bilgisayarda ChatGPT indirilmemiş, bu yüzden GPT canlı ses başlatılamıyor. Bu sohbet bu telefonun sesini kullanır.",
   "mobile.chat.composer.addAttachment": "Ek ekle",
   "mobile.chat.composer.ask": "{name} ajanına sor",
   "mobile.chat.composer.stopFailed": "Ajan durdurulamadı. Zaten bitmiş olabilir.",
@@ -402,7 +405,7 @@ export const messages = {
   "mobile.chat.browserSecret.signInBlockedBody":
     "Bu site sunucudan oturum açmayı kabul etmiyor. Bu sohbeti bilgisayarınızdaki OpenBot masaüstü uygulamasında açın ve orada oturum açın.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot parolayı veya kodu girmeyi tamamlayamadı. Eksik olanı sayfaya girin. Ardından “Bitirdim” seçeneğini seçmeden önce sayfayı yeniden yükleyin.",
+    "OpenBot parolayı veya kodu girmeyi tamamlayamadı. Alanlar yeniden boş olabilir. Tüm değerleri yeniden girin, sayfadaki doğrulamaları tamamlayın ve oturum açın. Ardından “Bitirdim” seçeneğini seçmeden önce sayfayı yeniden yükleyin.",
   "mobile.chat.browserSecret.takeoverFailed": "İstek tamamlanamadı.",
   "mobile.chat.browserSecret.done": "Bitirdim",
   "mobile.chat.browserSecret.submitOnce": "{origin} adresine bir kez gönderin. Bu değer sohbete eklenmez.",
@@ -457,7 +460,8 @@ export const messages = {
   "mobile.chat.outbox.failedHold": "Gönderilmedi. Tekrar denemek için mesaja basılı tutun.",
   "mobile.chat.outbox.cancelSend": "Gönderme",
   "mobile.chat.outbox.menuHint": "Bu mesajın seçeneklerini gösterir.",
-  "mobile.chat.outbox.unconfirmed": "Onaylanmadı. Tekrar göndermeden önce sohbeti kontrol edin.",
+  "mobile.chat.outbox.unconfirmed":
+    "Onaylanmadı. Sohbeti kontrol edin, ardından düzenlemek veya iptal etmek için mesaja basılı tutun.",
   "mobile.chat.outbox.editFailed": "Mesaj düzenlemek için açılamadı.",
   "mobile.chat.outbox.saveFailed":
     "Bekleyen mesajlar bu telefona kaydedilemedi. Gönderilene kadar uygulamayı açık tutun.",
@@ -660,6 +664,8 @@ export const messages = {
   "mobile.chat.context.label": "Bağlam {percent} dolu",
   "mobile.chat.context.labelEstimated": "Bağlam yaklaşık {percent} dolu",
   "mobile.chat.context.labelCompacting": "Bağlam sıkıştırılıyor",
+  "mobile.chat.context.labelUnknown": "Bağlam boyutu henüz bilinmiyor",
+  "mobile.chat.context.unknown": "Bağlam boyutu bir sonraki yanıttan sonra görünür.",
   "mobile.chat.context.title": "Bağlam",
   "mobile.chat.context.percent": "{percent} dolu",
   "mobile.chat.context.tokens": "{used} / {total} token",

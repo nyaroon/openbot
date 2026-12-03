@@ -105,6 +105,7 @@ export const messages = defineMessages("composer", {
   "composer.voice.recording": "Voice recording",
   "composer.voice.limitSoon": "Recording stops in {seconds} seconds.",
   "composer.voice.limitReached": "Recording stopped at the 10-minute limit. What you said is in the message.",
+  "composer.voice.microphoneStopped": "The microphone stopped. What you said until then is in the message.",
   "composer.voice.languageNotice":
     "Dictation knows 25 European languages, such as English. Other languages need a larger model ({size}), and the text shows after you stop.",
   "composer.voice.languageNotice.action": "I speak another language",
@@ -148,9 +149,16 @@ export const messages = defineMessages("composer", {
   "composer.fastMode.confirmDescription":
     "Claude answers faster, but each token costs more. With a Claude subscription, fast mode always uses usage credits, also when your plan has usage left.",
   "composer.fastMode.confirm": "Turn on",
+  "composer.unsavedKey.title": "Save the key first?",
+  "composer.unsavedKey.description":
+    "You typed a key in the form, but you did not save it. If you send your message now, the form closes and the key is lost.",
+  "composer.unsavedKey.save": "Save key and send",
+  "composer.unsavedKey.send": "Send without key",
   "composer.context.label": "Context {percent} full",
   "composer.context.labelEstimated": "Context about {percent} full",
   "composer.context.labelCompacting": "Compacting context",
+  "composer.context.labelUnknown": "Context size not known yet",
+  "composer.context.unknown": "The context size shows after the next reply.",
   "composer.context.title": "Context",
   "composer.context.percent": "{percent} full",
   "composer.context.tokens": "{used} of {total} tokens",

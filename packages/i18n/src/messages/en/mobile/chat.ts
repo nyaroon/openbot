@@ -241,6 +241,9 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.liveVoice.gptEndedTitle": "GPT live voice stopped",
   "mobile.chat.liveVoice.gptMicrophoneOff":
     "Allow OpenBot to use the microphone in Settings. Then unmute to try again.",
+  "mobile.chat.liveVoice.gptCodexMissingTitle": "GPT live voice is not on this server",
+  "mobile.chat.liveVoice.gptCodexMissing":
+    "ChatGPT is not downloaded on the computer that runs this server, so GPT live voice cannot start. This chat uses the voice of this phone.",
   "mobile.chat.composer.addAttachment": "Add attachment",
   "mobile.chat.composer.ask": "Ask {name}",
   "mobile.chat.composer.stopFailed": "Could not stop the agent. It may have finished already.",
@@ -395,7 +398,7 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.browserSecret.signInBlockedBody":
     "This site does not accept a sign-in from the server. Open this chat in the OpenBot desktop app on your computer, and sign in there.",
   "mobile.chat.browserSecret.takeoverReload":
-    "OpenBot could not finish entering the password or code. Enter what is missing on the page. Then reload the page before choosing I’m done.",
+    "OpenBot could not finish entering the password or code. The fields can be empty again. Type all values again, complete any check on the page, and sign in. Then reload the page before choosing I’m done.",
   "mobile.chat.browserSecret.takeoverFailed": "The request could not be completed.",
   "mobile.chat.browserSecret.done": "I'm done",
   "mobile.chat.browserSecret.submitOnce": "Submit once to {origin}. This value is not added to chat.",
@@ -449,7 +452,8 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.outbox.failedHold": "Not sent. Touch and hold the message to try again.",
   "mobile.chat.outbox.cancelSend": "Don't send",
   "mobile.chat.outbox.menuHint": "Shows the options for this message.",
-  "mobile.chat.outbox.unconfirmed": "Not confirmed. Check the chat before you send it again.",
+  "mobile.chat.outbox.unconfirmed":
+    "Not confirmed. Check the chat, then touch and hold the message to edit or cancel it.",
   "mobile.chat.outbox.editFailed": "Could not open the message to edit it.",
   "mobile.chat.outbox.saveFailed":
     "Could not save waiting messages on this phone. Keep the app open until they are sent.",
@@ -670,6 +674,8 @@ export const messages = defineMessages("mobile.chat", {
   "mobile.chat.context.label": "Context {percent} full",
   "mobile.chat.context.labelEstimated": "Context about {percent} full",
   "mobile.chat.context.labelCompacting": "Compacting context",
+  "mobile.chat.context.labelUnknown": "Context size not known yet",
+  "mobile.chat.context.unknown": "The context size shows after the next reply.",
   "mobile.chat.context.title": "Context",
   "mobile.chat.context.percent": "{percent} full",
   "mobile.chat.context.tokens": "{used} of {total} tokens",

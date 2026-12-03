@@ -6,6 +6,9 @@ export const messages = {
   "server.connection.loading": "Загрузка {name}",
   "server.connection.connecting": "Подключение к {name}",
   "server.connection.reconnecting": "Повторное подключение к {name}",
+  "server.connection.unreachable": "Не удаётся подключиться к {name}",
+  "server.connection.unreachableHint":
+    "Убедитесь, что его компьютер включён, а OpenBot открыт. Если да, попробуйте другую сеть.",
   "server.connection.blocked": "{name} требует вашего внимания",
   "server.connection.nextRetry": "Следующая попытка через {seconds} с.",
   "server.connection.loadingHint": "Пока этот сервер загружается, можно выбрать другой.",
@@ -611,6 +614,7 @@ export const messages = {
   "server.update.reason.browserControl": "управление браузером агентом",
   "server.update.reason.updateOperation": "другой шаг обновления",
   "server.update.reason.initialization": "запуск OpenBot",
+  "server.update.reason.openQuestion": "ответ на вопрос агента",
   "server.update.reason.other": "другая работа",
   "server.restartNotice.waitingTitle": "{name} перезапустится, чтобы установить обновление",
   "server.restartNotice.waitingVersionTitle": "{name} перезапустится, чтобы установить OpenBot {version}",

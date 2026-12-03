@@ -5,6 +5,9 @@ export const messages = defineMessages("server", {
   "server.connection.loading": "Loading {name}",
   "server.connection.connecting": "Connecting to {name}",
   "server.connection.reconnecting": "Reconnecting to {name}",
+  "server.connection.unreachable": "Cannot reach {name}",
+  "server.connection.unreachableHint":
+    "Make sure that its computer is on and OpenBot is open. If they are, try a different network.",
   "server.connection.blocked": "{name} needs your attention",
   "server.connection.nextRetry": "Next attempt in {seconds} seconds.",
   "server.connection.loadingHint": "You can select another server while this one loads.",
@@ -637,6 +640,7 @@ export const messages = defineMessages("server", {
   "server.update.reason.browserControl": "browser control by an agent",
   "server.update.reason.updateOperation": "another update step",
   "server.update.reason.initialization": "the start of OpenBot",
+  "server.update.reason.openQuestion": "an answer to an agent's question",
   "server.update.reason.other": "other work",
   "server.restartNotice.waitingTitle": "{name} restarts to install an update",
   "server.restartNotice.waitingVersionTitle": "{name} restarts to install OpenBot {version}",
