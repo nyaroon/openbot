@@ -150,6 +150,13 @@ function releasedSchema(dump: Dump): ReleasedSchema {
   return { migrations: dump.migrations, objects };
 }
 
+// This fork has no release tags on origin. Without a tag there is no release to compare with, so
+// the check leaves `releases.json`, the schemas of the OpenBot releases, as it is.
+if (process.argv.includes("--check") && releaseTags().length === 0) {
+  process.stdout.write("No v* release tag in this checkout: releases.json is not compared.\n");
+  process.exit(0);
+}
+
 const releases: object[] = [];
 const empty: ReleasedSchema = { migrations: [], objects: [] };
 let previous = { newInstall: empty, upgraded: empty };

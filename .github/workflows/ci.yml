@@ -179,7 +179,9 @@ jobs:
           - name: Check released database schemas
             if: needs.detect.result != 'success' || needs.detect.outputs.schema == 'true'
             run: |
-              git fetch --no-tags --depth=1 origin '+refs/tags/v*:refs/tags/v*'
+              # This fork has no release tags on origin, and a fetch that matches no tag fails. The
+              # script then finds no tag and does not compare `releases.json`.
+              git fetch --no-tags --depth=1 origin '+refs/tags/v*:refs/tags/v*' || true
               bun scripts/released-schema-fixtures.ts --check
 
   browser:
